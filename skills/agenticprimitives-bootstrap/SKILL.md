@@ -35,3 +35,5 @@ metadata:
 
 - See `references/decision-checklist.md`.
 - See `../../docs/getting-started.md` and `../../docs/create-app.md`.
+
+[Choose a starter by who owns the records](references/README.md).

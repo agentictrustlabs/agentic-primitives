@@ -24,7 +24,8 @@ const networks = [
       contracts[record.logicalName] = address;
     }
   }
-  return { chainId, network, contracts, delegationManager, agentNameRegistry };
+  const records = catalog.contracts.filter((record) => record.chain === `eip155:${chainId}`);
+  return { chainId, network, contracts, records, delegationManager, agentNameRegistry };
 });
 
 export function chainFor(chainId: string) {

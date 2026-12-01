@@ -34,4 +34,8 @@ Previously: [Day 3 — Everything else is a projection](03-projections.md). Next
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/credentials-rotate) · Site publication 2026-09-04.
+
+## December 2026 reading note
+
+Distinguish recovery on an existing account from moving to a new test estate. A regenerated pilot deployment can change the factory and the account address. Verify the deployment set before comparing two addresses across releases. [Read alongside this piece](../docs/release-binding.md).

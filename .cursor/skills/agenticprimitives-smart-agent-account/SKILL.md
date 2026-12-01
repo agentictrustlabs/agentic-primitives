@@ -21,3 +21,5 @@ metadata:
 9. Record account creation and custody changes as evidence.
 
 Never export a raw signing key or use a custody administrator as an unrestricted application delegate.
+
+[Distinguish recovery from an estate change](references/README.md).

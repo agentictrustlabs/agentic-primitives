@@ -21,3 +21,5 @@ metadata:
 9. Never infer access or operational authority from a ministry role or ontology relationship alone.
 
 If no exact domain profile exists, propose an extension in the domain ontology rather than placing application-specific terms in the upper ontology.
+
+[Trace the evidence for a translated verse](references/README.md).

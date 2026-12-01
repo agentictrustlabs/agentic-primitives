@@ -21,3 +21,5 @@ metadata:
 9. Emit issuance, use, failure, and revocation evidence.
 
 Never create unrestricted or indefinite authority merely to simplify a demo.
+
+[Scope a supplier payment](references/README.md).

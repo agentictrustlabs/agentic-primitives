@@ -40,4 +40,8 @@ Previously: [Day 9 — "Yes" is a signature](09-confirmation-is-a-signature.md).
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/the-key-is-a-delegate) · Site publication 2026-09-11.
+
+## December 2026 reading note
+
+Follow the organization connection in Commons. The relying app redirects a steward to Home for the credential ceremony. Keeping that credential at Home makes it possible to withdraw the service’s authority independently. [Read alongside this piece](../docs/register-your-app.md).

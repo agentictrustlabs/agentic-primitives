@@ -40,4 +40,8 @@ Previously: [Day 16 — Propose, authorize, act, prove](16-planner-mandate-execu
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/coordination-vs-orchestration) · [LinkedIn edition](https://www.linkedin.com/pulse/day-17-coordination-orchestration-richard-pedersen-kne9c) · Site publication 2026-09-14.
+
+## December 2026 reading note
+
+The current package catalog gives coordination and orchestration separate entries. Start with the package that represents the plan, then identify which participant is responsible for executing the next step. [Read alongside this piece](../docs/packages.md).

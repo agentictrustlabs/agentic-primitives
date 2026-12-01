@@ -38,4 +38,8 @@ Previously: [Day 8 — One intent, one mandate](08-the-mandate.md). Next: [Day 1
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/confirmation-is-a-signature) · [LinkedIn edition](https://www.linkedin.com/pulse/day-9-send-alice-10-dollars-confirmation-signature-richard-pedersen-xmjyc) · Site publication 2026-09-11.
+
+## December 2026 reading note
+
+Change only the payee in the print-shop example while leaving the amount alone. The owner approved a particular transfer. The revised payee requires a fresh decision before submission. [Read alongside this piece](richcanvas/agent-harness.md).

@@ -34,4 +34,8 @@ Previously: [Day 12 — What registries are built from](12-what-registries-are-b
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/resolution-is-not-authority) · [LinkedIn edition](https://www.linkedin.com/pulse/day-13-resolution-authority-richard-pedersen-sflwc) · Site publication 2026-09-12.
+
+## December 2026 reading note
+
+Follow a member from a public agent name to a resolved address, then follow a private library read in Commons. The second operation needs the owner’s grant even when the first lookup succeeds. [Read alongside this piece](../docs/interactions-api.md).

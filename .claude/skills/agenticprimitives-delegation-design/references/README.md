@@ -1,3 +1,3 @@
-# References for `agenticprimitives-delegation-design`
+# Scope a supplier payment
 
-Add generated, release-specific package, deployment, ontology, recipe, and security references here. Keep the main `SKILL.md` focused and load these resources on demand.
+Write out the owner, funding account, payee, asset and maximum amount for the print-shop deposit. If the supplier changes after the owner signs, reconsider the mandate. If the response is lost after submission, look for the recorded effect before proposing another transfer. [Worked reference](https://github.com/agentictrustlabs/agentic-primitives/blob/main/articles/richcanvas/agent-harness.md).

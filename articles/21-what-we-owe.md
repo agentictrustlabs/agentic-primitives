@@ -47,4 +47,8 @@ Previously: [Day 20 — Admission, always](20-https-mtls-admission.md). Start of
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+This is the kit edition of Day 21. [Read the alternate published edition](site/21-rails-not-throttles.md).
+
+## December 2026 reading note
+
+The December release binds package versions, ABIs and deployment records. Run pnpm release:validate for internal agreement and pnpm doctor:full for runtime-code checks. Neither supplies an independent measurement of application outcomes. [Read alongside this piece](../docs/release-binding.md).

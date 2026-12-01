@@ -22,3 +22,5 @@ metadata:
 10. Produce a signed verification report containing all digests and failures.
 
 A release is not valid when only the package tests pass; every bound layer must match the same manifest.
+
+[Interpret the release checks](references/README.md).

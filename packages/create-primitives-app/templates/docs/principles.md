@@ -10,6 +10,8 @@ See [vibe-coding.md](./vibe-coding.md) and [getting-started.md](./getting-starte
 
 ---
 
+To see several rules applied to one decision, follow a studio paying a supplier. Identify the account behind the supplier name, the owner-approved payee and amount, and the receipt the executor consults if the connection drops. [The payment walkthrough](https://richcanvas.ai/agent-harness)
+
 ## 1. The address is the identity. The name is a facet.
 
 Every person, organization, and service **is** an ERC-4337 Smart Agent address. Names, profiles,

@@ -41,4 +41,8 @@ Previously: [Day 18 — Behaviour is generated](18-behaviour-generated-authority
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/receipts-that-travel) · [LinkedIn edition](https://www.linkedin.com/pulse/day-19-receipts-travel-agent-richard-pedersen-ju8yc) · Site publication 2026-09-17.
+
+## December 2026 reading note
+
+Find receiptAnchorRegistry in the deployment catalog, then ask what the anchored evidence actually establishes. A receipt for sending a message and an acknowledgment from the recipient support different claims. [Read alongside this piece](richcanvas/evidence-and-assurance.md).

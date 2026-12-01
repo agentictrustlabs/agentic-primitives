@@ -32,4 +32,8 @@ Previously: [Day 13 — Resolution is not authority](13-resolution-is-not-author
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/two-tiers) · [LinkedIn edition](https://www.linkedin.com/pulse/day-14-two-tiers-knowledge-never-meet-richard-pedersen-qabbc) · Site publication 2026-09-12.
+
+## December 2026 reading note
+
+Compare the public reading shelf with the community Library. Anyone can read the published catalog. The Library asks the owner’s vault for the records admitted by the current grant. [Read alongside this piece](../apps/commons/src/ui/views/Library.tsx).

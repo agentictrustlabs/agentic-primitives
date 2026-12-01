@@ -39,4 +39,8 @@ Previously: [Day 17 — Coordination is not orchestration](17-coordination-vs-or
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+This is the kit edition of Day 18. [Read the alternate published edition](site/18-dont-build-your-app-twice.md).
+
+## December 2026 reading note
+
+Compare the draft and send capabilities in the email example. Each entry point can expose the same operation, while sending has its own owner approval and receipt. [Read alongside this piece](richcanvas/skills-in-practice.md).

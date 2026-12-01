@@ -1,3 +1,3 @@
-# References for `agenticprimitives-upgrade-and-migrate`
+# Reconcile npm tags and chain-specific deployments
 
-Add generated, release-specific package, deployment, ontology, recipe, and security references here. Keep the main `SKILL.md` focused and load these resources on demand.
+Compare exact upstream pins with the package catalog and npm publication metadata. A maintainer can leave the latest tag on an older prerelease. Preserve the upstream version when it is published, and resolve contract addresses again using the target chain’s deployment set. [Worked reference](https://github.com/agentictrustlabs/agentic-primitives/blob/main/docs/release-binding.md).

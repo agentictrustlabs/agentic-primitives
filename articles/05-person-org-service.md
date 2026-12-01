@@ -34,4 +34,8 @@ Previously: [Day 4 — Credentials rotate](04-credentials-rotate.md). Next: [Day
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/person-org-service) · Site publication 2026-09-05.
+
+## December 2026 reading note
+
+A treasury lookup needs the recorded relationship to its principal. The ontology essay traces an actual failure where a name-based lookup selected the wrong treasury. [Read alongside this piece](site/one-description-of-the-world.md).

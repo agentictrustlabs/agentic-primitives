@@ -1,3 +1,3 @@
-# References for `agenticprimitives-release-verification`
+# Interpret the release checks
 
-Add generated, release-specific package, deployment, ontology, recipe, and security references here. Keep the main `SKILL.md` focused and load these resources on demand.
+Run `pnpm release:validate` to compare the manifest, catalog, ABI digests and integrity entries. Use `pnpm doctor:full` when deployed runtime code matters. Record the chain and verification method alongside the result so a later reviewer can tell what was observed. [Worked reference](https://github.com/agentictrustlabs/agentic-primitives/blob/main/docs/release-binding.md).

@@ -30,3 +30,5 @@ metadata:
 - treat a successful transaction as proof that the intended authority model was correct.
 
 See `references/verification-checklist.md`.
+
+[Resolve a typed subregistry](references/README.md).

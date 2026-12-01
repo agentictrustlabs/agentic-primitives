@@ -14,6 +14,8 @@ Each row names one guide. Follow that guide; ignore the other four.
 | **4** | **An estate** — a Home, agent runtime, vault and edge for a population of your own, on a chain that already has a town | five Workers + a Home | [What an estate is made of](estate-anatomy.md) → [new-estate runbook](https://github.com/agentictrustlabs/ap-home/blob/master/docs/runbooks/new-estate.md) |
 | **5** | **A town** — the shared services for every estate on a chain: naming, the public graph, the registry, chain access | a chain and its services | [new-town runbook](https://github.com/agentictrustlabs/ap-town/blob/master/operations/runbooks/new-town.md) |
 
+For a worked choice between builds 2 and 3, follow a player asking for coaching mid-hand. The playbook describes the advice. The named coaching service needs a grant to read the player’s history. [My poker coach](https://github.com/agentictrustlabs/agentic-primitives/blob/main/articles/case-studies/my-poker-coach.md)
+
 ## How to tell which one you are doing
 
 Answer these in order; the first "yes" is your build.

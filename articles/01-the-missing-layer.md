@@ -63,4 +63,8 @@ I am posting this to be argued with. If you build registries, wallets, agent fra
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/the-missing-layer) · Site publication 2026-09-01.
+
+## December 2026 reading note
+
+Start with the three questions in a running app. Commons gets the connected person from Home, sends a vault request on that person’s behalf, and shows a ceremony link if a grant is missing. Trace those steps in the worker. [Read alongside this piece](../apps/commons/src/worker/index.ts).

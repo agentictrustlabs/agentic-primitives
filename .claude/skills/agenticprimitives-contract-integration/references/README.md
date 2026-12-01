@@ -1,3 +1,3 @@
-# References for `agenticprimitives-contract-integration`
+# Resolve a typed subregistry
 
-Add generated, release-specific package, deployment, ontology, recipe, and security references here. Keep the main `SKILL.md` focused and load these resources on demand.
+Search the scaffold’s contract directory for `.treasury` with the intended chain selected. Take the logical name back to that chain’s deployment record and inspect its ABI and verification evidence before constructing a client. A parent registry and a typed child have distinct addresses. [Worked reference](https://github.com/agentictrustlabs/agentic-primitives/blob/main/docs/contracts.md).

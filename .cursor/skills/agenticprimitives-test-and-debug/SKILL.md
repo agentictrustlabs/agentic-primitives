@@ -21,3 +21,5 @@ metadata:
 9. Report root cause, fix, evidence, and remaining risks.
 
 Never bypass a security check merely to isolate a failure without clearly restoring and retesting it.
+
+[Diagnose an empty community Library](references/README.md).

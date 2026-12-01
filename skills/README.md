@@ -38,6 +38,8 @@ Upstream's Developer Kit (`@agenticprimitives/devkit`) resolves developer skills
 corpus by canonical id and version, and `ap doctor --rules` reports a drifted projection by digest.
 This kit's folder is the pinned, offline copy for this release.
 
+For a worked design review, pair the [delegation design skill](agenticprimitives-delegation-design/SKILL.md) with the [published supplier payment](../articles/richcanvas/agent-harness.md). Use the skill to identify who signs, which payee and amount are bound, and what the executor should check after a lost response.
+
 ## Adding one
 
 A skill is a folder with a `SKILL.md` whose frontmatter `name:` matches the folder and carries a

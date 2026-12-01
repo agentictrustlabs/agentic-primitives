@@ -76,4 +76,8 @@ Previously: [Day 10 — The key is a delegate](10-the-key-is-a-delegate.md). Nex
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/trust-is-a-graph) · Site publication 2026-09-12.
+
+## December 2026 reading note
+
+Start with the candidate set in the RichCanvas registry example. Keep who advertised a capability, what matched the query, and who can authorize its use as three separately inspectable facts. [Read alongside this piece](richcanvas/registry-and-discovery.md).

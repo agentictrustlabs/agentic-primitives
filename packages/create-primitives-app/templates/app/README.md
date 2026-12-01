@@ -10,4 +10,6 @@ cp .dev.vars.example .dev.vars
 pnpm dev
 ```
 
+Open the app to search the contract directory before connecting a Home. A logical name, suffix such as `.treasury`, or part of an address narrows the records to matches on the configured chain. Each entry shows its ABI filename when the release includes one.
+
 Register `CLIENT_ID` at your Home before the first sign-in — `docs/register-your-app.md`.
