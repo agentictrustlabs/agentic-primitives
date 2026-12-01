@@ -6,34 +6,22 @@
 [![node](https://img.shields.io/badge/node-%E2%89%A5%2022-339933)](package.json)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**The missing layer of the agentic web — and it isn't discovery.**
+Agentic Primitives lets a person or organization give an AI agent a specific job, limit what it can do, and verify what it did. For example, a steward can sign a mandate to pay one caterer up to an agreed amount. The treasury checks the payee and limit when the payment executes. The steward can revoke an unused grant, and a completed payment leaves a receipt the organization can keep.
 
-## What is Agentic Primitives?
+## What you can build with the December 2026 pilot
 
-Agentic Primitives is an open-source **trust substrate for AI agents**: the layer under discovery
-and protocols that answers, for every act an agent takes on someone's behalf, *who is acting*,
-*may they do this*, and *what did they do* — with artifacts a counterparty can verify without
-trusting the platform that ran the agent.
+| Capability | How it works |
+| --- | --- |
+| **Bring an existing coding agent into a workspace** | `acp` and `runtime-member` let an ACP runtime join as a named service member. It can receive work in its own inbox and act through A2A under a revocable delegation. [Workspace membership](docs/products.md#closing-the-workspace-gap--buzz-and-the-team-agent-platforms-400) |
+| **Run a service agent with a history its steward can inspect** | Embed `service-host` to expose progress, persist runs and export provenance. The steward can follow a request from admission to its receipt. [Build a service agent](docs/build-a-service-agent.md) |
+| **Verify membership across two chains** | An estate can present evidence that a membership or grant is current. A verifier in the other town checks it against the shared registry on Faithchain, then applies its own admission rules. [Federation and operations](docs/operating.md) |
+| **Prove a credential claim with selective disclosure** | The OpenAC binding lets a holder present selected claims from a credential. A verifier can check the presentation while the holder keeps the other claims private. [Credential packages](docs/packages.md#content--credentials) |
+| **Give model calls a budget and an audit trail** | A service requests a model profile through `model-client`. The gateway reserves a budget, records which provider handled the request and settles actual usage. [Model gateway packages](docs/packages.md#acting-the-harness) |
+| **Bound a multi-step mandate on chain** | On generation 4, a signed mandate can limit successful redemptions to one or specify a higher `maxUses`. Faithchain and Hopechain also have receipt-anchor registries for evidence that can be checked later. [Ethereum contracts](docs/contracts.md) |
 
-The December 2026 pilot pins 83 npm packages and the generation-4 estate deployments.
-Commons connects to Impact Agent on Hopechain. Faithchain hosts the shared federation registry,
-and Base Sepolia remains the public reference testnet. [Package pins](catalog/packages.json) · [Contract records](docs/contracts.md) · [Get started](docs/getting-started.md)
+**Try the kit.** Commons connects to the Impact Agent estate on Hopechain and keeps each owner's records in their vault. The kit pins 83 published npm packages and includes 76 ABIs and 148 active deployment records across Base Sepolia, Faithchain and Hopechain. [Get started](docs/getting-started.md) · [Package pins](catalog/packages.json) · [Deployment catalog](catalog/contracts.json)
 
-- **Identity that can sign.** Every person, organization and service is a Smart Agent — an
-  ERC-4337 account. Names, cards and registry entries are projections of it; credentials rotate,
-  the identity does not.
-- **Authority as a grant, not a token.** Permission is an ERC-7710 delegation the principal signs,
-  narrowed by caveats that are enforcer code, verified on every step outside the model, revocable
-  in one transaction. A mandate binds a grant to one intent.
-- **Evidence the owner carries.** Every protected act leaves a receipt — grant, decision,
-  transaction — in the owner's vault as W3C PROV, not in a vendor's trace store.
-
-This repository is the **developer kit**: the published `@agenticprimitives/*` npm packages, the
-Ethereum contracts and their deployment records, the Agent Skills, and one example app — pinned
-together as a release. The site is [agenticprimitives.dev](https://agenticprimitives.dev); the
-argument, one idea a day, is the [21-part series](articles/README.md). Not to be confused with
-OpenAI's "agentic primitives" (Skills, Shell, Compaction), which are features of one vendor's API;
-this is a substrate any runtime can stand on.
+**Latest design work.** Upstream spec 446 defines an assurance case for a particular result. It records which requirements the evidence demonstrates, where the work deviated and what still needs assessment. ISL is the first consumer profile. The specification followed the npm snapshot above. [Evidence and assurance](docs/products.md#evidence-and-assurance)
 
 ---
 
@@ -391,10 +379,6 @@ verify without the vault. Routed asks between Homes, triggers with budgets, fan-
 huddles, email and voice as channels, budget-routed models, OpenTelemetry with a PROV bridge, and a
 parity ledger against LangGraph, MAF, Dapr and the OpenAI SDK are all in
 [the map](docs/products.md#3-the-harness-program--what-an-agent-actually-does).
-
-The published `acp` and `runtime-member` packages admit an existing runtime to a workspace under a revocable delegation. Services can embed the harness with `service-host`. Across towns, `estate-projection` lets a verifier check evidence of standing against the shared registry on Faithchain. [Package guide](docs/packages.md) · [Product map](docs/products.md)
-
-Upstream spec 446 adds an assurance case for a particular result. A relying party names the intended use and requirements, then judges each finding against the cited evidence. This is a source specification subsequent to the pinned npm release. [Evidence and assurance](docs/products.md#evidence-and-assurance)
 
 ---
 
