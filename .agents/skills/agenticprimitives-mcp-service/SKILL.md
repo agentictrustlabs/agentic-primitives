@@ -20,3 +20,5 @@ metadata:
 8. Test missing tool, invalid schema, unauthorized subject, over-broad arguments, replay, revoked/expired grant, and partial backend failure.
 
 Never teach a coding/runtime agent to reconstruct service MACs, call private HTTP routes, or paste delegation/vault credentials into chat.
+
+[Distinguish developer lookup from a vault operation](references/README.md).

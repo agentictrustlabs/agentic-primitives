@@ -21,3 +21,5 @@ metadata:
 9. Record the package selection in the application lock.
 
 See `references/package-selection.md`.
+
+[Choose the package at the execution boundary](references/README.md).

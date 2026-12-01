@@ -20,3 +20,5 @@ metadata:
 8. Migrate ontology data with explicit old/new IRIs and provenance.
 9. Run complete unit, fork, integration, negative, ontology, and starter smoke tests.
 10. Report behavior changes and any action requiring governance, custody, or user approval.
+
+[Reconcile npm tags and chain-specific deployments](references/README.md).

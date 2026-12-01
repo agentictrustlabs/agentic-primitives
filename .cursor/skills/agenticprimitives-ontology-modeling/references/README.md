@@ -1,3 +1,3 @@
-# References for `agenticprimitives-ontology-modeling`
+# Resolve a treasury through its recorded relationship
 
-Add generated, release-specific package, deployment, ontology, recipe, and security references here. Keep the main `SKILL.md` focused and load these resources on demand.
+In the published lookup failure, deriving a plausible treasury name picked the wrong account. Follow the owner-to-treasury relation and carry the returned identity into the intent. The payment executor still needs a grant for the transfer. [Worked reference](https://github.com/agentictrustlabs/agentic-primitives/blob/main/articles/site/one-description-of-the-world.md).

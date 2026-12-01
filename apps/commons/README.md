@@ -23,6 +23,7 @@ The default deployment connects to the Impact Agent Home and runtime on Hopechai
 | **Messages** | 1:1 messages, sent by the person's own agent | The recipient's inbox, at their Home |
 | **Library** | Publish documents with verifiable content commitments | The organization's vault |
 | **Members** | Who is in the community; where an invitation gets issued | The org's vault (invite record) |
+| **Reading** | Search published articles by title, subject or publisher, or filter by topic. Available before sign-in. | The release’s [public article catalog](../../articles/catalog.json) |
 | **Under the hood** | Your address, the delegation hash, the contracts | The chain |
 
 That last tab is not a demo flourish. An app holding authority over somebody's organization should
@@ -48,7 +49,7 @@ somebody else's, and the live rails are origin-locked so a cross-origin call fai
 
 | File | Why |
 | --- | --- |
-| `src/worker/index.ts` | Every pattern, in about 450 lines. Start here. |
+| `src/worker/index.ts` | Routes for Home sign-in, ceremony links and vault-backed community records. |
 | `src/worker/config.ts` | The **one** module that knows any hostname (ADR-0021's shape) |
 | `src/worker/session.ts` | AES-GCM sealed cookie; what is deliberately *not* in it |
 | `src/worker/orgs.ts` | Fetching org stewardship wires, and why the cache is 60 seconds |

@@ -14,6 +14,8 @@ the workspace wrappers alongside direct dependencies for account, custody and co
 
 ---
 
+The December 1 registry check found five packages whose upstream pin is newer than npm’s `latest` tag: `content-storage`, `model-client`, `model-gateway`, `privacy-credentials-openac` and `service-host`. Use the exact published versions in the [package catalog](../catalog/packages.json) when installing this release.
+
 ## Start here
 
 | Package | What it gives you |

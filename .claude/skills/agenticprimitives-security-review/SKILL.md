@@ -31,3 +31,5 @@ Check:
 - audit/provenance completeness.
 
 Produce findings with severity, evidence, exploit/precondition, remediation, regression test, and release impact. Do not mark a finding closed without a source/test anchor.
+
+[Review the gap between a draft and a send](references/README.md).

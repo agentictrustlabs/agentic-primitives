@@ -22,3 +22,5 @@ metadata:
 10. Treat semantic assertions as policy inputs, never direct authority.
 
 See `references/semantic-boundaries.md`.
+
+[Resolve a treasury through its recorded relationship](references/README.md).

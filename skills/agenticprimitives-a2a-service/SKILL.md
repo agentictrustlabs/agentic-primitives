@@ -20,3 +20,5 @@ metadata:
 8. Test unknown agent, invalid delegation, wrong audience, replay, unavailable skill, handler failure, and partial-result behavior.
 
 Do not allow an LLM or `SKILL.md` to call private MCP/tool routes directly around the A2A authority path.
+
+[Follow a request through a service agent](references/README.md).

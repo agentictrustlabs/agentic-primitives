@@ -21,6 +21,8 @@ Agentic Primitives lets a person or organization give an AI agent a specific job
 
 **Try the kit.** Commons connects to the Impact Agent estate on Hopechain and keeps each owner's records in their vault. The kit pins 83 published npm packages and includes 76 ABIs and 148 active deployment records across Base Sepolia, Faithchain and Hopechain. [Get started](docs/getting-started.md) · [Package pins](catalog/packages.json) · [Deployment catalog](catalog/contracts.json)
 
+**Read the published work.** Follow a supplier payment from proposal to receipt, inspect a translation audit, or see how a poker coach reads a player’s vault. The archive brings together the original series, LinkedIn essays and field reports. Commons has a public reading shelf with title and topic search. New apps scaffolded from this checkout also include a searchable contract directory for their configured chain. [Browse the writing](articles/publications.md) · [Try Commons](apps/commons/README.md)
+
 **Latest design work.** Upstream spec 446 defines an assurance case for a particular result. It records which requirements the evidence demonstrates, where the work deviated and what still needs assessment. ISL is the first consumer profile. The specification followed the npm snapshot above. [Evidence and assurance](docs/products.md#evidence-and-assurance)
 
 ---
@@ -301,7 +303,7 @@ installs. Source, ADRs, specs, and the open findings ledger live in
 | **The ontology** — T-box, SHACL shapes, typed IRI constants, vault-record bindings — the vocabulary everything binds to | [`@agenticprimitives/ontology`](https://www.npmjs.com/package/@agenticprimitives/ontology) · [docs/packages.md](docs/packages.md#content--credentials) |
 | **A read-only Developer MCP** — release facts as tools, no keys, no vault, no authority | [`packages/dev-mcp`](packages/dev-mcp/README.md) |
 | **`apps/commons`** — the example: one Worker, a React SPA, no database, every pattern | [`apps/commons/src/worker/index.ts`](apps/commons/src/worker/index.ts) |
-| **The 21-part series** — the argument above, one idea a day, as published on LinkedIn | [`articles/`](articles/README.md) |
+| **Published writing** — the 21-part series, LinkedIn essays, RichCanvas guides and application case studies | [`articles/`](articles/README.md) |
 | **The product map** — offerings, products, the harness program, what is in flight, with spec numbers and status | [docs/products.md](docs/products.md) |
 | **Five builds** — pick what you are building: an app · a behaviour · a service agent · an estate · a town. One guide each, and how to tell which one you are doing | [docs/builds.md](docs/builds.md) |
 | **Build a service agent** — the two shapes, the four birthrights a charter must finish, and how another person's agent reaches it | [docs/build-a-service-agent.md](docs/build-a-service-agent.md) |

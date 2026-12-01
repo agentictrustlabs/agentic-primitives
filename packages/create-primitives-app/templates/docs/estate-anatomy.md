@@ -10,6 +10,8 @@ custody ceremonies happen at its Home and whose records live in its vault. Two e
 the contracts and the town's services, and share **nothing else**. That sentence is the whole design; everything
 below is what it costs to keep it true.
 
+To inspect the current estate, select Hopechain in the release catalog and look up its account factory and delegation manager together. Use the current factory when deriving an address on this generation. Use the same chain’s manager when verifying a grant. [Release binding](release-binding.md)
+
 ## 1. The parts, and what each one is made of
 
 | Part | Made of (substrate) | Owned by the estate | Shared with the town |

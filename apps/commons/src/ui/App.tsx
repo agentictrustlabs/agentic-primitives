@@ -6,10 +6,11 @@ import { Discussion } from './views/Discussion.js';
 import { Library } from './views/Library.js';
 import { Members } from './views/Members.js';
 import { Messages } from './views/Messages.js';
+import { Reading } from './views/Reading.js';
 import { Substrate } from './views/Substrate.js';
 import { CeremonyNotice, ErrorLine } from './views/parts.js';
 
-type Tab = 'discussion' | 'messages' | 'library' | 'members' | 'substrate';
+type Tab = 'discussion' | 'messages' | 'library' | 'members' | 'reading' | 'substrate';
 
 interface HomeLinks {
   enableStorage: string;
@@ -190,6 +191,7 @@ export function App() {
         <Header me={null} />
         {error && <ErrorLine error={error} />}
         <Connect joinedName={joinedName} />
+        <Reading />
       </div>
     );
   }
@@ -211,7 +213,7 @@ export function App() {
       <OrgPicker orgs={orgs} active={activeOrg} onPick={setActiveOrg} homeUrl={home?.organizations ?? null} />
 
       <nav className="tabs">
-        {(['discussion', 'messages', 'library', 'members', 'substrate'] as Tab[]).map((t) => (
+        {(['discussion', 'messages', 'library', 'members', 'reading', 'substrate'] as Tab[]).map((t) => (
           <button key={t} onClick={() => setTab(t)} aria-current={tab === t ? 'page' : undefined}>
             {t === 'substrate' ? 'Under the hood' : t[0]!.toUpperCase() + t.slice(1)}
           </button>
@@ -224,6 +226,7 @@ export function App() {
       {tab === 'messages' && <Messages org={org} />}
       {tab === 'library' && <Library org={org} />}
       {tab === 'members' && <Members org={org} />}
+      {tab === 'reading' && <Reading />}
       {tab === 'substrate' && <Substrate me={me} orgs={orgs} />}
     </div>
   );

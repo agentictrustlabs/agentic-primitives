@@ -34,4 +34,8 @@ Previously: [Day 11 — Trust is a graph](11-trust-is-a-graph.md). Next: [Day 13
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/what-registries-are-built-from) · [LinkedIn edition](https://www.linkedin.com/pulse/day-12-what-registries-built-from-richard-pedersen-wabtc) · Site publication 2026-09-12.
+
+## December 2026 reading note
+
+The deployment catalog distinguishes the parent name registry from its typed subregistries. Search for a suffix in the starter’s contract directory and compare its record on the selected chain with the parent registry. [Read alongside this piece](../catalog/contracts.json).

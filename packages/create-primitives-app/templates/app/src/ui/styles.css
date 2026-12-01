@@ -85,3 +85,13 @@ table.facts { width: 100%; border-collapse: collapse; font-size: 12px; }
 table.facts td { padding: 4px 8px 4px 0; vertical-align: top; border-top: 1px solid var(--line); }
 table.facts td:first-child { color: var(--ink-soft); white-space: nowrap; }
 table.facts td:last-child { font-family: var(--mono); word-break: break-all; }
+
+.directory label, .directory input { display: block; margin: 12px 0 6px; }
+.directory input {
+  width: 100%; padding: 8px 10px; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius); font: inherit;
+}
+.directory ul { list-style: none; padding: 0; }
+.directory li { border-top: 1px solid var(--line); padding: 8px 0; overflow-wrap: anywhere; }
+.directory code, .directory small { display: block; }
+.directory small { color: var(--ink-soft); }

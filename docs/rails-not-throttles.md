@@ -7,6 +7,8 @@ made of.*
 
 ---
 
+For a concrete test of these controls, follow an assistant from preparing an email to sending it. Identify which receipt exists after drafting, who still needs to approve delivery, and what evidence a recipient could supply. [Draft and send](https://richcanvas.ai/skills-in-practice)
+
 ## 1. What happened this summer
 
 Three things landed within eight weeks of each other, and together they changed what "control" means

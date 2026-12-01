@@ -35,4 +35,8 @@ Previously: [Day 7 — Checked once is cached](07-checked-once-is-cached.md). Ne
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/the-mandate) · Site publication 2026-09-11.
+
+## December 2026 reading note
+
+When reviewing a proposed payment, locate both the digest binding and the operation-specific restrictions. The signed intent and the permitted effect answer different questions about a replay. [Read alongside this piece](../docs/contracts.md).

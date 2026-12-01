@@ -3,6 +3,8 @@
 Your app cannot sign anyone in until the Home knows it exists. This is the first thing that will
 stop you, it looks like a bug, and it is not.
 
+You can inspect the release’s contracts in a newly generated app before registering it. Open the app and search for `delegationManager` on the configured chain. Register the callback when you are ready to test the first Home sign-in.
+
 ## What registration is
 
 An entry saying: this `client_id` exists, here is its display name, and here are the **exact** URIs

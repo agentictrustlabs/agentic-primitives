@@ -1,3 +1,3 @@
-# References for `agenticprimitives-package-architecture`
+# Choose the package at the execution boundary
 
-Add generated, release-specific package, deployment, ontology, recipe, and security references here. Keep the main `SKILL.md` focused and load these resources on demand.
+For an assistant proposing a supplier payment, separate the orchestration loop, the authority-aware harness and the service host. Use the package catalog’s descriptions to locate the owner of each responsibility before adding a dependency. [Worked reference](https://github.com/agentictrustlabs/agentic-primitives/blob/main/docs/packages.md).

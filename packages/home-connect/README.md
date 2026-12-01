@@ -99,6 +99,8 @@ an answer, not a prompt to try something else.
 `redirect_not_registered` on a first run is almost always a registration step, not a code defect:
 [docs/register-your-app.md](../../docs/register-your-app.md).
 
+To diagnose a first connection, compare the callback URL sent in the authorization request with the URI registered at Home, including its trailing slash. If verification reaches `issuer_not_allowed`, check the issuing origin against the configured Home zone. [Home registration and issuer examples](../../docs/register-your-app.md)
+
 ## Also exported
 
 - **`fetchHomeManifest(origin)`** — fetch and gate a Home's signed manifest with

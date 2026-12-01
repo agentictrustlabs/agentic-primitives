@@ -34,4 +34,8 @@ Previously: [Day 1 — The agentic web has a missing layer](01-the-missing-layer
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/identity-that-signs) · [LinkedIn edition](https://www.linkedin.com/pulse/day-2-your-agents-identity-should-able-sign-richard-pedersen-rqmqc) · Site publication 2026-09-02.
+
+## December 2026 reading note
+
+To verify a signature, first identify the chain that hosts the smart account. Look up universalSignatureValidator in that chain’s release records. A valid signature answers who signed the payload. Its caveats still need a separate check. [Read alongside this piece](../catalog/contracts.json).

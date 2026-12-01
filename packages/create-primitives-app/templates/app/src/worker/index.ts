@@ -353,6 +353,7 @@ app.get('/api/chain', (c) =>
     chainId: c.get('cfg').chain.chainId,
     network: c.get('cfg').chain.network,
     contracts: c.get('cfg').chain.contracts,
+    records: c.get('cfg').chain.records,
   }),
 );
 

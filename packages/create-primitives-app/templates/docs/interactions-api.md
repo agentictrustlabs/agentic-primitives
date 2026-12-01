@@ -15,6 +15,8 @@ serialized writer for that principal, so it is load-bearing rather than decorati
 `@starter/interactions-client` wraps the common ops with types; `client.call(principal, op, body)`
 reaches anything it does not.
 
+Commons has two reading surfaces. The public shelf ships as a catalog with the app. Opening the community Library makes a request for a particular organization’s vault records. Use the latter path for material a steward has shared with members. [Commons example](https://github.com/agentictrustlabs/agentic-primitives/blob/main/apps/commons/README.md)
+
 ## The two credentials
 
 | Field | What it is | What it proves |

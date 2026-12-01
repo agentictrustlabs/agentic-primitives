@@ -9,7 +9,7 @@
     "build": "vite build",
     "deploy": "vite build && wrangler deploy",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.ui.json",
-    "test": "echo \"(no tests)\""
+    "test": "node --test test/*.mjs"
   },
   "dependencies": {
     "@agenticprimitives/agent-account": "1.0.0-alpha.48",

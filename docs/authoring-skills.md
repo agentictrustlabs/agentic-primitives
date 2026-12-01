@@ -18,6 +18,8 @@ before you write anything.
 
 This guide is about the second. The first are just procedure documents — add one, run the sync script, done.
 
+The published email walkthrough follows `gmail.draft.create` and `gmail.message.send` from draft creation to a separate owner signature for sending. Use it to decide where a capability ends when a user reviews a draft. [From draft to send](https://richcanvas.ai/skills-in-practice)
+
 ## 2. Define the capability once
 
 The rule that makes this worth doing: **one semantic definition produces the agent surfaces and the UX

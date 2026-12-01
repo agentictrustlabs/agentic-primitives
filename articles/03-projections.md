@@ -38,4 +38,8 @@ Previously: [Day 2 — Identity that signs](02-identity-that-signs.md). Next: [D
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/projections) · Site publication 2026-09-03.
+
+## December 2026 reading note
+
+Follow a named agent from the resolver to its address. Use the address in subsequent calls so another name, a changed card or a stale listing cannot silently change the principal. [Read alongside this piece](../docs/estate-anatomy.md).

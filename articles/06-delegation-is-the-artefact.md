@@ -70,4 +70,8 @@ Previously: [Day 5 — Person, organization, service](05-person-org-service.md).
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/delegation-is-the-artefact) · Site publication 2026-09-06.
+
+## December 2026 reading note
+
+Inspect the delegation manager and its caveat enforcers together in the deployment set for your chain. A grant constructed for one manager and chain needs to be checked in that same context. [Read alongside this piece](../docs/contracts.md).

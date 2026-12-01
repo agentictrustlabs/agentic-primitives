@@ -31,4 +31,8 @@ Previously: [Day 14 — Two tiers that never meet](14-two-tiers.md). Next: [Day 
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/vault-is-the-record) · [LinkedIn edition](https://www.linkedin.com/pulse/day-15-vault-record-everything-else-cache-richard-pedersen-9l6fc) · Site publication 2026-09-13.
+
+## December 2026 reading note
+
+Try the rebuild test on Commons’ reading shelf. Its index can be regenerated from published writing. An original community post belongs in its owner’s vault because deleting the sole copy would destroy the record. [Read alongside this piece](../docs/principles.md).

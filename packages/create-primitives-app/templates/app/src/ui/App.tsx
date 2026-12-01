@@ -9,6 +9,12 @@ interface HomeLinks {
   connectedApps: string;
 }
 
+interface ChainDirectory {
+  network: string;
+  chainId: number;
+  records: { logicalName: string; address: string; abi: string | null }[];
+}
+
 interface DemoIdentity {
   handle: string;
   name: string;
@@ -21,7 +27,7 @@ export function App() {
   const [me, setMe] = useState<Me | null>(null);
   const [home, setHome] = useState<HomeLinks | null>(null);
   const [orgs, setOrgs] = useState<OrgSummary[]>([]);
-  const [chain, setChain] = useState<{ chainId: number; network: string; contracts: Record<string, string> } | null>(null);
+  const [chain, setChain] = useState<ChainDirectory | null>(null);
   const [error, setError] = useState<AppError | null>(null);
   const [booting, setBooting] = useState(true);
 
@@ -58,7 +64,7 @@ export function App() {
       }
       const who = await loadMe().catch(() => null);
       if (who) await loadOrgs(justConnected);
-      const ch = await api.get<{ chainId: number; network: string; contracts: Record<string, string> }>('/api/chain').catch(() => null);
+      const ch = await api.get<ChainDirectory>('/api/chain').catch(() => null);
       if (ch) setChain(ch);
       setBooting(false);
     })();
@@ -94,9 +100,9 @@ export function App() {
           <Identity me={me} home={home} />
           <Organizations orgs={orgs} home={home} onConnectOrg={setError} onRefresh={() => void loadOrgs(true)} />
           <BuildHint />
-          {chain && <ChainFacts chain={chain} />}
         </>
       )}
+      {chain ? <ChainFacts chain={chain} /> : <p className="muted">The contract directory is unavailable.</p>}
     </div>
   );
 }
@@ -288,29 +294,33 @@ function BuildHint() {
   );
 }
 
-function ChainFacts({ chain }: { chain: { chainId: number; network: string; contracts: Record<string, string> } }) {
-  const entries = Object.entries(chain.contracts);
+function ChainFacts({ chain }: { chain: ChainDirectory }) {
+  const [query, setQuery] = useState('');
+  const term = query.trim().toLowerCase();
+  const entries = chain.records.filter(({ logicalName, address }) =>
+    logicalName.toLowerCase().includes(term) || address.toLowerCase().includes(term),
+  );
   return (
-    <div className="panel">
-      <h2>Contracts on {chain.network}</h2>
-      <p className="muted">
-        Addresses from <code>@agenticprimitives/contracts</code> — the same artifact the gates read.
-        Do not re-type them into a config file.
-      </p>
-      <table className="facts">
-        <tbody>
-          <tr><td>chainId</td><td>{chain.chainId}</td></tr>
-          {entries.map(([k, v]) => (
-            <tr key={k}>
-              <td>{k}</td>
-              <td>
-                <a href={`https://sepolia.basescan.org/address/${v}`} target="_blank" rel="noreferrer">{v}</a>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <section className="panel directory" aria-labelledby="contracts-heading">
+      <h2 id="contracts-heading">Contracts on {chain.network}</h2>
+      <p className="muted">Release catalog for chain {chain.chainId}, including typed subregistries.</p>
+      <label>Find a contract by name or address
+        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+      </label>
+      <p className="muted" role="status">{entries.length} of {chain.records.length} contracts</p>
+      {query && <button className="ghost" onClick={() => setQuery('')}>Clear search</button>}
+      <ul>
+        {entries.map(({ logicalName, address, abi }) => (
+          <li key={logicalName}>
+            <strong>{logicalName}</strong>
+            <code>{chain.chainId === 84532
+              ? <a href={`https://sepolia.basescan.org/address/${address}`}>{address}</a>
+              : address}</code>
+            {abi && <small>ABI · {abi.split('/').pop()}</small>}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

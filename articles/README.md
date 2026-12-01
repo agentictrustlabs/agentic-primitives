@@ -1,6 +1,10 @@
-# The missing layer — a 21-part series
+# Articles
 
-Twenty-one pieces, published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1), that make the argument this kit exists to back up: the agentic web has a missing layer under discovery and protocols, and it is made of three things — an identity that can sign, authority that is checked at act time, and evidence the runtime does not own.
+Browse the [published writing index](publications.md) for the site essays, LinkedIn editions, RichCanvas guides and the Poker Night case study. For an implementation walkthrough, start with [the print-shop payment](richcanvas/agent-harness.md). For a worked example of evidence review, read [the translation audit](site/auditing-the-english-bible-translation.md).
+
+## The missing layer — a 21-part series
+
+The series makes the argument this kit exists to back up: the agentic web has a missing layer under discovery and protocols, and it is made of three things — an identity that can sign, authority that is checked at act time, and evidence the runtime does not own.
 
 Each piece states a line, says what is live and what is not, and ends with a question. The **articles** (Days 1, 6, 11, 16) carry the week's argument; the **posts** around them take one idea each.
 
@@ -39,13 +43,13 @@ Each piece states a line, says what is live and what is not, and ends with a que
 
 - **Day 16** — [Planner proposes, mandate authorizes, executor acts, receipt proves](16-planner-mandate-executor-receipt.md) *(article)*
 - **Day 17** — [Coordination is not orchestration](17-coordination-vs-orchestration.md)
-- **Day 18** — [Behaviour is generated; authority never is](18-behaviour-generated-authority-never.md)
+- **Day 18** — [Don’t build your app twice](site/18-dont-build-your-app-twice.md) · Kit edition: [Behaviour is generated; authority never is](18-behaviour-generated-authority-never.md)
 - **Day 19** — [Receipts that travel with the agent](19-receipts-that-travel.md)
 - **Day 20** — [HTTPS required, mTLS optional, admission always](20-https-mtls-admission.md)
 
 ## Close
 
-- **Day 21** — [What we got wrong, and the numbers we owe](21-what-we-owe.md)
+- **Day 21** — [Rails, not throttles](site/21-rails-not-throttles.md) · Kit edition: [What we got wrong, and the numbers we owe](21-what-we-owe.md)
 
 ## How the series maps to the kit
 

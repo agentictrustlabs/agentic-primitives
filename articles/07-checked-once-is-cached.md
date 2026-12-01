@@ -36,4 +36,8 @@ Previously: [Day 6 — Delegation is the artefact](06-delegation-is-the-artefact
 
 ---
 
-*Published on [LinkedIn](https://www.linkedin.com/in/richardpedersen1) as part of **The missing layer**, a 21-part series. The code behind it: [agentic-primitives](https://github.com/agentictrustlabs/agentic-primitives) — the developer kit — and the [source monorepo](https://github.com/agentictrustlabs/agenticprimitives).*
+[Publisher’s edition](https://agenticprimitives.dev/writing/checked-once-is-cached) · Site publication 2026-09-11.
+
+## December 2026 reading note
+
+Walk through the pause for owner approval in the RichCanvas payment example. If the grant is revoked during the pause, the resumed executor must check again before submitting the transfer. [Read alongside this piece](richcanvas/agent-harness.md).

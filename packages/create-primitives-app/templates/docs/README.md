@@ -3,8 +3,7 @@
 The developer kit for the Agentic Primitives substrate: 83 npm packages, Ethereum contracts on
 Base Sepolia, Faithchain and Hopechain, and three live services. If you read one file, read
 [principles.md](./principles.md) — everything else hangs off it. If you want the *why* in
-essay form, the [LinkedIn series](https://github.com/agentictrustlabs/agentic-primitives/blob/main/articles/README.md) — 21 pieces on the missing layer —
-is the argument the kit is built to back up.
+essay form, start with the [published writing index](https://github.com/agentictrustlabs/agentic-primitives/blob/main/articles/publications.md). It includes the original 21-part series and worked accounts of payments, discovery, translation and coaching.
 
 ## Build
 
@@ -30,7 +29,7 @@ is the argument the kit is built to back up.
 | [principles.md](./principles.md) | Twelve rules, each enforced by a real gate |
 | [architecture.md](./architecture.md) | Home, A2A, MCP, the harness, the ontology — who trusts whom, and why |
 | [products.md](./products.md) | The product map: nine offerings, three products, the harness program, what is in flight — with spec numbers and status |
-| [articles/](https://github.com/agentictrustlabs/agentic-primitives/blob/main/articles/README.md) | The 21-part series: anchor, projections, delegation, mandate, harness, receipts |
+| [articles/](https://github.com/agentictrustlabs/agentic-primitives/blob/main/articles/README.md) | Published writing and the 21-part series, with December reading notes and links to the original editions |
 
 ## Reference
 

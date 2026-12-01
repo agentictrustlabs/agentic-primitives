@@ -1,0 +1,414 @@
+[
+  {
+    "title": "A machine proposed a theory of the silicon interface. The hard part was building what could prove it wrong.",
+    "topic": "Materials science",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/testing-a-theory-of-the-interface-with-an-ontology",
+    "file": "site/testing-a-theory-of-the-interface-with-an-ontology.md",
+    "summary": "Can you predict what a semiconductor interface will be from how it was made? One command now takes a process history and returns thickness, composition, trap density and fixed charge for five kinds of interface, and says how far each number can be trusted. The scorecard, the hypotheses in play, and our odds of solving each part of the challenge, cell by cell.",
+    "date": "2026-11-10"
+  },
+  {
+    "title": "The language: how a process history and a model are written",
+    "topic": "Materials science",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/interface-language-for-emily",
+    "file": "site/interface-language-for-emily.md",
+    "summary": "What an ISL recipe and an ISL model look like, line by line: the six kinds of process, the five labels every number carries, what is checked before a program runs, what the language cannot yet say, and the observables it can predict.",
+    "date": "2026-11-10"
+  },
+  {
+    "title": "The vocabulary: what the ontology calls things",
+    "topic": "Materials science",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/interface-vocabulary-for-emily",
+    "file": "site/interface-vocabulary-for-emily.md",
+    "summary": "The 68 domain terms and 36 working terms of the interface ontology, each with its definition, who wrote it, whether any source in the library uses the words, and which sources. Seven terms have no source.",
+    "date": "2026-11-10"
+  },
+  {
+    "title": "Two measurements that would settle two open questions",
+    "topic": "Materials science",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/experiment-proposal-for-emily",
+    "file": "site/experiment-proposal-for-emily.md",
+    "summary": "One page: the SiC argon anneal that separates two forms of interface-state removal, and the silicon nitrogen anneal that separates two fixed-charge programs, with the predictions and what each outcome would mean.",
+    "date": "2026-11-10"
+  },
+  {
+    "title": "A Great Agent Harness requires an Agentic Primitives Substrate",
+    "topic": "Harness",
+    "source": "LinkedIn",
+    "url": "https://www.linkedin.com/pulse/great-agent-harness-requires-agentic-primitives-richard-pedersen-b6f6c",
+    "file": "linkedin/harness.md",
+    "summary": "Follow a request from admission to an answer. Grounding, checking a plan and obtaining a mandate are separate decisions, with different reasons to stop.",
+    "date": "2026-11-05"
+  },
+  {
+    "title": "Two machines translated the same Greek into the same language. Deciding which did it better turned out to be the hard part.",
+    "topic": "Translation",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/what-counts-as-a-better-translation",
+    "file": "site/what-counts-as-a-better-translation.md",
+    "summary": "Four machine translators into Kamano-Kafe, five complete books held back from all of them, and the measurement problem underneath: why chrF and BLEU rank them one way, why reference-free source checks rank them another, and what the team’s own published translation scores when you run those checks on it.",
+    "date": "2026-10-21"
+  },
+  {
+    "title": "Auditing the American English translation: ontology, agent harness, tests, and the workbench",
+    "topic": "Translation",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/auditing-the-english-bible-translation",
+    "file": "site/auditing-the-english-bible-translation.md",
+    "summary": "The procedure behind RBS 2026-10-19-v2.1: the skill artifacts that direct each harness step, the data those steps read, the Skills graph, the pre-registered tests, and the three-person workbench.",
+    "date": "2026-10-20"
+  },
+  {
+    "title": "Tar Melbene has no Bible, and the model does not know the language.",
+    "topic": "Translation",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/naba-a-language-the-model-does-not-know",
+    "file": "site/naba-a-language-the-model-does-not-know.md",
+    "summary": "How an experimental draft of Jonah and John in Tar Melbene (Naba) was made from open scholarship only: a lexicon whose every word cites a published source, orthography rules as data, gaps left in the verse, and the same ontology that holds the English edition.",
+    "date": "2026-10-20"
+  },
+  {
+    "title": "A machine translated the Bible from Hebrew and Greek. The hard part was making sure it didn’t cheat.",
+    "topic": "Translation",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/translating-the-bible-with-an-ontology",
+    "file": "site/translating-the-bible-with-an-ontology.md",
+    "summary": "How a new American English edition (rbs) is drafted from the original languages without copying the English Bibles the model remembers: an ontology that describes the text once, a translation loop held to it by checks, a test harness that measures the checker before the model, and a workbench where people decide — and why the same four parts apply to every tough problem a model cannot be trusted with alone.",
+    "date": "2026-10-18"
+  },
+  {
+    "title": "Your personal agent is the new walled garden",
+    "topic": "Architecture",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/tear-down-the-walled-garden-for-agents",
+    "file": "site/tear-down-the-walled-garden-for-agents.md",
+    "summary": "Muse, dots and Grok Bot put your agent, your identity, your credentials and the record of everything it did on a machine you do not control. That is the surveillance gatekeeper Coin Center warned about, rebuilt as a helper.",
+    "date": "2026-10-15"
+  },
+  {
+    "title": "Your Next Customer Has an Agent",
+    "topic": "Commerce",
+    "source": "LinkedIn",
+    "url": "https://www.linkedin.com/pulse/your-next-customer-has-agent-richard-pedersen-zfa1c",
+    "file": "linkedin/commerce.md",
+    "summary": "What a merchant needs to describe when the party discovering an offer, the party authorizing it and the service completing it can be different participants.",
+    "date": "2026-10-01"
+  },
+  {
+    "title": "HeartCoach Ask: an app-side harness, step by step",
+    "topic": "Harness",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/heartcoach-ask-harness",
+    "file": "site/heartcoach-ask-harness.md",
+    "summary": "How a cardiac coaching app turns an Ask into a consultation inside its own Worker — the two doors, the twelve steps, the ontology-driven gates for a care team — and six walked Asks from a patient and her cardiologist. The shortcut the next essay proposes to leave.",
+    "date": "2026-09-29"
+  },
+  {
+    "title": "Proposal: run the coach through the harness",
+    "topic": "Harness",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/coach-through-the-harness",
+    "file": "site/coach-through-the-harness.md",
+    "summary": "Move HeartCoach from an app-side harness under the patient’s session to the shape its archetypes describe: the patient’s agent asks, the coach service answers under a grant she signed, every act is a receipted step at her Home. The four missing pieces, the costs, four waves.",
+    "date": "2026-09-29"
+  },
+  {
+    "title": "The Ask at a person’s agent: from the words to the receipt",
+    "topic": "Harness",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/agent-ask-harness",
+    "file": "site/agent-ask-harness.md",
+    "summary": "One conversational ask at a person’s agent, followed through the harness in the order it runs — admitted, given its playbook, grounded and judged, planned around a skill, admitted as a plan, gated by authority step by step, executed, reconciled, receipted — with nine real asks walked in full.",
+    "date": "2026-09-29"
+  },
+  {
+    "title": "One Description of the World: How an Ontology Becomes a Rail",
+    "topic": "Ontology",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/one-description-of-the-world",
+    "file": "site/one-description-of-the-world.md",
+    "summary": "The ontology strategy behind Agentic Primitives: one formal description of the domain that every layer binds to by IRI, that never authorizes anything, and that the skills registry compiles into every agent, card, playbook and receipt.",
+    "date": "2026-09-20",
+    "linkedin": "https://www.linkedin.com/pulse/how-ontology-becomes-agentic-rail-richard-pedersen-7fujc"
+  },
+  {
+    "title": "Don’t build your app twice.",
+    "topic": "Harness",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/dont-build-your-app-twice",
+    "file": "site/18-dont-build-your-app-twice.md",
+    "summary": "Day 18. The screen and the conversation are two entrances to the same product. Define the feature once — and a definition grants nothing.",
+    "date": "2026-09-17",
+    "linkedin": "https://www.linkedin.com/pulse/day-18-dont-build-your-app-twice-richard-pedersen-fsygc"
+  },
+  {
+    "title": "HTTPS required, mTLS optional, admission always",
+    "topic": "Harness",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/https-mtls-admission",
+    "file": "20-https-mtls-admission.md",
+    "summary": "Day 20. A certificate is transport evidence, never authority.",
+    "date": "2026-09-17",
+    "linkedin": "https://www.linkedin.com/pulse/day-20-https-required-mtls-optional-admission-always-richard-pedersen-dlxxc"
+  },
+  {
+    "title": "Rails, not throttles",
+    "topic": "Harness",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/rails-not-throttles-day-21",
+    "file": "site/21-rails-not-throttles.md",
+    "summary": "Day 21. A throttle makes a dangerous agent slower. A rail makes an unauthorized act impossible to commit.",
+    "date": "2026-09-17",
+    "linkedin": "https://www.linkedin.com/pulse/day-21-rails-throttles-richard-pedersen-nyzjc"
+  },
+  {
+    "title": "Receipts that travel with the agent",
+    "topic": "Harness",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/receipts-that-travel",
+    "file": "19-receipts-that-travel.md",
+    "summary": "Day 19. Evidence is the owner’s, not the platform’s.",
+    "date": "2026-09-17",
+    "linkedin": "https://www.linkedin.com/pulse/day-19-receipts-travel-agent-richard-pedersen-ju8yc"
+  },
+  {
+    "title": "Coordination is not orchestration",
+    "topic": "Harness",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/coordination-vs-orchestration",
+    "file": "17-coordination-vs-orchestration.md",
+    "summary": "Day 17. Work between agents is a different plane from work inside one run.",
+    "date": "2026-09-14",
+    "linkedin": "https://www.linkedin.com/pulse/day-17-coordination-orchestration-richard-pedersen-kne9c"
+  },
+  {
+    "title": "Rails, Not Throttles: The AI Model We Need to Change Isn’t the LLM",
+    "topic": "Architecture",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/rails-not-throttles",
+    "file": "site/rails-not-throttles.md",
+    "summary": "Trust must be built into the infrastructure, not requested from the intelligence. Why pacing and emergency stops are throttles, and why agentic AI needs rails.",
+    "date": "2026-09-14",
+    "linkedin": "https://www.linkedin.com/pulse/rails-throttles-ai-model-we-need-change-isnt-llm-richard-pedersen-5tyvc"
+  },
+  {
+    "title": "My poker coach",
+    "topic": "Harness",
+    "source": "Poker Night",
+    "url": "https://github.com/agentictrustlabs/pokernight/blob/main/docs/articles/my-poker-coach.md",
+    "file": "case-studies/my-poker-coach.md",
+    "summary": "A named coach, a mid-hand consultation and a private club show how the same application can serve a player and an organization under separate grants.",
+    "date": "2026-09-13"
+  },
+  {
+    "title": "Planner proposes, mandate authorizes, executor acts, receipt proves",
+    "topic": "Harness",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/planner-mandate-executor-receipt",
+    "file": "16-planner-mandate-executor-receipt.md",
+    "summary": "Day 16. The authority-aware harness, compared honestly to LangGraph, MAF, Dapr and the OpenAI Agents SDK.",
+    "date": "2026-09-13",
+    "linkedin": "https://www.linkedin.com/pulse/day-16-planner-proposes-mandate-authorizes-executor-acts-pedersen-bgwkc"
+  },
+  {
+    "title": "The vault is the record; everything else is a cache",
+    "topic": "Discovery and privacy",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/vault-is-the-record",
+    "file": "15-vault-is-the-record.md",
+    "summary": "Day 15. If the runtime were wiped, the loss is a rebuild — never a bereavement.",
+    "date": "2026-09-13",
+    "linkedin": "https://www.linkedin.com/pulse/day-15-vault-record-everything-else-cache-richard-pedersen-9l6fc"
+  },
+  {
+    "title": "Be what registries are built from",
+    "topic": "Discovery and privacy",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/what-registries-are-built-from",
+    "file": "12-what-registries-are-built-from.md",
+    "summary": "Day 12. Many registries will exist. Ship the kit, not a tenant of one.",
+    "date": "2026-09-12",
+    "linkedin": "https://www.linkedin.com/pulse/day-12-what-registries-built-from-richard-pedersen-wabtc"
+  },
+  {
+    "title": "Resolution is not authority",
+    "topic": "Discovery and privacy",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/resolution-is-not-authority",
+    "file": "13-resolution-is-not-authority.md",
+    "summary": "Day 13. Being findable is never permission to act.",
+    "date": "2026-09-12",
+    "linkedin": "https://www.linkedin.com/pulse/day-13-resolution-authority-richard-pedersen-sflwc"
+  },
+  {
+    "title": "Trust is a graph, not a score",
+    "topic": "Discovery and privacy",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/trust-is-a-graph",
+    "file": "11-trust-is-a-graph.md",
+    "summary": "Day 11. Whether you should let this agent do that is a property of the pair of you.",
+    "date": "2026-09-12"
+  },
+  {
+    "title": "Two tiers of knowledge that never meet",
+    "topic": "Discovery and privacy",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/two-tiers",
+    "file": "14-two-tiers.md",
+    "summary": "Day 14. Public KB vs private vault. A generated query is never why something is disclosed.",
+    "date": "2026-09-12",
+    "linkedin": "https://www.linkedin.com/pulse/day-14-two-tiers-knowledge-never-meet-richard-pedersen-qabbc"
+  },
+  {
+    "title": "A grant that is checked once is a grant that is cached",
+    "topic": "Authority",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/checked-once-is-cached",
+    "file": "07-checked-once-is-cached.md",
+    "summary": "Day 7. Verify per step. Revocation is final at the next gate.",
+    "date": "2026-09-11"
+  },
+  {
+    "title": "The mandate: binding authority to one intent",
+    "topic": "Authority",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/the-mandate",
+    "file": "08-the-mandate.md",
+    "summary": "Day 8. A yes is not a reusable permission slip.",
+    "date": "2026-09-11"
+  },
+  {
+    "title": "The service that acts as an agent must never be that agent",
+    "topic": "Authority",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/the-key-is-a-delegate",
+    "file": "10-the-key-is-a-delegate.md",
+    "summary": "Day 10. A relying service signs with a revocable delegate, never the identity.",
+    "date": "2026-09-11"
+  },
+  {
+    "title": "“Send Alice 10 dollars” — confirmation is a signature",
+    "topic": "Authority",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/confirmation-is-a-signature",
+    "file": "09-confirmation-is-a-signature.md",
+    "summary": "Day 9. For high-risk acts, the confirmation IS the mandate.",
+    "date": "2026-09-11",
+    "linkedin": "https://www.linkedin.com/pulse/day-9-send-alice-10-dollars-confirmation-signature-richard-pedersen-xmjyc"
+  },
+  {
+    "title": "Delegation is the artefact, not the token",
+    "topic": "Authority",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/delegation-is-the-artefact",
+    "file": "06-delegation-is-the-artefact.md",
+    "summary": "Day 6. Permission is a signed grant with caveats — not a cached OAuth verdict.",
+    "date": "2026-09-06"
+  },
+  {
+    "title": "Every agent is a person, an organization, or a service",
+    "topic": "Identity",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/person-org-service",
+    "file": "05-person-org-service.md",
+    "summary": "Day 5. PROV-O’s trichotomy as law. A treasury is a service, never a new class.",
+    "date": "2026-09-05"
+  },
+  {
+    "title": "Credentials rotate. Identity doesn’t.",
+    "topic": "Identity",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/credentials-rotate",
+    "file": "04-credentials-rotate.md",
+    "summary": "Day 4. Lose a passkey: replace the key, never the address.",
+    "date": "2026-09-04"
+  },
+  {
+    "title": "Names, cards, registry entries: all projections",
+    "topic": "Identity",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/projections",
+    "file": "03-projections.md",
+    "summary": "Day 3. Delete a listing and you have lost a listing, not an identity.",
+    "date": "2026-09-03"
+  },
+  {
+    "title": "Your agent’s identity should be able to sign",
+    "topic": "Identity",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/identity-that-signs",
+    "file": "02-identity-that-signs.md",
+    "summary": "Day 2. The agent is a smart account, not a name, a token, or a document.",
+    "date": "2026-09-02",
+    "linkedin": "https://www.linkedin.com/pulse/day-2-your-agents-identity-should-able-sign-richard-pedersen-rqmqc"
+  },
+  {
+    "title": "The agentic web has a missing layer — and it isn’t discovery",
+    "topic": "Identity",
+    "source": "Agentic Primitives",
+    "url": "https://agenticprimitives.dev/writing/the-missing-layer",
+    "file": "01-the-missing-layer.md",
+    "summary": "Day 1 of 21. Identity, authority and evidence are substrate problems. A card format or a faster index cannot fix them.",
+    "date": "2026-09-01"
+  },
+  {
+    "title": "Agent Evidence, Receipts and Assurance",
+    "topic": "Evidence",
+    "source": "RichCanvas",
+    "url": "https://richcanvas.ai/evidence-and-assurance",
+    "file": "richcanvas/evidence-and-assurance.md",
+    "summary": "Connect receipts to actions and skill versions, then assess evidence against an explicit requirement while keeping missing findings visible."
+  },
+  {
+    "title": "Agent Identity, Custody and the Trust Graph",
+    "topic": "Identity",
+    "source": "RichCanvas",
+    "url": "https://richcanvas.ai/agent-identity",
+    "file": "richcanvas/agent-identity.md",
+    "summary": "How Agentic Primitives connects a person, organization or service to a verifiable account, rotatable credentials and signed relationships."
+  },
+  {
+    "title": "Agent Registries, Signed Cards and Discovery",
+    "topic": "Discovery and privacy",
+    "source": "RichCanvas",
+    "url": "https://richcanvas.ai/registry-and-discovery",
+    "file": "richcanvas/registry-and-discovery.md",
+    "summary": "Follow a discovery query through an agent registry to a candidate set. See how identity records, signed cards and capabilities relate to a later authority check."
+  },
+  {
+    "title": "Agent Skill Example: From Draft to Send",
+    "topic": "Harness",
+    "source": "RichCanvas",
+    "url": "https://richcanvas.ai/skills-in-practice",
+    "file": "richcanvas/skills-in-practice.md",
+    "summary": "Follow the Gmail draft and send skills through capability selection, a scoped mandate, owner approval and separate receipts."
+  },
+  {
+    "title": "Delegated Authority and Agent Mandates",
+    "topic": "Authority",
+    "source": "RichCanvas",
+    "url": "https://richcanvas.ai/delegated-authority",
+    "file": "richcanvas/delegated-authority.md",
+    "summary": "Model the author, delegate, action, resource and caveats of a grant. See how an agent’s authority is evaluated at the time of use."
+  },
+  {
+    "title": "The Agentic Trust Ontology Model",
+    "topic": "Ontology",
+    "source": "RichCanvas",
+    "url": "https://richcanvas.ai/ontology",
+    "file": "richcanvas/ontology.md",
+    "summary": "Understand how Agentic Trust connects authors, delegates, capabilities, versioned skills, coordination plans and execution records."
+  },
+  {
+    "title": "The Ontology-Driven Agent Harness",
+    "topic": "Harness",
+    "source": "RichCanvas",
+    "url": "https://richcanvas.ai/agent-harness",
+    "file": "richcanvas/agent-harness.md",
+    "summary": "Follow an ontology-grounded request through a pinned playbook, skill selection, a live authority check, execution and a portable receipt."
+  }
+]
