@@ -1,18 +1,12 @@
 # npm SDK
 
-75 published libraries under [`@agenticprimitives`](https://www.npmjs.com/org/agenticprimitives).
+83 published libraries under [`@agenticprimitives`](https://www.npmjs.com/org/agenticprimitives).
 You will not use most of them. A relying app starts with six, plus the two workspace wrappers this
 kit ships.
 
-Pin exactly. Two alpha lines run concurrently (`1.0.0-alpha.24` and `0.0.0-alpha.N`). The root
-`package.json` `pnpm.overrides` is the known-good tree — copy it, or resolve the whole set from
-[`catalog/packages.json`](../catalog/packages.json).
-
-```sh
-pnpm add @agenticprimitives/types @agenticprimitives/connect-client \
-         @agenticprimitives/delegation @agenticprimitives/contracts \
-         @agenticprimitives/home @agenticprimitives/fabric
-```
+For an existing workspace, select the exact versions of `types`, `connect-client`, `delegation`,
+`contracts`, `home` and `fabric` from the [package catalog](../catalog/packages.json).
+The Developer MCP’s `packages_describe` tool returns the exact install command for each name.
 
 Or scaffold and let the workspace wrappers pull them in: [create-app.md](./create-app.md).
 
@@ -25,7 +19,7 @@ Or scaffold and let the workspace wrappers pull them in: [create-app.md](./creat
 | `delegation` | `@agenticprimitives/delegation` | Build, hash, verify EIP-712 delegations + caveats |
 | `home` | `@agenticprimitives/home` | Home manifest schema, fail-closed validators |
 | `fabric` | `@agenticprimitives/fabric` | Envelopes, topic boards, inbox projections |
-| `contracts` | `@agenticprimitives/contracts/deployments-json/base-sepolia` | Addresses + ABIs as shipped data |
+| `contracts` | `@agenticprimitives/contracts/deployments-json/hopechain` | Addresses + ABIs as shipped data |
 
 When your app grows past a relying app — when it runs its own agent, plans, and acts under a
 mandate — the next three are `harness`, `orchestration`, and `tool-policy`. See
@@ -44,20 +38,19 @@ A2A rail. Use those unless you are writing a Home or a gate.
 ## Contracts from npm
 
 ```ts
-import deployments from '@agenticprimitives/contracts/deployments-json/base-sepolia';
+import deployments from '@agenticprimitives/contracts/deployments/hopechain';
 import { hashDelegation } from '@agenticprimitives/delegation';
 
 const hash = hashDelegation(
   { ...wire, salt: BigInt(wire.salt) },
-  84532,
+  deployments.chainId,
   deployments.delegationManager,
 );
 ```
 
-`@agenticprimitives/contracts` has **no default entry**. Subpaths only (`/deployments-json/base-sepolia`,
-`/deployments/base-sepolia` typed, `/abi`). That is deliberate. Do not re-type addresses into a
-config file — a redeploy then makes your UI lie. The map is flat except for one nested object,
-`permissionlessSubregistries` (one typed-suffix subregistry per agent class). Full map:
+`@agenticprimitives/contracts` has **no default entry**. Subpaths only (`/deployments-json/hopechain`,
+`/deployments/hopechain` typed, `/abi`). That is deliberate. Do not re-type addresses into a
+config file — a redeploy then makes your UI lie. Chain manifests also carry metadata, role addresses and maps of subregistries. Resolve the active contracts from the release index.
 [contracts.md](./contracts.md).
 
 ## Authority — never hand-roll
@@ -97,20 +90,6 @@ The full catalog, with the one-way dependency rule: [packages.md](./packages.md)
 
 ## Versioning
 
-Alpha. Pin the name **and** the transitive tree:
-
-```json
-"pnpm": {
-  "overrides": {
-    "@agenticprimitives/delegation": "1.0.0-alpha.24",
-    "@agenticprimitives/connect-client": "1.0.0-alpha.14"
-  }
-}
-```
-
-Floating `^` across the two release lines is how you get a type error that names the wrong package.
-
-In a product repository built with `@agenticprimitives/create-app`, `npx ap upgrade --pin
-1.0.0-alpha.24` (or `--canary`) rewrites every pin to one coherent set and `npx ap doctor` reports
-an incoherent lock as a finding. That is the same discipline this kit's `pnpm release:validate`
-enforces on its own overrides.
+Each package has its own exact version. The [catalog](../catalog/packages.json) records them and
+the [workspace manifest](../package.json) shows the overrides. Run `pnpm install --frozen-lockfile`
+to install this snapshot. Check the installed tree with `pnpm check:packages`.

@@ -69,6 +69,15 @@ for (const { name, version } of pkgCatalog.packages) {
   if (manifestPins.get(name) !== version) bad(`package pin drift: ${name} catalog=${version} manifest=${manifestPins.get(name)}`);
   if (!name.startsWith('@agenticprimitives/')) bad(`unexpected package in catalog: ${name}`);
 }
+const catalogWorkspace = readJson('packages/catalog/package.json');
+const workspacePins = Object.entries(catalogWorkspace.dependencies).filter(([name]) => name.startsWith('@agenticprimitives/'));
+if (workspacePins.length !== manifestPins.size) bad('workspace package count differs from the release');
+for (const [name, version] of workspacePins) {
+  if (manifestPins.get(name) !== version) bad(`workspace pin ${name}@${version} differs from the release`);
+}
+if (manifest.sources.agenticprimitives?.commit !== catalogWorkspace.upstreamSnapshot.commit) {
+  bad('upstream source revision differs from the package snapshot');
+}
 const skillCatalog = readJson('catalog/skills.json');
 const skillDirs = readdirSync(join(ROOT, 'skills'), { withFileTypes: true })
   .filter((e) => e.isDirectory()).map((e) => e.name).sort();
@@ -81,6 +90,8 @@ if (failures === before) console.log('  ok — packages and skills catalogs matc
 section('contract deployment records');
 const depSchema = readJson('schemas/contract-deployment.schema.json');
 const addressRe = new RegExp(depSchema.properties.address.pattern);
+const contractCatalog = readJson('catalog/contracts.json');
+const indexedContracts = [];
 let recordCount = 0;
 for (const chain of manifest.supportedChains) {
   // Addresses are unique per chain, not across chains — the same CREATE2 salt lands the same
@@ -90,12 +101,16 @@ for (const chain of manifest.supportedChains) {
   const dir = join(ROOT, 'contracts', 'deployments', chain.caip2.replace(':', '-'), setId);
   if (!existsSync(dir)) { bad(`missing deployment set directory for ${chain.caip2} (${setId})`); continue; }
   const index = readJson(relative(ROOT, join(dir, 'index.json')));
+  if (index.source.version !== manifestPins.get(index.source.package)) bad(`${setId}: contracts package pin mismatch`);
   for (const entry of index.contracts) {
+    indexedContracts.push({ ...entry, chain: chain.caip2 });
     const rel = relative(ROOT, join(dir, `${entry.logicalName}.json`));
     if (!existsSync(join(ROOT, rel))) { bad(`index lists ${entry.logicalName} but ${rel} is missing`); continue; }
     const record = readJson(rel);
     recordCount += 1;
     checkRequired(record, depSchema, entry.logicalName);
+    if (record.address !== entry.address || record.artifacts.abi !== entry.abi) bad(`${rel}: deployment index mismatch`);
+    if (record.source.packageVersion !== index.source.version) bad(`${rel}: source version mismatch`);
     if (!addressRe.test(record.address)) bad(`${entry.logicalName}: bad address ${record.address}`);
     if (record.chain.chainId !== chain.chainId) bad(`${entry.logicalName}: chainId mismatch`);
     if (!depSchema.properties.status.enum.includes(record.status)) bad(`${entry.logicalName}: bad status ${record.status}`);
@@ -111,6 +126,9 @@ for (const chain of manifest.supportedChains) {
       }
     }
   }
+}
+if (contractCatalog.count !== recordCount || JSON.stringify(contractCatalog.contracts) !== JSON.stringify(indexedContracts)) {
+  bad('catalog/contracts.json differs from the chain deployment indexes');
 }
 if (failures === before) console.log(`  ok — ${recordCount} records, addresses unique, ABI digests match`);
 

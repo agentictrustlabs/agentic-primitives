@@ -38,19 +38,17 @@ const flag = (name, fallback) => {
 };
 
 const SOURCE = ROOT;
-const RELEASE = flag('--release', '2026.09.0-pilot.1');
+const RELEASE = flag('--release', '2026.12.0-pilot.1');
 const STATUS = 'pilot';
 
 // Addresses in the deployments map that are operational accounts, not contracts.
-// They get listed as roles, never as deployment records — an EOA has no runtime
-// code and a record claiming otherwise would fail its own verification.
-const ACCOUNT_ROLES = new Set(['deployer', 'governanceGuardian']);
+// A role may be held by an EOA or a Smart Agent. The role itself is not a contract deployment.
+const ACCOUNT_ROLES = new Set([
+  'deployer', 'governanceGuardian', 'timelockAdmin', 'timelockExecutors', 'timelockProposers',
+  'namingInitializer', 'namingInitializerPending', 'namingFeeTreasury', 'namingServiceAgent',
+]);
 
-// The chains the published contracts package carries deployment records for. Base Sepolia is the
-// public reference testnet — anyone can read it, and doctor verifies runtime code there. The
-// estate chain (34348) is where the mandate path (DigestBindingEnforcer, PaymentEnforcer) runs
-// live behind a gated RPC; its records are resolved from the same artifact so a builder can
-// name the addresses, but nothing here can reach the chain to verify them.
+// The estate RPC gateways require credentials. Their public read relays accept eth_getCode.
 const CHAINS = [
   {
     file: 'deployments-base-sepolia.json',
@@ -66,9 +64,18 @@ const CHAINS = [
     slug: 'faithchain',
     name: 'Faithchain (estate chain)',
     tier: 'estate-private',
-    rpc: null,
+    rpc: 'https://a2a.faithnet.io/rpc',
     explorer: null,
-    note: 'Private estate chain behind a gated RPC. Addresses are resolved from the published package; runtime code is not verifiable from here.',
+    note: 'Hosts the shared estate projection registry and priced naming roots.',
+  },
+  {
+    file: 'deployments-hopechain.json',
+    slug: 'hopechain',
+    name: 'Hopechain',
+    tier: 'estate-private',
+    rpc: 'https://a2a.impact-agent.io/rpc',
+    explorer: null,
+    note: 'Impact Agent estate. Federation uses the shared estateProjectionRegistry on Faithchain.',
   },
 ];
 
@@ -116,6 +123,9 @@ writeJson(join(ROOT, 'catalog', 'packages.json'), {
 
 // ── 2. Contract artifacts + deployment records ────────────────────────────────────────────────
 const contractsPkg = readJson(join(contractsPkgDir, 'package.json'));
+if (catalogPkg.dependencies[contractsPkg.name] !== contractsPkg.version) {
+  fail('installed contracts version differs from the catalog pin; run pnpm install');
+}
 
 // ABIs, copied from the published package so the devkit serves the same artifact
 // applications install — never a re-typed copy.
@@ -135,28 +145,44 @@ const ABI_ALIASES = {
   agentAccountImplementation: 'AgentAccount',
   agentNameResolver: 'AgentNameAttributeResolver',
   permissionlessSubregistry: 'PermissionlessSubregistry',
-  permissionlessSubregistryDemoAgent: null,
+  permissionlessSubregistryDemoAgent: 'PermissionlessSubregistry',
   entryPoint: null, // canonical ERC-4337 EntryPoint — its ABI ships with account-abstraction, not here
   timelockController: null, // OpenZeppelin TimelockController — its ABI ships with openzeppelin-contracts
   mockUsdc: 'MockUSDC',
 };
 
-// The published map is flat except for one nested object: the typed-suffix subregistries
-// (`.me`, `.org`, `.team`, `.svc`, `.treasury`, …), one PermissionlessSubregistry each. They are
-// flattened to `permissionlessSubregistries.<suffix>` so every record is one address.
+// Only current deployments belong in the resolver. Generation 4 also ships historical
+// addresses in underscore-prefixed notes, role arrays and non-address configuration.
 function flattenDeployments(deployed) {
-  const out = [];
-  for (const [key, value] of Object.entries(deployed)) {
-    if (key === 'chainId') continue;
-    if (value && typeof value === 'object') {
-      for (const [suffix, address] of Object.entries(value)) {
-        out.push([`${key}.${suffix}`, String(address), 'PermissionlessSubregistry']);
-      }
-      continue;
-    }
-    out.push([key, String(value), null]);
+  const records = [];
+  const roles = [];
+  const addressPattern = /^0x[0-9a-fA-F]{40}$/;
+  function add(name, address, abi = null) {
+    if (!addressPattern.test(address)) fail(`invalid deployment address for ${name}`);
+    records.push([name, address, abi]);
   }
-  return out.sort(([a], [b]) => a.localeCompare(b));
+  for (const [key, value] of Object.entries(deployed)) {
+    if (key.startsWith('_')) continue;
+    if (ACCOUNT_ROLES.has(key)) {
+      for (const address of Array.isArray(value) ? value : [value]) {
+        if (!addressPattern.test(address)) fail(`invalid account address for ${key}`);
+        if (!/^0x0{40}$/.test(address)) roles.push({ role: key, address, kind: 'account' });
+      }
+    } else if (key === 'permissionlessSubregistries' || key === 'pricedSubregistries') {
+      for (const [suffix, address] of Object.entries(value)) {
+        add(`${key}.${suffix}`, address, key === 'pricedSubregistries' ? 'PricedSubregistry' : 'PermissionlessSubregistry');
+      }
+    } else if (key === 'namingCoin') {
+      add(key, value.address);
+    } else if (key === 'permissionlessSubregistry' && deployed._permissionlessSubregistryRetired) {
+      continue;
+    } else if (key === 'estateProjectionRegistry' && deployed._neutralGroundNote) {
+      continue; // The Hopechain copy is explicitly excluded from federation by its manifest.
+    } else if (typeof value === 'string' && addressPattern.test(value)) {
+      add(key, value);
+    }
+  }
+  return { records: records.sort(([a], [b]) => a.localeCompare(b)), roles };
 }
 
 rmSync(join(ROOT, 'contracts', 'deployments'), { recursive: true, force: true });
@@ -171,17 +197,16 @@ for (const chain of CHAINS) {
   const chainId = Number(deployed.chainId);
   const caip2 = `eip155:${chainId}`;
   const deploymentSetId = `${chain.slug}-${RELEASE.split('-')[0]}`;
-  const chainInfo = { caip2, chainId, name: chain.name };
+  const chainInfo = {
+    caip2, chainId, name: chain.name,
+    ...(deployed.contractsGeneration ? { contractsGeneration: deployed.contractsGeneration } : {}),
+  };
   const deployDir = join(ROOT, 'contracts', 'deployments', caip2.replace(':', '-'), deploymentSetId);
   mkdirSync(deployDir, { recursive: true });
 
   const records = [];
-  const roles = [];
-  for (const [logicalName, address, forcedAbi] of flattenDeployments(deployed)) {
-    if (ACCOUNT_ROLES.has(logicalName)) {
-      roles.push({ role: logicalName, address, kind: 'account' });
-      continue;
-    }
+  const { records: addresses, roles } = flattenDeployments(deployed);
+  for (const [logicalName, address, forcedAbi] of addresses) {
     const abiName =
       forcedAbi ??
       (logicalName in ABI_ALIASES
@@ -206,6 +231,7 @@ for (const chain of CHAINS) {
         packageVersion: contractsPkg.version,
         repository: contractsPkg.repository?.url ?? null,
         recordedFrom: chain.file,
+        ...(deployed.sourceCommit ? { deploymentSourceCommit: deployed.sourceCommit } : {}),
       },
       compiler: {
         toolchain: 'foundry',
@@ -283,15 +309,18 @@ writeJson(join(ROOT, 'catalog', 'skills.json'), {
 
 // ── 4. The release manifest ───────────────────────────────────────────────────────────────────
 const sourceCommit = git('rev-parse HEAD');
-const sourceCommitTime = git('show -s --format=%cI HEAD');
 
 writeJson(join(ROOT, 'release-manifest.json'), {
   $schema: './schemas/release-manifest.schema.json',
   schemaVersion: SCHEMA_VERSION,
   release: RELEASE,
   status: STATUS,
-  generatedAt: sourceCommitTime ?? new Date().toISOString(),
+  generatedAt: catalogPkg.upstreamSnapshot.committedAt,
   sources: {
+    agenticprimitives: {
+      ...catalogPkg.upstreamSnapshot,
+      role: 'upstream package manifests, Ethereum deployments and documentation baseline',
+    },
     'agentic-primitives': {
       repository: 'https://github.com/agentictrustlabs/agentic-primitives',
       commit: sourceCommit,
@@ -307,9 +336,9 @@ writeJson(join(ROOT, 'release-manifest.json'), {
   supportedChains,
   endpoints: {
     home: 'https://www.impact-agent.me',
-    a2a: 'https://demo-a2a-production.richardpedersen3.workers.dev',
-    mcp: 'https://demo-mcp-production.richardpedersen3.workers.dev',
-    note: 'Reference testnet deployments. Learn the model here; do not put real value through it.',
+    a2a: 'https://a2a.impact-agent.io',
+    mcp: 'https://mcp.impact-agent.io',
+    note: 'Impact Agent pilot estate on Hopechain (eip155:34349).',
   },
   packages,
   contractReleases: [

@@ -1,7 +1,7 @@
 # Documentation
 
-The developer kit for the Agentic Primitives substrate: 75 npm packages, Ethereum contracts on
-Base Sepolia (and the estate chain), and three live services. If you read one file, read
+The developer kit for the Agentic Primitives substrate: 83 npm packages, Ethereum contracts on
+Base Sepolia, Faithchain and Hopechain, and three live services. If you read one file, read
 [principles.md](./principles.md) — everything else hangs off it. If you want the *why* in
 essay form, the [LinkedIn series](https://github.com/agentictrustlabs/agentic-primitives/blob/main/articles/README.md) — 21 pieces on the missing layer —
 is the argument the kit is built to back up.
@@ -37,8 +37,8 @@ is the argument the kit is built to back up.
 | | |
 | --- | --- |
 | [sdk.md](./sdk.md) | The npm packages a builder actually imports |
-| [packages.md](./packages.md) | The full 75-package catalog, grouped — including the harness and the `ap` CLI |
-| [contracts.md](./contracts.md) | Deployed addresses on two chains, caveat enforcers, the mandate shape, reading the chain |
+| [packages.md](./packages.md) | The full 83-package catalog, grouped — including the harness and the `ap` CLI |
+| [contracts.md](./contracts.md) | Deployed addresses on three chains, caveat enforcers, the mandate shape, reading the chain |
 | [release-binding.md](./release-binding.md) | The manifest, deployment records, doctor, Developer MCP |
 | [interactions-api.md](./interactions-api.md) | Every op, including what a third-party app cannot call |
 | [live-endpoints.md](./live-endpoints.md) | Exact routes on the three live services |

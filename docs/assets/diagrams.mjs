@@ -181,7 +181,7 @@ function substrateScope() {
   b += arrow(L + Wd / 2, 514, L + Wd / 2, 556, { stroke: C.gray, marker: 'arrowGray', label: 'import @agenticprimitives/* at exact, coherent versions — never a fork' });
 
   // Row 2: the nine offerings (packages)
-  b += text(L, 582, 'RING 0 — 75 PACKAGES AS NINE OFFERINGS (an offering depends only on those below it)', { size: 16, weight: 800, fill: C.muted });
+  b += text(L, 582, 'RING 0 — 83 PACKAGES AS NINE OFFERINGS (an offering depends only on those below it)', { size: 16, weight: 800, fill: C.muted });
   const offs = [
     ['Harness', ['harness · orchestration', 'context · evaluation', 'plan → verify → approve', '→ re-verify → act → receipt'], C.amber, C.amberLight],
     ['Coordination', ['coordination · collaboration', 'situations · organization', 'fabric · intent-engagement', 'endeavor · commitment'], C.teal, C.tealLight],
@@ -210,9 +210,9 @@ function substrateScope() {
 
   // Row 3: chain
   b += box(L, 1002, Wd, 98, { fill: C.navy, stroke: C.navy });
-  b += text(L + 24, 1036, 'CHAIN — 43 contracts · Base Sepolia (public, verified) + the estate chain (mandate path)', { size: 22, weight: 800, fill: C.white });
-  b += text(L + 24, 1064, 'AgentAccount + Factory (ERC-4337 / 7579 / 1271) · CustodyPolicy · DelegationManager + 8 caveat enforcers incl. DigestBinding + Payment · typed-name registries', { size: 15, fill: '#d6dfeb' });
-  b += text(L + 24, 1086, 'ontology + shape registries · attestation · agreement · payment receipt · registry base · governance + timelock', { size: 15, fill: '#d6dfeb' });
+  b += text(L + 24, 1036, 'CHAIN — 148 deployment records · Base Sepolia (42) · Faithchain (60) · Hopechain (46)', { size: 22, weight: 800, fill: C.white });
+  b += text(L + 24, 1064, 'AgentAccount + Factory (ERC-4337 / 7579 / 1271) · CustodyPolicy · DelegationManager + caveat enforcers incl. DigestBinding + Payment · typed-name registries', { size: 15, fill: '#d6dfeb' });
+  b += text(L + 24, 1086, 'ontology + shape registries · attestation · agreement · receipt anchors · estate projections · priced names · governance + timelock', { size: 15, fill: '#d6dfeb' });
 
   // Right-side cross-cutting annotations between rails and content
   return svg(W, H, 'The scope of the Agentic Primitives substrate',

@@ -1,0 +1,365 @@
+{
+  "schemaVersion": "1.0.0",
+  "deploymentSet": "faithchain-2026.12.0",
+  "release": "2026.12.0-pilot.1",
+  "status": "pilot",
+  "chain": {
+    "caip2": "eip155:34348",
+    "chainId": 34348,
+    "name": "Faithchain (estate chain)",
+    "contractsGeneration": 4
+  },
+  "tier": "estate-private",
+  "rpc": "https://a2a.faithnet.io/rpc",
+  "explorer": null,
+  "note": "Hosts the shared estate projection registry and priced naming roots.",
+  "source": {
+    "package": "@agenticprimitives/contracts",
+    "version": "1.0.0-alpha.48",
+    "file": "deployments-faithchain.json"
+  },
+  "contracts": [
+    {
+      "logicalName": "agentAccountFactory",
+      "address": "0xAa0a4B69702145Eb5BBaA3ED3c66919aA1fa7C5c",
+      "abi": "contracts/abis/AgentAccountFactory.json"
+    },
+    {
+      "logicalName": "agentAccountImplementation",
+      "address": "0x9773d1703125956c49BF125633017BD5b4178bAe",
+      "abi": "contracts/abis/AgentAccount.json"
+    },
+    {
+      "logicalName": "agenticGovernance",
+      "address": "0x87Aee9AaC046b0cc1CE83415edF8fC1e6EbeD93C",
+      "abi": "contracts/abis/AgenticGovernance.json"
+    },
+    {
+      "logicalName": "agentNameRegistry",
+      "address": "0x9BE6c96F198a7EDaE0Bb80c98A68EB76Cb85a4bC",
+      "abi": "contracts/abis/AgentNameRegistry.json"
+    },
+    {
+      "logicalName": "agentNameResolver",
+      "address": "0x27e993A42E055C52F8fa193883e4fBE08941bE4A",
+      "abi": "contracts/abis/AgentNameAttributeResolver.json"
+    },
+    {
+      "logicalName": "agentNameUniversalResolver",
+      "address": "0x56B6FBe849356a1D89d024DcA8abf74BF828bF4f",
+      "abi": "contracts/abis/AgentNameUniversalResolver.json"
+    },
+    {
+      "logicalName": "agentProfileResolver",
+      "address": "0xc86d67D5ef2ed185e26a5f97f63e506CdA4e45C1",
+      "abi": "contracts/abis/AgentProfileResolver.json"
+    },
+    {
+      "logicalName": "agentRegistryBase",
+      "address": "0xd6BD744c459F350FCf6A21B5CF8c4F43C92770dC",
+      "abi": "contracts/abis/AgentRegistryBase.json"
+    },
+    {
+      "logicalName": "agentRelationship",
+      "address": "0xa5556Adc4202c1d2dC826a66dBCDad3c50E11BB5",
+      "abi": "contracts/abis/AgentRelationship.json"
+    },
+    {
+      "logicalName": "agreementRegistry",
+      "address": "0x930b72d4Ee580F998294ecF78bB652fdfA68c1eC",
+      "abi": "contracts/abis/AgreementRegistry.json"
+    },
+    {
+      "logicalName": "allowedMethodsEnforcer",
+      "address": "0x2d1C7730D29Ba8aEE1D02f59eF0BBE88b439560e",
+      "abi": "contracts/abis/AllowedMethodsEnforcer.json"
+    },
+    {
+      "logicalName": "allowedTargetsEnforcer",
+      "address": "0x8421F81d4F5f7f64F2e518d8b2a12ef4C1d11088",
+      "abi": "contracts/abis/AllowedTargetsEnforcer.json"
+    },
+    {
+      "logicalName": "approvedHashRegistry",
+      "address": "0xF67b169d528bfc93eF7b45684CF2429CA6939Bc0",
+      "abi": "contracts/abis/ApprovedHashRegistry.json"
+    },
+    {
+      "logicalName": "attestationRegistry",
+      "address": "0xE135d506b9A9B62e0B5D4F682212c7224aa6566F",
+      "abi": "contracts/abis/AttestationRegistry.json"
+    },
+    {
+      "logicalName": "callDataHashEnforcer",
+      "address": "0xEE0a074f22bDD4834Ec0D7c71a5A6Ed0e3C92f9C",
+      "abi": "contracts/abis/CallDataHashEnforcer.json"
+    },
+    {
+      "logicalName": "custodyPolicy",
+      "address": "0xEc25B780A18c92a14ff1d75D1C0e87f6396b2925",
+      "abi": "contracts/abis/CustodyPolicy.json"
+    },
+    {
+      "logicalName": "delegationManager",
+      "address": "0x3BBeCcC7a52E1CE04a3BF7E7404D3BCBF566C490",
+      "abi": "contracts/abis/DelegationManager.json"
+    },
+    {
+      "logicalName": "digestBindingEnforcer",
+      "address": "0x67A707EeAf1bCF0d529ee66E648fD15Dee8bB69E",
+      "abi": "contracts/abis/DigestBindingEnforcer.json"
+    },
+    {
+      "logicalName": "entryPoint",
+      "address": "0x107060f796bdf2495C6Ce9074ED49fe785bfFE0b",
+      "abi": null
+    },
+    {
+      "logicalName": "estateProjectionRegistry",
+      "address": "0x489E2b147C7F13fCf1c9e7A827a4D9Fd7bE2FEb9",
+      "abi": "contracts/abis/EstateProjectionRegistry.json"
+    },
+    {
+      "logicalName": "geoFeatureRegistry",
+      "address": "0xf25Df96F187d3a55FD45D08E7b77f9B177189BbA",
+      "abi": "contracts/abis/GeoFeatureRegistry.json"
+    },
+    {
+      "logicalName": "mockUsdc",
+      "address": "0xAe86bE64FAeC447e58DE215787e400DaDDD0FC89",
+      "abi": "contracts/abis/MockUSDC.json"
+    },
+    {
+      "logicalName": "namingCoin",
+      "address": "0xa14E4a9447607c1233DcE34dB6Ead47C094f6141",
+      "abi": null
+    },
+    {
+      "logicalName": "ontologyTermRegistry",
+      "address": "0x5ffc1F2a8002DCb0d38CcC0c9F9454c7B0ed867C",
+      "abi": "contracts/abis/OntologyTermRegistry.json"
+    },
+    {
+      "logicalName": "payloadClassesEnforcer",
+      "address": "0x5f0B610CB6000a49A4825992b474Fb126FDE98dB",
+      "abi": "contracts/abis/PayloadClassesEnforcer.json"
+    },
+    {
+      "logicalName": "paymentEnforcer",
+      "address": "0x17DD386Ecd2844494F96C8829685E4ffde0DF9fd",
+      "abi": "contracts/abis/PaymentEnforcer.json"
+    },
+    {
+      "logicalName": "paymentReceiptRegistry",
+      "address": "0x40902F79b4E27fA76D4D6642454fE072de8b8565",
+      "abi": "contracts/abis/PaymentReceiptRegistry.json"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.church",
+      "address": "0x3ac0e53487282C824155753E71561d3874250e09",
+      "abi": "contracts/abis/PermissionlessSubregistry.json"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.circle",
+      "address": "0xF9467AdB14501F3D67Dee9262b7Ff333C13C2b89",
+      "abi": "contracts/abis/PermissionlessSubregistry.json"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.household",
+      "address": "0x3c881EB821b6d87B8341199d50DF11dd608a87ba",
+      "abi": "contracts/abis/PermissionlessSubregistry.json"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.me",
+      "address": "0xbfdBCdb1C8C3D6eBf2cA71e98Dd791a2f95E6421",
+      "abi": "contracts/abis/PermissionlessSubregistry.json"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.org",
+      "address": "0xe2Ede123F2cb00A808e1fE44FdBE498F9A4500D8",
+      "abi": "contracts/abis/PermissionlessSubregistry.json"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.registry",
+      "address": "0x7a56749DBE03AAF998868ACd5054bB9a85293eA4",
+      "abi": "contracts/abis/PermissionlessSubregistry.json"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.svc",
+      "address": "0xB31cc796C7c03fA512539bc5Cc375d84181D005C",
+      "abi": "contracts/abis/PermissionlessSubregistry.json"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.team",
+      "address": "0x59D0D9e041C7c32546341EC37Ab81C8E5403E773",
+      "abi": "contracts/abis/PermissionlessSubregistry.json"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.treasury",
+      "address": "0x65d3De43693BC4F17069Eef59ce2b8210a5B12cd",
+      "abi": "contracts/abis/PermissionlessSubregistry.json"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.workspace",
+      "address": "0x19F75059c506931622279fe9F02F09321Df7E025",
+      "abi": "contracts/abis/PermissionlessSubregistry.json"
+    },
+    {
+      "logicalName": "permissionlessSubregistryDemoAgent",
+      "address": "0x72eF3F8A72439dCe25e67B4a932CC6eF46D09D6e",
+      "abi": "contracts/abis/PermissionlessSubregistry.json"
+    },
+    {
+      "logicalName": "pricedSubregistries.church",
+      "address": "0x8225B12d4A62b62aC10DA6198B8709FDcf8d7090",
+      "abi": "contracts/abis/PricedSubregistry.json"
+    },
+    {
+      "logicalName": "pricedSubregistries.circle",
+      "address": "0xc4CEdDD6EFb92758cEf83232fe47736F5f4aeB95",
+      "abi": "contracts/abis/PricedSubregistry.json"
+    },
+    {
+      "logicalName": "pricedSubregistries.household",
+      "address": "0x0996bb5EA5979384c742ed15c1A20F7BB69058DD",
+      "abi": "contracts/abis/PricedSubregistry.json"
+    },
+    {
+      "logicalName": "pricedSubregistries.me",
+      "address": "0x19B7d8F639e31E7E837AF18f583D9c767450FA86",
+      "abi": "contracts/abis/PricedSubregistry.json"
+    },
+    {
+      "logicalName": "pricedSubregistries.org",
+      "address": "0xC2817cfE073c1D2D74F66Fe1f2fD87a8859Fc44e",
+      "abi": "contracts/abis/PricedSubregistry.json"
+    },
+    {
+      "logicalName": "pricedSubregistries.registry",
+      "address": "0x3234b1dEEEee8Ec8132213dD92F08732eE34bEe8",
+      "abi": "contracts/abis/PricedSubregistry.json"
+    },
+    {
+      "logicalName": "pricedSubregistries.svc",
+      "address": "0x151fcFDBE0519151E6060fD5a5Ef2a54Cbba871a",
+      "abi": "contracts/abis/PricedSubregistry.json"
+    },
+    {
+      "logicalName": "pricedSubregistries.team",
+      "address": "0xC802e24943AE3282563208413a666a0E2370b782",
+      "abi": "contracts/abis/PricedSubregistry.json"
+    },
+    {
+      "logicalName": "pricedSubregistries.treasury",
+      "address": "0xcd44551c278c14785D841018D065D91768d2E1b8",
+      "abi": "contracts/abis/PricedSubregistry.json"
+    },
+    {
+      "logicalName": "pricedSubregistries.workspace",
+      "address": "0xe39478C3ef348AE6De7bCC47a44a0A0Df3cDF8C4",
+      "abi": "contracts/abis/PricedSubregistry.json"
+    },
+    {
+      "logicalName": "quorumEnforcer",
+      "address": "0x92d6FEFa4A22d0bF78Cd5f2ac23E481d9771A9cF",
+      "abi": "contracts/abis/QuorumEnforcer.json"
+    },
+    {
+      "logicalName": "receiptAnchorRegistry",
+      "address": "0xd10aFAcFee0651Fca51367f3A2876d371E06c328",
+      "abi": "contracts/abis/ReceiptAnchorRegistry.json"
+    },
+    {
+      "logicalName": "relationshipTypeRegistry",
+      "address": "0x40220a172D249e8988d4eB306Cb94C7C61dbb3e6",
+      "abi": "contracts/abis/RelationshipTypeRegistry.json"
+    },
+    {
+      "logicalName": "shapeRegistry",
+      "address": "0x7C13635edeA25A93D1c93129d140618bC794525d",
+      "abi": "contracts/abis/ShapeRegistry.json"
+    },
+    {
+      "logicalName": "skillDefinitionRegistry",
+      "address": "0x9f9c84388946f73207B30e2623fec4Bb9d897AF4",
+      "abi": "contracts/abis/SkillDefinitionRegistry.json"
+    },
+    {
+      "logicalName": "smartAgentPaymaster",
+      "address": "0x79347E0FB5958Adc70C59F46808D32216e90d4e1",
+      "abi": "contracts/abis/SmartAgentPaymaster.json"
+    },
+    {
+      "logicalName": "timelockController",
+      "address": "0xa0cBd8B0F71184eACC5107d9BED2702784EA04C2",
+      "abi": null
+    },
+    {
+      "logicalName": "timestampEnforcer",
+      "address": "0x5A11D8ff4E5Ef341c66C98dFD2441b5858d8e293",
+      "abi": "contracts/abis/TimestampEnforcer.json"
+    },
+    {
+      "logicalName": "treasurySpendPolicy",
+      "address": "0xBAEF4a542472b7AdB4EA745EEcdB2a2a71c84780",
+      "abi": "contracts/abis/TreasurySpendPolicy.json"
+    },
+    {
+      "logicalName": "universalSignatureValidator",
+      "address": "0x0B4B34b21a4E396489344cDFEe1d15F3EDE7AE4E",
+      "abi": "contracts/abis/UniversalSignatureValidator.json"
+    },
+    {
+      "logicalName": "upgradeVoucher",
+      "address": "0xFC1f773F7fAa0A4400357039074588FE4945ce3C",
+      "abi": "contracts/abis/UpgradeVoucher.json"
+    },
+    {
+      "logicalName": "valueEnforcer",
+      "address": "0x147Bfc8736cC01566896442dac46499987C21E0d",
+      "abi": "contracts/abis/ValueEnforcer.json"
+    }
+  ],
+  "roles": [
+    {
+      "role": "deployer",
+      "address": "0x1fcd93189311bedE20a02592cC83f31199A303bF",
+      "kind": "account"
+    },
+    {
+      "role": "governanceGuardian",
+      "address": "0x1fcd93189311bedE20a02592cC83f31199A303bF",
+      "kind": "account"
+    },
+    {
+      "role": "namingFeeTreasury",
+      "address": "0x5164169e420826ab86eAC21F53dd919aAC176506",
+      "kind": "account"
+    },
+    {
+      "role": "namingInitializer",
+      "address": "0x1fcd93189311bedE20a02592cC83f31199A303bF",
+      "kind": "account"
+    },
+    {
+      "role": "namingServiceAgent",
+      "address": "0x0216DA5dA3B2d85e21d9deF813Bd8082802d7693",
+      "kind": "account"
+    },
+    {
+      "role": "timelockAdmin",
+      "address": "0x1fcd93189311bedE20a02592cC83f31199A303bF",
+      "kind": "account"
+    },
+    {
+      "role": "timelockExecutors",
+      "address": "0x1fcd93189311bedE20a02592cC83f31199A303bF",
+      "kind": "account"
+    },
+    {
+      "role": "timelockProposers",
+      "address": "0x1fcd93189311bedE20a02592cC83f31199A303bF",
+      "kind": "account"
+    }
+  ]
+}

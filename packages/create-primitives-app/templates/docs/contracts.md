@@ -1,25 +1,29 @@
 # The Ethereum contracts
 
-Two chains ship in the published package. **Base Sepolia** (chain `84532`) is the public reference
-testnet — anyone can read it, and `pnpm doctor:full` confirms every address still has runtime
-code. The **estate chain** (chain `34348`) is a private chain behind a gated RPC where the mandate
-path — `DigestBindingEnforcer` + `PaymentEnforcer` — runs live; its addresses are resolved from
-the same artifact so a builder can name them, but this kit cannot reach the chain to verify them.
+Resolve a contract by chain ID and logical name. The kit builds its records from the published
+`@agenticprimitives/contracts` package. Two chains can have different contracts at the same address.
 
-Addresses ship with the published package, so the values your app shows and the values the gates
-read come from one artifact:
+| Chain | Chain ID | Current contract records | Use |
+| --- | ---: | ---: | --- |
+| Base Sepolia | 84532 | 42 | Public reference testnet |
+| Faithchain | 34348 | 60 | Generation 4, Faithnet, priced naming roots and the shared federation registry |
+| Hopechain | 34349 | 46 | Generation 4, Impact Agent and the Commons example |
+
+The estate manifests record fresh deployments. After an estate reset, reconnect at the Home and
+resolve the factory, delegation manager and account on the selected chain before using a grant.
+The Faithchain `estateProjectionRegistry` is the federation anchor for both estates. The kit omits
+the local Hopechain copy and the historical `.impact` subregistry from its active records.
 
 ```ts
-import deployments from '@agenticprimitives/contracts/deployments-json/base-sepolia';
-// name → address, plus `chainId`, plus one nested map: `permissionlessSubregistries`.
-
 import { getDeployments } from '@agenticprimitives/contracts/deployments';
-const estate = getDeployments('faithchain');   // typed; 'base-sepolia' | 'faithchain' | …
+const deployments = getDeployments('hopechain');
+const manager = deployments.delegationManager;
 ```
 
-Do not re-type them into a config file. That is how a redeploy makes your UI lie. This kit's
-per-contract records live under [`contracts/deployments/`](../contracts/deployments/) and carry the
-ABI path and its sha256 — see [release-binding.md](./release-binding.md).
+The indexes distinguish contracts from operational accounts, list subregistries by suffix and
+identify the source manifest. Each ABI digest identifies a file in the pinned package. Base Sepolia’s
+manifest does not declare generation 4. Runtime code presence alone cannot establish that a deployed
+contract implements every function in the newest SDK ABI. [Deployment records](../contracts/deployments/) · [Release binding](./release-binding.md)
 
 ## What your app actually touches
 
@@ -43,11 +47,12 @@ The one on-chain value worth surfacing in your UI. It is the EIP-712 digest of a
 is what a revoke names:
 
 ```ts
+import deployments from '@agenticprimitives/contracts/deployments/hopechain';
 import { hashDelegation } from '@agenticprimitives/delegation';
 
 const hash = hashDelegation(
   { ...wire, salt: BigInt(wire.salt) },   // the wire carries salt as a decimal string
-  84532,
+  deployments.chainId,
   deployments.delegationManager,
 );
 ```
@@ -60,7 +65,7 @@ just at yours — and takes nothing from any other app.
 ## The caveat enforcers
 
 A delegation is not a blank cheque. Its caveats are separate contracts the gate consults, and their
-presence *and shape* is part of what makes a wire valid. They also run **again at redemption**, in
+presence *and shape* is part of what makes a wire valid. Their hooks also run **at redemption**, in
 the same transaction as the act — the one check no off-chain verifier can give you:
 
 | Enforcer | Bounds |
@@ -72,7 +77,8 @@ the same transaction as the act — the one check no off-chain verifier can give
 | `callDataHashEnforcer` | Exact calldata |
 | `quorumEnforcer` | Multi-party approval |
 | `paymentEnforcer` | Payee, ceiling, single-use nonce — the payment half of a **mandate** |
-| `digestBindingEnforcer` | Redeemable only for an action whose intent digest equals this value — the other half of a mandate. On the estate chain today; the ABI ships in every release |
+| `payloadClassesEnforcer` | Pins the permitted class IRIs in the signed terms. The off-chain verifier checks the tool’s declared payload classes. |
+| `digestBindingEnforcer` | Redeemable only for an action whose intent digest equals this value — the other half of a mandate. In the generation-4 estate deployments |
 
 Worth knowing because it explains a refusal you will otherwise find baffling: a **stewardship**
 wire must carry a governance `allowedTargets` caveat and must **not** carry a vault-record-scope
@@ -81,17 +87,15 @@ stewardship — the gate rejects it on shape before it ever checks the signature
 
 ### A mandate is a delegation with two more caveats
 
-There is no `Mandate` type on chain. "Pay the caterer 400" becomes a typed intent, canonicalised
-and hashed; the delegation that authorizes it carries a `digestBinding` caveat (only an action
-matching *this* intent) and a `payment` caveat (this payee, at most 400, this nonce, once). A
-retry that re-derives the same nonce reverts with `NonceReused`. A planner that changes the payee
-fails at the enforcer. The delegation is the artefact; the mandate is a shape of it.
+The mandate is a signed delegation. For a payment, the verifier checks that the proposed action
+matches the intent. On redemption the digest enforcer checks the presented digest, counts successful
+uses against the signed limit (one by default) and tracks step nonces. The payment caveat also
+bounds the payee, amount and nonce. A multi-step mandate can sign an explicit `maxUses`.
 
 ## Accounts, custody, and treasuries
 
 `AgentAccount` is an ERC-7579 modular core. Custody governance — threshold, guardians, recovery,
-credential rotation — is the installed `CustodyPolicy` executor module (16 actions, tiered quorums, a
-24h default timelock on the sensitive tier). A person's or organization's account **authorizes**; a
+credential rotation — is the installed `CustodyPolicy` executor module. Generation 4 adds custody actions for module changes and spending limits, and an `UpgradeVoucher` contract. A person's or organization's account **authorizes**; a
 treasury is a separate service agent chartered under it that **transacts**, and only under a
 mandate the principal signed.
 
@@ -128,9 +132,9 @@ sweep for that reason, and reports a rate-limited call as *unchecked*, never as 
 Print it from the package rather than copying it:
 
 ```sh
-node -e "console.table(require('@agenticprimitives/contracts/deployments-base-sepolia.json'))"
-cat contracts/deployments/eip155-84532/base-sepolia-2026.09.0/index.json
+pnpm --filter @starter/catalog exec node --input-type=module -e "import { getDeployments } from '@agenticprimitives/contracts/deployments'; console.table(getDeployments('hopechain'))"
+cat contracts/deployments/eip155-34349/hopechain-2026.12.0/index.json
 ```
 
-`apps/commons` serves the same map at `/api/chain`, and every address on its "Under the hood" tab
-links to Basescan. Independently checkable, which is the point.
+Commons shows its configured network and top-level contracts at `/api/chain`. Run
+`pnpm doctor:full` to query runtime code through each chain’s read endpoint.

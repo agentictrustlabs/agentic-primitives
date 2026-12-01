@@ -13,11 +13,10 @@
 
 import { Hono } from 'hono';
 import { contentCommitment } from '@agenticprimitives/content-primitives';
-import deployments from '@agenticprimitives/contracts/deployments-json/base-sepolia';
 import { HomeConnectError, isAllowedHomeOrigin } from '@starter/home-connect';
 import { InteractionsError, type CallerAuth } from '@starter/interactions-client';
 import type { LibraryEntry, Me, OrgSummary } from '../shared/api-types.js';
-import { buildConfig, ConfigError, homeCeremonyUrls, type AppConfig, type Env } from './config.js';
+import { buildConfig, chainFor, ConfigError, homeCeremonyUrls, type AppConfig, type Env } from './config.js';
 import { delegationHashOf, findOrg, forgetOrgs, mergeCeremonyOrg, orgsFor } from './orgs.js';
 import { classifyRecipient, memberAddressByName } from './recipient.js';
 import {
@@ -42,19 +41,6 @@ function recipientFrom(e: InteractionsError): string | undefined {
   const r = String(raw ?? '').toLowerCase();
   return ADDR.test(r) ? r : undefined;
 }
-
-// The published package ships the addresses as one map (plus a `chainId`, and one nested map of
-// typed-suffix subregistries), so the addresses this app shows and the addresses the gates read
-// come from the same artifact — nothing is re-typed into a config file here, where it could drift
-// after a redeploy. Only the top-level contracts are shown; the per-suffix subregistries are a
-// naming concern this app never touches.
-const DEPLOYED = deployments as Record<string, unknown>;
-const CONTRACTS = Object.fromEntries(
-  Object.entries(DEPLOYED).filter(
-    (entry): entry is [string, string] => typeof entry[1] === 'string' && /^0x[0-9a-fA-F]{40}$/.test(entry[1]),
-  ),
-);
-const DELEGATION_MANAGER = CONTRACTS.delegationManager ?? '';
 
 // ── Failure translation ───────────────────────────────────────────────────────────────────────
 // Refusals from the substrate are typed and often name a CEREMONY the person can complete at
@@ -185,7 +171,7 @@ app.get('/health', (c) =>
     clientId: c.env.CLIENT_ID,
     a2a: c.env.A2A_BASE,
     home: c.env.HOME_ORIGIN,
-    chainId: Number(c.env.CHAIN_ID || 84532),
+    chainId: chainFor(c.env.CHAIN_ID).chainId,
   }),
 );
 
@@ -207,7 +193,7 @@ app.get('/.well-known/agent-card.json', (c) => {
     supportedInterfaces: [{ url: `${origin}/api`, protocolBinding: 'HTTP' }],
     capabilities: { streaming: false, pushNotifications: false, stateTransitionHistory: false },
     skills: [],
-    chainId: Number(c.env.CHAIN_ID || 84532),
+    chainId: chainFor(c.env.CHAIN_ID).chainId,
   });
 });
 
@@ -510,7 +496,7 @@ app.get('/api/orgs', async (c) => {
         const status = await cfg.interactions
           .status(o.orgAgent)
           .catch(() => ({ granted: false, current: false, deliveryGranted: false }));
-        const hash = delegationHashOf(o.stewardshipDelegation, cfg.chainId, DELEGATION_MANAGER);
+        const hash = delegationHashOf(o.stewardshipDelegation, cfg.chain.chainId, cfg.chain.delegationManager);
         return {
           address: String(o.orgAgent).toLowerCase(),
           name: o.orgName || 'Organization',
@@ -709,7 +695,7 @@ app.get('/api/messaging', async (c) => {
     // A target is a CLASS, not a person: the naming registry means "any named agent", an org SA
     // means "current members of this community". Counting them as "approved contacts" is a lie
     // that tells the person they must sign once per counterparty.
-    const registry = (CONTRACTS.agentNameRegistry ?? '').toLowerCase();
+    const registry = cfg.chain.agentNameRegistry.toLowerCase();
     const orgs = await resolveOrgs(cfg, c, session);
     const orgName = new Map(
       orgs.map((o) => [String(o.orgAgent).toLowerCase(), o.orgName || 'Organization'] as const),
@@ -1064,9 +1050,9 @@ app.get('/api/diagnostics', async (c) => {
 // ── Chain facts, for the "what is this actually running on" panel ──────────────────────────────
 app.get('/api/chain', (c) =>
   c.json({
-    chainId: Number(c.env.CHAIN_ID || 84532),
-    network: 'base-sepolia',
-    contracts: CONTRACTS,
+    chainId: c.get('cfg').chain.chainId,
+    network: c.get('cfg').chain.network,
+    contracts: c.get('cfg').chain.contracts,
   }),
 );
 

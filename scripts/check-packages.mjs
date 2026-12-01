@@ -24,7 +24,7 @@ const RESOLVE_FROM = process.env.CATALOG_DIR ?? join(import.meta.dirname, '..', 
 const importsOnly = process.argv.includes('--imports');
 
 /** The absolute entry-point URL for an installed package, or null if it is not installed. */
-async function entryPointOf(name) {
+async function entryPointOf(name, version) {
   const dir = join(RESOLVE_FROM, 'node_modules', '@agenticprimitives', name);
   let manifest;
   try {
@@ -32,6 +32,7 @@ async function entryPointOf(name) {
   } catch {
     return null;
   }
+  if (manifest.version !== version) throw new Error(`installed ${manifest.version}, expected ${version}`);
   // Walk the shapes these packages actually use, in the order Node would.
   const dot = manifest.exports?.['.'] ?? manifest.exports;
   const candidate =
@@ -46,62 +47,19 @@ async function entryPointOf(name) {
   return pathToFileURL(join(dir, relative)).href;
 }
 
-/** Every package in the @agenticprimitives scope, grouped the way docs/packages.md groups them. */
-const CATALOG = {
-  'Identity & accounts': [
-    'types', 'agent-account', 'agent-naming', 'agent-profile', 'agent-relationships',
-    'agent-resolution', 'registry-resolution', 'account-custody', 'related-agents', 'organization',
-    'identity-directory', 'identity-directory-adapters', 'browser-identity',
-  ],
-  'Authority & custody': [
-    'delegation', 'delegated-signer', 'key-custody', 'key-authorization', 'agentic-authorization',
-    'entitlements', 'ap-kms', 'vault', 'vault-authority', 'admission',
-  ],
-  'Connect & the Home': [
-    'connect', 'connect-auth', 'connect-client', 'fedcm-idp', 'fedcm-rp', 'home',
-  ],
-  'Acting: the harness': [
-    'harness', 'orchestration', 'orchestration-anthropic', 'orchestration-openai-compat',
-    'context', 'evaluation', 'service-agent',
-  ],
-  'Interaction & coordination': [
-    'a2a', 'fabric', 'coordination', 'collaboration', 'situations',
-  ],
-  'Capability & tools': [
-    'agent-skills', 'capability-claims', 'tool-policy', 'mcp-runtime', 'mcp-protocol', 'mcp-oauth',
-    'surface-catalog',
-  ],
-  'Content & credentials': [
-    'content-primitives', 'content-storage', 'verifiable-credentials', 'privacy-credentials',
-    'attestations', 'provenance', 'verification-receipts', 'witness', 'ontology',
-  ],
-  'Commerce & engagement': [
-    'payments', 'agreements', 'intent-engagement', 'intent-marketplace', 'intent-resolver',
-    'fulfillment',
-  ],
-  'Infrastructure': [
-    'audit', 'chain-state', 'chain-state-viem', 'contracts', 'edge-runtime', 'edge-cloudflare',
-    'rate-control', 'rate-control-cloudflare', 'registry-kit', 'geo-features',
-  ],
-  'Developer Kit': [
-    'devkit', 'create-app',
-  ],
-};
+const manifest = JSON.parse(await readFile(join(RESOLVE_FROM, 'package.json'), 'utf8'));
+const pins = Object.entries(manifest.dependencies).filter(([name]) => name.startsWith('@agenticprimitives/'));
 
-const ALL = Object.values(CATALOG).flat();
-
-async function registryVersion(name) {
-  const res = await fetch(`https://registry.npmjs.org/${encodeURIComponent(`@agenticprimitives/${name}`)}/latest`, {
-    headers: { accept: 'application/json' },
-  });
-  if (!res.ok) return null;
-  const body = await res.json();
-  return typeof body.version === 'string' ? body.version : null;
+async function published(name, version) {
+  const res = await fetch(`https://registry.npmjs.org/${encodeURIComponent(name)}/${version}`);
+  if (res.status === 404) return false;
+  if (!res.ok) throw new Error(`npm lookup for ${name}@${version}: HTTP ${res.status}`);
+  return (await res.json()).version === version;
 }
 
 /** Is this package installed in THIS workspace, and does its entry point actually import? */
-async function importCheck(name) {
-  const entry = await entryPointOf(name);
+async function importCheck(name, version) {
+  const entry = await entryPointOf(name, version);
   if (!entry) return { installed: false };
   if (typeof entry === 'object' && entry.subpathOnly) return { installed: true, subpathOnly: true };
   try {
@@ -116,35 +74,29 @@ let missing = 0;
 let broken = 0;
 let installed = 0;
 
-for (const [group, names] of Object.entries(CATALOG)) {
-  console.log(`\n${group}`);
-  for (const name of names) {
-    const imp = await importCheck(name);
-    const version = importsOnly ? null : await registryVersion(name);
-
-    if (!importsOnly && !version) {
-      missing++;
-      console.log(`  ─  @agenticprimitives/${name.padEnd(30)} not published`);
-      continue;
-    }
-    if (imp.error) {
-      broken++;
-      console.log(`  ✗  @agenticprimitives/${name.padEnd(30)} ${version ?? ''} — import failed: ${imp.error}`);
-      continue;
-    }
-    if (imp.installed) {
-      installed++;
-      const detail = imp.subpathOnly ? 'subpaths only (no default entry)' : `${imp.exports} exports`;
-      console.log(`  ✓  @agenticprimitives/${name.padEnd(30)} ${(version ?? '').padEnd(18)} ${detail}`);
-    } else {
-      console.log(`  ·  @agenticprimitives/${name.padEnd(30)} ${(version ?? '').padEnd(18)} (not installed here)`);
-    }
+for (const [fullName, version] of pins) {
+  const name = fullName.split('/')[1];
+  const imp = await importCheck(name, version);
+  if (!importsOnly && !await published(fullName, version)) {
+    missing++;
+    console.log(`  ✗  ${fullName}@${version} not published`);
+    continue;
+  }
+  if (imp.error) {
+    broken++;
+    console.log(`  ✗  @agenticprimitives/${name.padEnd(30)} ${version ?? ''} — import failed: ${imp.error}`);
+    continue;
+  }
+  if (imp.installed) {
+    installed++;
+    const detail = imp.subpathOnly ? 'subpaths only (no default entry)' : `${imp.exports} exports`;
+    console.log(`  ✓  @agenticprimitives/${name.padEnd(30)} ${(version ?? '').padEnd(18)} ${detail}`);
+  } else {
+    console.log(`  ·  @agenticprimitives/${name.padEnd(30)} ${(version ?? '').padEnd(18)} (not installed here)`);
   }
 }
 
 console.log(
-  `\n${ALL.length} packages · ${installed} installed and importing · ${missing} unpublished · ${broken} broken`,
+  `\n${pins.length} packages · ${installed} installed and importing · ${missing} unpublished · ${broken} broken`,
 );
-// An unpublished package is a fact about the upstream release train, not a failure of this repo —
-// noted, never fatal. A package that IS published and does not import is a real problem.
-process.exit(broken ? 1 : 0);
+process.exit(broken || missing || installed !== pins.length ? 1 : 0);

@@ -139,7 +139,7 @@ service binding:
 ```toml
 [[services]]
 binding = "A2A"
-service = "demo-a2a-production"
+service = "imb-runtime"
 ```
 
 `buildConfig` picks it up automatically. A cross-account deploy uses the public URL and needs
@@ -173,7 +173,7 @@ For a raw look at what a gate said, call it directly — the refusals are inform
 
 ```sh
 curl -sS -X POST \
-  "https://demo-a2a-production.richardpedersen3.workers.dev/interactions/0xYOUR_ORG/channels.list" \
+  "https://a2a.impact-agent.io/interactions/0xYOUR_ORG/channels.list" \
   -H 'content-type: application/json' \
   -d '{"session":"<id_token>"}' | jq
 ```

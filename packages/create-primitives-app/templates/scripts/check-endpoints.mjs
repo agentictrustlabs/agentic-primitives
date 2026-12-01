@@ -11,9 +11,17 @@
 // endpoints are *supposed* to refuse an unauthenticated caller, and a refusal in the documented
 // shape is a pass.
 
-const A2A = process.env.A2A_BASE ?? 'https://demo-a2a-production.richardpedersen3.workers.dev';
-const MCP = process.env.MCP_BASE ?? 'https://demo-mcp-production.richardpedersen3.workers.dev';
+import { readFileSync } from 'node:fs';
+
+const catalog = JSON.parse(readFileSync(new URL('../catalog/contracts.json', import.meta.url), 'utf8'));
+const chainId = Number(process.env.CHAIN_ID ?? 34349);
+const factory = catalog.contracts.find((record) => record.chain === `eip155:${chainId}` && record.logicalName === 'agentAccountFactory');
+const A2A = process.env.A2A_BASE ?? 'https://a2a.impact-agent.io';
+const MCP = process.env.MCP_BASE ?? 'https://mcp.impact-agent.io';
 const HOME = process.env.HOME_ORIGIN ?? 'https://www.impact-agent.me';
+
+const cardOrigin = process.env.A2A_BASE ? A2A : 'https://hopenet.town';
+const CARD = process.env.A2A_CARD_URL ?? `${cardOrigin}/.well-known/agent-card.json`;
 
 const TIMEOUT_MS = 20_000;
 
@@ -25,13 +33,18 @@ const checks = [
     name: 'A2A · health',
     required: true,
     run: () => get(`${A2A}/health`),
-    expect: (r) => (r.body?.ok === true ? null : 'expected { ok: true }'),
+    expect: (r) => {
+      if (r.status !== 200 || r.body?.ok !== true) return 'expected a healthy runtime';
+      if (r.body.chainId !== chainId) return `expected chain ${chainId}, got ${r.body.chainId}`;
+      return factory && r.body.factory?.toLowerCase() === factory.address.toLowerCase()
+        ? null : 'runtime factory differs from the selected release deployment';
+    },
   },
   {
-    name: 'A2A · agent card',
+    name: 'A2A · named agent card',
     required: true,
-    run: () => get(`${A2A}/.well-known/agent-card.json`),
-    expect: (r) => (r.body?.protocolVersion ? null : 'expected an A2A agent card'),
+    run: () => get(CARD),
+    expect: (r) => (r.status === 200 && r.body?.name && (r.body.protocolVersion || r.body.supportedInterfaces?.some((i) => i.protocolVersion && i.url)) ? null : 'expected an A2A agent card'),
   },
   {
     name: 'A2A · interactions status is a PUBLIC read',
@@ -62,7 +75,7 @@ const checks = [
     name: 'MCP · reachable',
     required: false,
     run: () => get(`${MCP}/health`).catch(() => ({ status: 0, body: null })),
-    expect: (r) => (r.status > 0 ? null : 'no answer'),
+    expect: (r) => (r.status === 200 && r.body?.ok === true ? null : 'expected healthy MCP response'),
   },
   {
     name: 'Home · OIDC discovery',

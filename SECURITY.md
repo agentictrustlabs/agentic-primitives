@@ -2,7 +2,7 @@
 
 ## What this repository is
 
-A developer kit against **testnet** reference deployments (Base Sepolia). Sessions are demo-grade
+This kit integrates the Base Sepolia reference testnet and pilot estates on Faithchain and Hopechain. Sessions are demo-grade
 by design; production custody is the job of the KMS backends in
 `@agenticprimitives/key-custody`. Do not put real value through the reference rails, and do not
 report "the demo session is not production-grade" — that is documented, deliberate, and stated in

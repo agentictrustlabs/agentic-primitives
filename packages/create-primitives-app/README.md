@@ -5,12 +5,11 @@ Scaffold a pnpm monorepo for building on the
 apps where identity, authority, and data belong to the person, not to you.
 
 ```sh
-npx create-primitives-app@latest my-app
-# or
-npm create primitives-app@latest
+# From the agentic-primitives checkout
+pnpm create-app ../my-app
 ```
 
-The installed command is `create-primitives-app`.
+This checkout bundles the wrappers, catalogs and app template for the current pilot.
 
 ## What you get
 
@@ -37,7 +36,7 @@ the box, and CI in the source repo proves that on every commit.
 | `[directory]` | Where to write the project |
 | `--name <name>` | Display name |
 | `--client-id <id>` | Home `client_id` (3–40 chars, `[a-z0-9-]`) |
-| `--with-catalog` | Include the 75-package import harness |
+| `--with-catalog` | Include the 83-package import harness |
 | `--yes`, `-y` | Accept defaults, no prompts |
 | `--skip-install` | Skip `pnpm install` |
 | `--no-git` | Skip `git init` + initial commit |

@@ -14,6 +14,19 @@
   },
   {
     "type": "function",
+    "name": "acceptController",
+    "inputs": [
+      {
+        "name": "registryId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "createRegistry",
     "inputs": [
       {
@@ -182,6 +195,25 @@
   },
   {
     "type": "function",
+    "name": "pendingControllerOf",
+    "inputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "registerEntry",
     "inputs": [
       {
@@ -218,6 +250,29 @@
         "name": "expiresAt",
         "type": "uint64",
         "internalType": "uint64"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "reinstateEntry",
+    "inputs": [
+      {
+        "name": "registryId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "entryId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "reasonHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
       }
     ],
     "outputs": [],
@@ -305,6 +360,24 @@
         "name": "reasonHash",
         "type": "bytes32",
         "internalType": "bytes32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "transferController",
+    "inputs": [
+      {
+        "name": "registryId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "newController",
+        "type": "address",
+        "internalType": "address"
       }
     ],
     "outputs": [],
@@ -404,6 +477,56 @@
   },
   {
     "type": "event",
+    "name": "RegistryControllerTransferStarted",
+    "inputs": [
+      {
+        "name": "registryId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "controller",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "pendingController",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RegistryControllerTransferred",
+    "inputs": [
+      {
+        "name": "registryId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "previousController",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "controller",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "RegistryCreated",
     "inputs": [
       {
@@ -457,6 +580,31 @@
       },
       {
         "name": "bindingProofHash",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RegistryEntryReinstated",
+    "inputs": [
+      {
+        "name": "registryId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "entryId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "reasonHash",
         "type": "bytes32",
         "indexed": false,
         "internalType": "bytes32"
@@ -627,6 +775,16 @@
   {
     "type": "error",
     "name": "NotController",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotPendingController",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotSuspended",
     "inputs": []
   },
   {

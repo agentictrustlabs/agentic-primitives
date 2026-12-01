@@ -5,16 +5,12 @@ Interactive CLI that scaffolds a pnpm monorepo for building on the substrate. Sa
 pins, Connect, session cookie, contract addresses, and assistant rules — then you write the product.
 
 ```sh
-npx create-primitives-app@latest
-npx create-primitives-app@latest my-app --yes --client-id my-app
-npm create primitives-app@latest   # same package — npm expands it
-pnpm create-app my-app                     # from a clone of this repo
-node packages/create-primitives-app/bin/cli.js my-app
+# From the kit checkout
+pnpm create-app ../my-app --yes --client-id my-app
 ```
 
-Until the package is on npm, the clone paths work. `npx github:agentictrustlabs/agentic-primitives`
-also runs the same bin. (The name `create-agentic-app` was not used because an unrelated package
-already owns it on npm.)
+Use the kit checkout to scaffold this snapshot. For the upstream product templates, see the
+[`@agenticprimitives/create-app` entry](./packages.md#developer-kit).
 
 ## What it generates
 
@@ -24,11 +20,12 @@ already owns it on npm.)
   AGENTS.md  CLAUDE.md         binding rules for assistants
   .cursor/rules/               Cursor loads these automatically
   docs/                        principles, API, contracts, ceremonies
+  catalog/                     release package pins and chain-qualified contract index
   scripts/check-endpoints.mjs  the live rails are real
   packages/
     home-connect               relying-app OIDC
     interactions-client        vault-backed ops
-    catalog                    optional — all 75 published packages
+    catalog                    optional — all 83 published packages
   apps/web                     Worker + SPA: Connect, orgs, chain. No product features.
 ```
 
@@ -41,7 +38,7 @@ Commons is **not** copied. It stays in this public repo as the worked example.
 | `[directory]` | Where to write the project |
 | `--name` | Display name |
 | `--client-id` | Home `client_id` (3–40 chars, `[a-z0-9-]`) |
-| `--with-catalog` | Include the 75-package import harness |
+| `--with-catalog` | Include the 83-package import harness |
 | `--yes`, `-y` | No prompts |
 | `--skip-install` | Do not run `pnpm install` |
 | `--no-git` | Do not `git init` + initial commit |

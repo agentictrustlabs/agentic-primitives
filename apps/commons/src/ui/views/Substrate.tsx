@@ -12,7 +12,7 @@ interface ChainFacts {
  * "Under the hood" — the panel most demos leave out.
  *
  * It exists because the claims this app makes are checkable, and a claim nobody can check is
- * marketing. Every value here is something a person could look up themselves on Base Sepolia:
+ * marketing. Every value here is something a person could look up themselves on the configured chain:
  * their own agent address, the delegation hash a revoke would name, the contracts the gates read.
  *
  * Ship something like this. An app that holds authority over somebody's organization should be
@@ -25,7 +25,9 @@ export function Substrate({ me, orgs }: { me: Me; orgs: OrgSummary[] }) {
     void api.get<ChainFacts>('/api/chain').then(setChain).catch(() => setChain(null));
   }, []);
 
-  const explorer = (addr: string): string => `https://sepolia.basescan.org/address/${addr}`;
+  const addressLink = (address: string) => chain?.network === 'base-sepolia'
+    ? <a href={`https://sepolia.basescan.org/address/${address}`} target="_blank" rel="noreferrer">{address}</a>
+    : address;
 
   return (
     <>
@@ -37,9 +39,7 @@ export function Substrate({ me, orgs }: { me: Me; orgs: OrgSummary[] }) {
               <tr>
                 <td>Smart Agent</td>
                 <td>
-                  <a href={explorer(me.person)} target="_blank" rel="noreferrer">
-                    {me.person}
-                  </a>
+                  {addressLink(me.person)}
                 </td>
               </tr>
               <tr>
@@ -78,9 +78,7 @@ export function Substrate({ me, orgs }: { me: Me; orgs: OrgSummary[] }) {
                   <tr>
                     <td>org agent</td>
                     <td>
-                      <a href={explorer(o.address)} target="_blank" rel="noreferrer">
-                        {o.address}
-                      </a>
+                      {addressLink(o.address)}
                     </td>
                   </tr>
                   {o.delegationHash && (
@@ -130,9 +128,7 @@ export function Substrate({ me, orgs }: { me: Me; orgs: OrgSummary[] }) {
                           <span style={{ fontSize: 11 }}>{why}</span>
                         </td>
                         <td>
-                          <a href={explorer(chain.contracts[key]!)} target="_blank" rel="noreferrer">
-                            {chain.contracts[key]}
-                          </a>
+                          {addressLink(chain.contracts[key]!)}
                         </td>
                       </tr>
                     ) : null,

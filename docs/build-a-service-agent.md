@@ -47,10 +47,10 @@ your Worker ── Service Host (harness, authority, receipts) ── your work 
 service that answers from its own loop with its own log looks fine from the outside and leaves its steward's Home
 showing "No runs yet" after a hundred asks. That is the defect this guide exists to prevent.
 
-> **Honest status.** `@agenticprimitives/service-host` is published early (`0.0.0-alpha.0`) and
-> `create-app --kind service` is specified but not yet shipped, so Shape B is assembled by hand today and the
-> ceremony below is run as scripts. Shape A needs no scaffold at all and is fully live. Check
-> `npm view @agenticprimitives/service-host version` before planning around the package.
+The released `@agenticprimitives/service-host` exports `createServiceHost`, admission ports,
+run storage, progress routes and a provenance sink. For Shape B, supply the service’s tool and
+storage bindings there. The upstream CLI offers `product-repo` and `home-client` templates.
+Use the exact host version in the [package catalog](../catalog/packages.json).
 
 ## 3. The charter — four birthrights, all of them, at creation
 

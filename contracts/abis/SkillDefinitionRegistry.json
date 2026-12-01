@@ -53,6 +53,30 @@
   },
   {
     "type": "function",
+    "name": "allSkillsPage",
+    "inputs": [
+      {
+        "name": "offset",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "limit",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "page",
+        "type": "bytes32[]",
+        "internalType": "bytes32[]"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "deactivate",
     "inputs": [
       {
@@ -364,6 +388,19 @@
     "stateMutability": "nonpayable"
   },
   {
+    "type": "function",
+    "name": "skillCount",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
     "type": "event",
     "name": "SkillDeactivated",
     "inputs": [
@@ -486,6 +523,11 @@
   {
     "type": "error",
     "name": "SkillNotFound",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ValidityNotNarrowed",
     "inputs": []
   }
 ]

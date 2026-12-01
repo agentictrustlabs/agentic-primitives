@@ -41,9 +41,9 @@ Read [docs/principles.md](docs/principles.md) before writing code. Point an assi
 | | |
 | --- | --- |
 | Home | `https://www.impact-agent.me` |
-| A2A | `https://demo-a2a-production.richardpedersen3.workers.dev` |
+| A2A | `https://a2a.impact-agent.io` |
 | MCP | vault — reach it only through A2A |
-| Chain | Base Sepolia `84532` |
+| Chain | Hopechain `34349` |
 
 ```sh
 pnpm check:endpoints

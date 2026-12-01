@@ -1,15 +1,15 @@
 # The package catalog
 
-75 published libraries under `@agenticprimitives/*`. `packages/catalog` depends on every one of
+83 published libraries under `@agenticprimitives/*`. `packages/catalog` depends on every one of
 them, so `pnpm install` in this repo pulls the whole surface and `pnpm check:packages` imports each
 entry point for real rather than asserting from this table that it would work.
 
 ```sh
-pnpm check:packages    # registry versions + a live import check for all 75
+pnpm check:packages    # registry versions + a live import check for all 83
 ```
 
 You will not use most of these. The **start here** set is six packages, and `apps/commons` uses
-exactly those plus two workspace wrappers. The exact pins for this release are in
+the workspace wrappers alongside direct dependencies for account, custody and content operations. The exact pins for this release are in
 [`catalog/packages.json`](../catalog/packages.json) — resolve from there, never from prose.
 
 ---
@@ -23,7 +23,7 @@ exactly those plus two workspace wrappers. The exact pins for this release are i
 | `delegation` | Build, hash, and verify delegations; caveat encoders; token envelopes |
 | `home` | The Home manifest schema and its fail-closed validators |
 | `fabric` | Message envelopes, topic boards, inbox projections (`/messaging`, `/interactions` subpaths) |
-| `contracts` | Deployed addresses and ABIs, as shipped data — for two chains |
+| `contracts` | Deployed addresses and ABIs, as shipped data — for Base Sepolia, Faithchain and Hopechain |
 
 ---
 
@@ -81,6 +81,9 @@ exactly those plus two workspace wrappers. The exact pins for this release are i
 
 | Package | |
 | --- | --- |
+| `model-client` | Calls the model gateway by profile and provides adapters for harness planners and composers |
+| `model-gateway` | Provider routing, usage accounting and reserve/settle budgets for a town inference service |
+| `service-host` | Embeds the harness in a service with admission ports, run storage, progress and provenance routes |
 | `harness` | The authority-aware agent harness (spec 350): binds delegation mandates, the tool-policy risk ladder, and receipts to the orchestration loop's ports. Verifies before every step, re-verifies after every approval |
 | `orchestration` | The vendor-free loop: intent → plan → execute → observe → re-plan; `Planner` and `ToolInvoker` ports; `InputRequired` prompts |
 | `orchestration-anthropic` | The Anthropic `Planner` binding (tool use), Worker-friendly |
@@ -95,6 +98,8 @@ exactly those plus two workspace wrappers. The exact pins for this release are i
 
 | Package | |
 | --- | --- |
+| `acp` | Admits an Agent Client Protocol runtime as a workspace member through A2A |
+| `runtime-member` | Join a workspace, expose its tools via MCP and run the member’s inbox loop |
 | `a2a` | Delegation-authorized A2A: Task / Message / Artifact runtime, agent cards, skill selectors |
 | `fabric` | Exchanges, interactions, messaging, topic boards, the Cloudflare gateway adapter — bodies recipient-owned, vault-resident |
 | `coordination` | Endeavors, outcome specifications, plans, participations — coordination *between* principals, never orchestration inside one |
@@ -126,6 +131,9 @@ exactly those plus two workspace wrappers. The exact pins for this release are i
 | `verifiable-credentials` | W3C VC 2.0 signing and verification; RFC 8785 canonicalization; ERC-1271 verifier |
 | `privacy-credentials` | Selective disclosure, pairwise pseudonyms |
 | `attestations` | On-chain attestation registry, bilateral consent |
+| `provenance-node` | Node bindings for RDF canonicalization, SHACL validation, storage and provenance conformance checks |
+| `privacy-credentials-openac` | Implements the privacy-credential proving port using OpenAC selective disclosure |
+| `estate-projection` | Builds and checks presentations of grant or membership status against an estate’s published commitment |
 | `provenance` | PROV-O / P-Plan projector; the public-projection firewall |
 | `verification-receipts` | A verifier's signed record of what it checked and found at time T |
 | `witness` | Evidentiary dispute attestation over a record + receipt |
@@ -150,7 +158,7 @@ exactly those plus two workspace wrappers. The exact pins for this release are i
 | --- | --- |
 | `audit` | Append-only, hash-chained evidence events for every gated call |
 | `chain-state` (+ `-viem`) | The chain-read port (revocation, signature, session reads with evidence), and its viem binding — `readContract` only |
-| `contracts` | Solidity sources, ABIs, deployed addresses for Base Sepolia and the estate chain |
+| `contracts` | Solidity sources, ABIs, deployed addresses for Base Sepolia, Faithchain and Hopechain |
 | `edge-runtime` / `edge-cloudflare` | Gateway assertions and the edge boundary — admission, never authority |
 | `rate-control` (+ `-cloudflare`) | Rate limiting and hard budgets, portable and platform-bound |
 | `registry-kit` | Build your own registry from SA-anchored primitives: admission receipts, lifecycle, binding proofs |
@@ -166,7 +174,7 @@ exactly those plus two workspace wrappers. The exact pins for this release are i
 | `create-app` | `npx @agenticprimitives/create-app my-product --template product-repo` — a product repository with exact pins, `agentic.lock.json`, `ap doctor` + `ap test` CI, and the projected rules |
 
 `create-primitives-app` in this repo scaffolds a **relying app** against the live rails (Home,
-A2A, vault). `@agenticprimitives/create-app` scaffolds a **product repository** in the shape the
+A2A, vault). The upstream CLI also offers a `home-client` template. Its `product-repo` template scaffolds a **product repository** in the shape the
 substrate's own products use. They are complementary: start with the first to learn the ceremonies;
 graduate to the second when you are building a product that owns a runtime.
 
@@ -193,16 +201,10 @@ implementations are not available.
 
 ## Versions
 
-Alpha across the board; two release lines run concurrently (`1.0.0-alpha.24` for the original
-core, `0.0.0-alpha.N` for everything that arrived later). Pin exactly, and pin the transitive tree
-with `pnpm.overrides` — this repo's root `package.json` shows the shape. Mixing lines is the
-fastest way to a type error that reads like a mystery.
+Use the exact version for each package in [the release catalog](../catalog/packages.json).
+The kit pins the versions declared by upstream commit `001494f0f309` and published on npm.
+A dist-tag can select an older artifact. In this snapshot that affects `content-storage`,
+`model-client`, `model-gateway`, `privacy-credentials-openac` and `service-host`.
 
-Upstream now publishes a `canary` dist-tag on every commit alongside `alpha`. `npx ap upgrade
---canary` in a product repo rewrites every pin to one coherent canary set; `npx ap upgrade --pin
-1.0.0-alpha.24` pins a named version. This kit's `catalog/packages.json` is the coherent set for
-this release.
-
-Two upstream packages are not yet published and so are not here: `acp` (an Agent Client Protocol
-host binding that admits Claude Code, goose, or Codex as a workspace *member*, behind A2A) and
-`runtime-member` (`ap runtime join|mcp|run`). They will appear in the catalog when they are.
+Run `pnpm check:packages` to check each pin against the registry and load its installed entry point.
+The contracts package exposes its ABI and deployment data through explicit subpaths.

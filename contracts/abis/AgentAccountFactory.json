@@ -41,6 +41,11 @@
         "name": "relaxedT4Floor_",
         "type": "bool",
         "internalType": "bool"
+      },
+      {
+        "name": "upgradeVoucher_",
+        "type": "address",
+        "internalType": "address"
       }
     ],
     "stateMutability": "nonpayable"
@@ -48,6 +53,19 @@
   {
     "type": "function",
     "name": "MAX_INITIAL_CUSTODIANS",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MAX_INITIAL_TRUSTEES",
     "inputs": [],
     "outputs": [
       {
@@ -347,6 +365,19 @@
     "stateMutability": "nonpayable"
   },
   {
+    "type": "function",
+    "name": "upgradeVoucher",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
     "type": "event",
     "name": "AgentAccountCreated",
     "inputs": [
@@ -508,6 +539,22 @@
   {
     "type": "error",
     "name": "TooManyInitialCustodians",
+    "inputs": [
+      {
+        "name": "actual",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "max",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "TooManyInitialTrustees",
     "inputs": [
       {
         "name": "actual",

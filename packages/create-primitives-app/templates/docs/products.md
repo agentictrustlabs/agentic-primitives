@@ -1,15 +1,8 @@
 # The product map
 
-What is being built on the substrate, what is shipped, and what comes next — as of 2026-09-13.
-Everything here traces to a spec of record in the
-[source monorepo](https://github.com/agentictrustlabs/agenticprimitives/tree/master/specs); the
-numbers in brackets are those specs. Where a status says *live*, it means a verify script runs
-against the deployment in the nightly live-gates ledger [392] with a negative twin.
-
-The shape, in one line: **one substrate, nine offerings, three products, one kit** — and two
-programs in flight (the harness, and the workspace gap).
-
----
+This map pairs the current package and contract inventory with the September harness program.
+The dated delivery tables below record the upstream status at that milestone. The release
+snapshot incorporates upstream changes through 28 November 2026. [Release binding](./release-binding.md)
 
 ## 1. One substrate, three products, one kit
 
@@ -20,13 +13,13 @@ not "reference apps"; they are the things people use.
 
 | Product | One sentence | What it is made of | Where it stands |
 | --- | --- | --- | --- |
-| **Home** | A person's — or an organization's — own agent, and the Home that governs it | The Home (ceremonies, custody, the Ask, Today / Work / Library, roster, grants), the **agent runtime** (the harness, routed asks, triggers, hand-offs, endeavors), the **vault**, **Home MCP** (Claude.ai's entrance to your own agent), treasuries, the admission edge | Live on two estates: `impact-agent.me` (the reference rails this kit points at) and Faithnet (the development deployment, where every new wave lands first). Its own repo is the 399 W2 cut, deferred while the workspace gap [400] is closed |
-| **Discovery** | The registry as an agent: what registries are built from, plus the one we run | The public knowledge base (an RDF projection of the chain — public facts only), ARD/ACP registry, the explorer, the **AP Gateway** (an MCP façade so a non-A2A host is one more principal), registry ops | Live; first to move to its own repo [399 W1] |
-| **Naming** | Typed names, resolution, and signed service publications | `.me` / `.org` / `.team` / `.svc` / `.treasury` / `.registry` / `.household` roots on chain; private and pairwise resolution; sequenced, expiring publications; the Reachability surface | Live; third repo [399 W3] |
+| **Home** | A person's — or an organization's — own agent, and the Home that governs it | The Home (ceremonies, custody, the Ask, Today / Work / Library, roster, grants), the **agent runtime** (the harness, routed asks, triggers, hand-offs, endeavors), the **vault**, **Home MCP** (Claude.ai's entrance to your own agent), treasuries, the admission edge | Impact Agent runs on Hopechain and Faithnet on Faithchain. Both use the ap-home estate runtime. |
+| **Discovery** | The registry as an agent: what registries are built from, plus the one we run | The public knowledge base (an RDF projection of the chain — public facts only), ARD/ACP registry, the explorer, the **AP Gateway** (an MCP façade so a non-A2A host is one more principal), registry ops | The town operates the registry and public graph. |
+| **Naming** | Typed names, resolution, and signed service publications | `.me` / `.org` / `.team` / `.svc` / `.treasury` / `.registry` / `.household` roots on chain; private and pairwise resolution; sequenced, expiring publications; the Reachability surface | Faithchain hosts the priced roots. Hopechain resolves names through that root town. |
 | **Home Build** | Build as a workspace mode: behaviour first, then code | Behaviour: author → lint → publish → assign → run → receipt cites the version. Code: a repository attached to a workspace, an external editor or ACP runtime as the hands, review with recorded evidence, promotion bound to an intent digest | Behaviour loop landing with [400 W3]; code review loop live on GitHub as the forge [400 W3/W4]; gate G4 of [398] |
 | **Developer Kit** | Build *with* AP before building *inside* Home | This repo (pins, contracts, rails, `create-primitives-app`, 13 skills, the read-only Developer MCP) and upstream's `@agenticprimitives/devkit` (`ap doctor` · `upgrade` · `conform` · `test` · `mcp`) + `@agenticprimitives/create-app` (a product repo from the template, with `agentic.lock.json`) | Both published; see [packages.md](./packages.md#developer-kit) and [release-binding.md](./release-binding.md) |
 
-The **skills corpus** ([`agentictrustlabs/skills`](https://github.com/agentictrustlabs/skills)) is
+The **skills corpus** ([the corpus](https://skills.faithnet.io)) is
 the plane the products share for behaviour: archetypes, verifiable playbooks, domain libraries. It
 imports the packages and is never imported back — see [skills/README.md](../skills/README.md).
 
@@ -40,11 +33,11 @@ touches chain — contracts [351 §1]. An offering may depend on offerings below
 | Offering | One sentence | Packages | Contracts | Status |
 | --- | --- | --- | --- | --- |
 | **AP Identity** | A Smart Agent is its address; names, profiles, relationships, types are facets of it | `types` `agent-account` `account-custody` `agent-naming` `agent-profile` `agent-relationships` `identity-directory` `connect-auth` `browser-identity` `fedcm-*` | `AgentAccount` `AgentAccountFactory` `CustodyPolicy` `AgentNameRegistry` `*Resolver` `PermissionlessSubregistry`×n `AgentProfileResolver` `AgentRelationship` `UniversalSignatureValidator` | Shipped |
-| **AP Authority** | Delegations, mandates, custody, attenuation, revocation, per-step verification | `delegation` `key-custody` `key-authorization` `vault-authority` `tool-policy` `admission` `entitlements` `delegated-signer` | `DelegationManager` + 8 enforcers (`Timestamp` `Value` `AllowedTargets` `AllowedMethods` `CallDataHash` `Quorum` `Payment` **`DigestBinding`**) `ApprovedHashRegistry` | Shipped; mandates live since 2026-09-03 |
+| **AP Authority** | Delegations, mandates, custody, attenuation, revocation, per-step verification | `delegation` `key-custody` `key-authorization` `vault-authority` `tool-policy` `admission` `entitlements` `delegated-signer` | `DelegationManager` + the caveat enforcers (`Timestamp` `Value` `AllowedTargets` `AllowedMethods` `CallDataHash` `Quorum` `Payment` `DigestBinding` `PayloadClasses`) `ApprovedHashRegistry` | Shipped; mandates live since 2026-09-03 |
 | **AP Harness** | The authority-aware agent loop: plan → verify → approve → re-verify → execute → receipt | `harness` `orchestration` `orchestration-anthropic` `orchestration-openai-compat` `context` `service-agent` `capability-claims` | — | Shipped; parity ledger P1–P8 live [370]; see §3 |
 | **AP Edge** | A2A over HTTPS with admission; MCP as a private capability interface | `a2a` `admission` `edge-runtime` `edge-cloudflare` `mcp-protocol` `mcp-runtime` `mcp-oauth` `agentic-authorization` `rate-control*` | — | Shipped; **A2A 1.0 TCK green** (MUST 88 / SHOULD 8 / MAY 4) [372] |
 | **AP Registry Kit** | What registries are built from: SA-anchored registries, discovery, signed cards, ARD | `registry-kit` `registry-resolution` `agent-resolution` `surface-catalog` `intent-resolver` `intent-marketplace` | `AgentRegistryBase` `SkillDefinitionRegistry` `OntologyTermRegistry` `ShapeRegistry` `GeoFeatureRegistry` | Shipped |
-| **AP Evidence** | Receipts, witnesses, provenance, attestations, agreements, fulfillment, content | `verification-receipts` `witness` `provenance` `attestations` `agreements` `fulfillment` `content-primitives` `content-storage` `audit` | `AttestationRegistry` `AgreementRegistry` `PaymentReceiptRegistry` | Shipped; one PROV graph per run, publicly verifiable projection [389, 395] |
+| **AP Evidence** | Receipts, witnesses, provenance, attestations, agreements, fulfillment, content | `verification-receipts` `witness` `provenance` `attestations` `agreements` `fulfillment` `content-primitives` `content-storage` `audit` | `AttestationRegistry` `AgreementRegistry` `PaymentReceiptRegistry` `ReceiptAnchorRegistry` | Shipped; one PROV graph per run, publicly verifiable projection [389, 395] |
 | **AP Coordination** | Between-agent work: Endeavor, allocation, commitment, engagement, interaction | `coordination` `collaboration` `situations` `organization` `fabric` `intent-engagement` | — | Shipped; engagement core live [384]; decisions by declared approvers [393] |
 | **AP Ontology** | The T-box and shapes every offering shares — code binds by IRI, a gate enforces it | `ontology` | `OntologyTermRegistry` `ShapeRegistry` | Shipped; drives the Ask and the orchestration [355], the vault record shapes [356], the decision plane [363] |
 | **AP Operations** | Semantic run events, OTel, evaluation, live gates | `audit` `evaluation` `devkit` | — | Shipped; OTel three layers [390], nightly truth eval + live gates [358, 392], per-op bills [396] |
@@ -115,7 +108,7 @@ Grouped by what they let an agent do:
 
 ---
 
-## 4. In flight: the two programs
+## 4. Workspace and Home programs
 
 ### Closing the workspace gap — Buzz and the team-agent platforms [400]
 
@@ -126,7 +119,7 @@ multi-agent environment. The gap is **where the work shows up and how agents are
 
 | Wave | What it makes true | Status |
 | --- | --- | --- |
-| **W1 — Admission of existing runtimes** | Claude Code, goose, Codex — anything that speaks the Agent Client Protocol — walks into a workspace as a `.svc` **member** in a minute, without a rewrite. ACP sits behind A2A; every act goes through the standard surface as the runtime itself, under a revocable session wire. `ap runtime join` · `ap runtime mcp` · `ap runtime run` | Built (`acp`, `runtime-member` — not yet on npm) |
+| **W1 — Admission of existing runtimes** | Claude Code, goose, Codex — anything that speaks the Agent Client Protocol — walks into a workspace as a `.svc` **member** in a minute, without a rewrite. ACP sits behind A2A; every act goes through the standard surface as the runtime itself, under a revocable session wire. `ap runtime join` · `ap runtime mcp` · `ap runtime run` | Published as `acp` and `runtime-member` |
 | **W2 — Mentions into work, search, the admin surface** | `@goose-2` in a topic is a turn put to that member *in the thread*, not a new Ask — a running run hears its mention; reactions as a trigger source; **search over your own work** from rebuildable DO-side indexes that never hold a decrypted copy; **one grants screen** — every grant an agent issued, revoke any by digest | Live |
 | **W3 — Build-for-code: the review loop** | GitHub as the forge, not ours: a PR opened on a branch with the change and a body naming the run's intent digest; comment as review; read as evidence; **promotion bound to an intent** — the ask names the PR and its opening digest, checks must pass, the high-risk rung's second signature, else refused before the forge is touched | Live (`verify-forge-loop` green on a sandbox repo) |
 | **W4 — Connectors** | Outside tools under the delegation model: the credential is the platform's, held as a Worker secret per subject; no agent carries it; the steward asks for one named act, the harness verifies the subject's mandate, the connector performs it, the receipt is the record. GitHub first (`repo.read`, `pr.read/open/comment/merge`) | Live |
@@ -155,23 +148,26 @@ the evidence.
 
 ### The repository split [399]
 
-Preconditions built (canary dist-tag, packed-tarball CI, gates as CLIs, rules projection); the cut
-of each product into its own repository is deferred while [400] lands — Faithnet stays the
-development deployment for weeks. Nothing changes for a consumer of the published packages until a
-cut is announced, and a cut is reversible for seven nights.
+The source monorepo owns the primitive packages, Ethereum contracts and ontology. The
+estate runtime is maintained in ap-home, shared chain services in ap-town, and cross-town
+verification in ap-federation. Faithchain hosts the shared projection registry. Each town
+continues to evaluate local authority. [Operating guide](./operating.md)
 
----
+## Evidence and assurance
 
-## 5. What this kit gives you today, and what is coming to it
+Spec 446 describes how a relying party qualifies a particular result for an intended use.
+The case identifies the execution, requirement, evidence and reviewer. A finding can be
+demonstrated, a deviation or unassessed. Independent approval requires a separate, scoped
+assessment of the named revision. ISL is the first consumer profile. This specification
+postdates the npm package snapshot. The deployed receipt anchors and the published
+`provenance-node` verifier bindings are available in the current kit. [Package catalog](./packages.md#content--credentials)
 
-| Today | Coming |
+## 5. Developer tools in this snapshot
+
+| Need | Entry point |
 | --- | --- |
-| 75 packages pinned as one coherent set; every contract on two chains resolved; three live rails | `agentic.lock.json` generated by `create-app`, with the authority shape of every archetype tool pinned so an upgrade that changes it stops for review |
-| `create-primitives-app` — a relying app against Home, A2A, the vault | `@agenticprimitives/create-app --template product-repo` — a product with its own runtime, shadow env, live gates and projected rules |
-| 13 developer skills, projected to three editors | The same skills resolved from the corpus by canonical id and digest; `ap doctor --rules` reports drift |
-| A read-only Developer MCP over this release | `npx ap mcp` over the packages installed beside you; `ap inspect` over a run's spans and receipts |
-| `pnpm doctor:full` — pins, rails, runtime code | `ap conform a2a\|mcp <url>` and `ap test --live-gates` against your own deployment |
-| An example app that never runs a harness | A starter that runs one: a real authorized act and a real denied act on synthetic data [398 §10.1] |
-
-The line the whole map rests on has not moved: **intelligence proposes; authority must not be
-probabilistic.** Every product above is a place that sentence is made visible.
+| Build a relying app | `pnpm create-app my-app` in this kit |
+| Start an upstream product or Home client | `@agenticprimitives/create-app` with `product-repo` or `home-client` |
+| Inspect exact package pins or resolve a deployed contract | The kit’s read-only Developer MCP |
+| Check the release against npm and the three chains | `pnpm doctor:full` |
+| Embed a harness or admit an existing runtime | `service-host`, `acp` and `runtime-member` |

@@ -387,6 +387,11 @@
   },
   {
     "type": "error",
+    "name": "NoRedemptionInFlight",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "NonceReused",
     "inputs": [
       {
@@ -437,5 +442,10 @@
         "internalType": "address"
       }
     ]
+  },
+  {
+    "type": "error",
+    "name": "ZeroAmount",
+    "inputs": []
   }
 ]

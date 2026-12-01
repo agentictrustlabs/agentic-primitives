@@ -78,7 +78,7 @@ read-only Developer MCP server (`packages/dev-mcp`) serves the same facts as too
 
 ## Repo conventions
 
-- TypeScript strict, ESM, Node ≥ 20. `noUncheckedIndexedAccess` is on.
+- TypeScript strict, ESM, Node ≥ 22. `noUncheckedIndexedAccess` is on.
 - Privileged calls run **server-side**. The browser gets an `httpOnly` cookie it cannot read.
 - No hostnames in `packages/*`. `apps/commons/src/worker/config.ts` is the one module that knows
   where anything lives.

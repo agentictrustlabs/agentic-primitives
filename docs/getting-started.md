@@ -7,16 +7,19 @@ published npm packages and the live Home / A2A / MCP rails.
 ## 1. Scaffold
 
 ```sh
-npx create-primitives-app@latest my-app
-cd my-app
-# register client_id at your Home — docs/register-your-app.md
+git clone https://github.com/agentictrustlabs/agentic-primitives
+cd agentic-primitives
+pnpm install --frozen-lockfile
+pnpm create-app ../my-app
+cd ../my-app
+# register the client ID and redirect URI at the Home
 cp apps/web/.dev.vars.example apps/web/.dev.vars
 pnpm dev
 ```
 
-From a clone of this repo: `pnpm create-app my-app`, or
-`node packages/create-primitives-app/bin/cli.js my-app`. Until the package is on npm, those are
-the paths that work. Full CLI: [create-app.md](./create-app.md).
+The kit’s unscoped scaffold runs from the checkout. The separate upstream npm package
+`@agenticprimitives/create-app` supplies the `product-repo` and `home-client` templates.
+[CLI options](./create-app.md)
 
 That produces a pnpm workspace with:
 

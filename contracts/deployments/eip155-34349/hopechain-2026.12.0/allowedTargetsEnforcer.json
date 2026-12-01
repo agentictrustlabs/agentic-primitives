@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../schemas/contract-deployment.schema.json",
+  "schemaVersion": "1.0.0",
+  "logicalName": "allowedTargetsEnforcer",
+  "canonicalId": "eip155:34349/allowedTargetsEnforcer@hopechain-2026.12.0",
+  "contractVersion": "1.0.0-alpha.48",
+  "status": "pilot",
+  "chain": {
+    "caip2": "eip155:34349",
+    "chainId": 34349,
+    "name": "Hopechain",
+    "contractsGeneration": 4
+  },
+  "address": "0x916d177Fe3F504d630F172C32fc89328b841d546",
+  "proxy": null,
+  "source": {
+    "package": "@agenticprimitives/contracts",
+    "packageVersion": "1.0.0-alpha.48",
+    "repository": "git+https://github.com/agentictrustlabs/agenticprimitives.git",
+    "recordedFrom": "deployments-hopechain.json",
+    "deploymentSourceCommit": "24ff3d45669f9a8b37b6221f2f68e9feb774e68e"
+  },
+  "compiler": {
+    "toolchain": "foundry",
+    "details": "see @agenticprimitives/contracts build metadata"
+  },
+  "artifacts": {
+    "abi": "contracts/abis/AllowedTargetsEnforcer.json",
+    "abiSha256": "2f421e1b1cb3105c0d121a42fbc530761d233b8193ceb9e251cced3c64ac7c1f"
+  },
+  "deployment": {
+    "deployer": "0x1fcd93189311bedE20a02592cC83f31199A303bF",
+    "transactionHash": null,
+    "blockNumber": null,
+    "note": "tx/block provenance lives in the canonical deploy pipeline; this record is resolved from the published package"
+  },
+  "verification": {
+    "runtimeCodePresent": null,
+    "lastCheckedAt": null,
+    "method": "scripts/doctor.mjs --verify-code (eth_getCode against the public RPC)"
+  }
+}

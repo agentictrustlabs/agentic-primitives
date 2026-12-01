@@ -21,7 +21,7 @@ Three live services, one chain, and your app. Nothing here is a mock.
                                     │ session + stewardship
                                     ▼
                     ┌──────────────────────────────────────────┐
-                    │  A2A    demo-a2a-production…workers.dev  │
+                    │  A2A    a2a.impact-agent.io             │
                     │  · verifies the token, verifies the wire │
                     │  · one serialized writer per principal   │
                     │  · topics · messages · library · inbox   │
@@ -29,13 +29,13 @@ Three live services, one chain, and your app. Nothing here is a mock.
                                     │ delegation-gated
                                     ▼
                     ┌──────────────────────────────────────────┐
-                    │  MCP    demo-mcp-production…workers.dev  │
+                    │  MCP    mcp.impact-agent.io              │
                     │  · the vault: encrypted, per-record      │
                     │    delegation scope, replay-protected    │
                     └───────────────┬──────────────────────────┘
                                     │ readContract
                                     ▼
-                        Base Sepolia (chain 84532)
+                        Hopechain (chain 34349)
                         delegations · revocations · names · accounts
 ```
 
@@ -75,7 +75,7 @@ single-use replay protection enforced at the database rather than in application
 routes require an edge-signed assertion. Everything reaches it through the A2A worker, so the
 delegation chain stays intact at every hop.
 
-### The chain — Base Sepolia
+### The chain — Hopechain
 
 Not a ledger the app writes to. It is where the **answers** live:
 
@@ -86,9 +86,9 @@ Not a ledger the app writes to. It is where the **answers** live:
 Every gate reads it. That is what makes a revoke work everywhere at once, including in apps whose
 operators you have never met.
 
-The published contracts package also carries the **estate chain** (`34348`, gated RPC), where the
-mandate path — `DigestBindingEnforcer` + `PaymentEnforcer` — runs live. See
-[contracts.md](./contracts.md).
+Resolve each address together with its chain ID. Impact Agent runs on Hopechain and Faithnet
+runs on Faithchain. Both have generation-4 contracts. Base Sepolia remains available as a
+reference network. [Contract deployments](./contracts.md)
 
 ### The harness — where an agent acts
 
@@ -167,17 +167,17 @@ Four verifications happened that your app did not perform and could not have ski
 | | |
 | --- | --- |
 | Home | `https://www.impact-agent.me` |
-| A2A | `https://demo-a2a-production.richardpedersen3.workers.dev` |
-| MCP | `https://demo-mcp-production.richardpedersen3.workers.dev` |
-| Chain | Base Sepolia, id `84532` |
+| A2A | `https://a2a.impact-agent.io` |
+| MCP | `https://mcp.impact-agent.io` |
+| Chain | Hopechain, id `34349` |
 
 Contract addresses ship with `@agenticprimitives/contracts` — see [contracts.md](./contracts.md);
 this kit's resolved records are under [`contracts/deployments/`](../contracts/deployments/).
 Run `pnpm check:endpoints` to confirm the rails are answering as documented, and
-`pnpm doctor:full` to confirm every Base Sepolia record still has runtime code.
+`pnpm doctor:full` to confirm each recorded deployment still has runtime code.
 
 ## Status, honestly
 
-These are reference deployments on a testnet, not a product. Sessions are demo-grade by design;
+These are pilot deployments on Hopechain, not a product. Sessions are demo-grade by design;
 production custody is the job of the KMS backends in `@agenticprimitives/key-custody`. Build
 against them, learn the model, and do not put real value through them.

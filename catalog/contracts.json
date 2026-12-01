@@ -1,11 +1,12 @@
 {
   "schemaVersion": "1.0.0",
-  "release": "2026.09.0-pilot.1",
+  "release": "2026.12.0-pilot.1",
   "deploymentSets": {
-    "eip155:84532": "base-sepolia-2026.09.0",
-    "eip155:34348": "faithchain-2026.09.0"
+    "eip155:84532": "base-sepolia-2026.12.0",
+    "eip155:34348": "faithchain-2026.12.0",
+    "eip155:34349": "hopechain-2026.12.0"
   },
-  "count": 87,
+  "count": 148,
   "contracts": [
     {
       "logicalName": "agentAccountFactory",
@@ -200,15 +201,9 @@
       "chain": "eip155:84532"
     },
     {
-      "logicalName": "permissionlessSubregistry",
-      "address": "0x598C7bbAf25f5246BE3D5A75FdEDC180D67D8026",
-      "abi": "contracts/abis/PermissionlessSubregistry.json",
-      "chain": "eip155:84532"
-    },
-    {
       "logicalName": "permissionlessSubregistryDemoAgent",
       "address": "0x571f9F2e12939F2fEDFC431aD6d7323d7483e02B",
-      "abi": null,
+      "abi": "contracts/abis/PermissionlessSubregistry.json",
       "chain": "eip155:84532"
     },
     {
@@ -267,267 +262,639 @@
     },
     {
       "logicalName": "agentAccountFactory",
-      "address": "0x464eEe7518c3c97DA570592481329E0627E9a3B8",
+      "address": "0xAa0a4B69702145Eb5BBaA3ED3c66919aA1fa7C5c",
       "abi": "contracts/abis/AgentAccountFactory.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "agentAccountImplementation",
-      "address": "0x8691bFE5Cd0bf532050e27d4fF0Cd1F82d1aE9a7",
+      "address": "0x9773d1703125956c49BF125633017BD5b4178bAe",
       "abi": "contracts/abis/AgentAccount.json",
       "chain": "eip155:34348"
     },
     {
+      "logicalName": "agenticGovernance",
+      "address": "0x87Aee9AaC046b0cc1CE83415edF8fC1e6EbeD93C",
+      "abi": "contracts/abis/AgenticGovernance.json",
+      "chain": "eip155:34348"
+    },
+    {
       "logicalName": "agentNameRegistry",
-      "address": "0x60E949D52660A9D4143ecB0fdA56c0457f20aED9",
+      "address": "0x9BE6c96F198a7EDaE0Bb80c98A68EB76Cb85a4bC",
       "abi": "contracts/abis/AgentNameRegistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "agentNameResolver",
-      "address": "0xa5855906C0De3813E74BEe201973071e0c844115",
+      "address": "0x27e993A42E055C52F8fa193883e4fBE08941bE4A",
       "abi": "contracts/abis/AgentNameAttributeResolver.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "agentNameUniversalResolver",
-      "address": "0xF343054e046A4145ccae499ECB28197394eE0798",
+      "address": "0x56B6FBe849356a1D89d024DcA8abf74BF828bF4f",
       "abi": "contracts/abis/AgentNameUniversalResolver.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "agentProfileResolver",
-      "address": "0xB03F7C06ad3274F584AB72794406D639c02A45e1",
+      "address": "0xc86d67D5ef2ed185e26a5f97f63e506CdA4e45C1",
       "abi": "contracts/abis/AgentProfileResolver.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "agentRegistryBase",
-      "address": "0x0Be172F1b5cfD1d084CEc2cF2Af0A0cE9023Deb1",
+      "address": "0xd6BD744c459F350FCf6A21B5CF8c4F43C92770dC",
       "abi": "contracts/abis/AgentRegistryBase.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "agentRelationship",
-      "address": "0x5015bD7d422e003511246f848cDd798cb00BB968",
+      "address": "0xa5556Adc4202c1d2dC826a66dBCDad3c50E11BB5",
       "abi": "contracts/abis/AgentRelationship.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "agreementRegistry",
-      "address": "0x5b580E741DBb4f57F6D885dF2c12F4e0B53B6f50",
+      "address": "0x930b72d4Ee580F998294ecF78bB652fdfA68c1eC",
       "abi": "contracts/abis/AgreementRegistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "allowedMethodsEnforcer",
-      "address": "0xdBb2E47793393C499efB0f3fcbf6Ca8669791a41",
+      "address": "0x2d1C7730D29Ba8aEE1D02f59eF0BBE88b439560e",
       "abi": "contracts/abis/AllowedMethodsEnforcer.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "allowedTargetsEnforcer",
-      "address": "0x2156311097A936de1916a878bF53Bfd43c7b5715",
+      "address": "0x8421F81d4F5f7f64F2e518d8b2a12ef4C1d11088",
       "abi": "contracts/abis/AllowedTargetsEnforcer.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "approvedHashRegistry",
-      "address": "0xC6a4983bC6649f7C46c9E7d83f1Cd7e9078AFc7b",
+      "address": "0xF67b169d528bfc93eF7b45684CF2429CA6939Bc0",
       "abi": "contracts/abis/ApprovedHashRegistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "attestationRegistry",
-      "address": "0x4c94A0355380b8F5023eDd5f8A8131B020de19FA",
+      "address": "0xE135d506b9A9B62e0B5D4F682212c7224aa6566F",
       "abi": "contracts/abis/AttestationRegistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "callDataHashEnforcer",
-      "address": "0x142e97F9012e587330Cfe6222E01338D1A200378",
+      "address": "0xEE0a074f22bDD4834Ec0D7c71a5A6Ed0e3C92f9C",
       "abi": "contracts/abis/CallDataHashEnforcer.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "custodyPolicy",
-      "address": "0xfb3662Ddc308FAc977A1F663948A447055722d3B",
+      "address": "0xEc25B780A18c92a14ff1d75D1C0e87f6396b2925",
       "abi": "contracts/abis/CustodyPolicy.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "delegationManager",
-      "address": "0x710cb1bF08C234Df397e0910331e0A29710EF4F7",
+      "address": "0x3BBeCcC7a52E1CE04a3BF7E7404D3BCBF566C490",
       "abi": "contracts/abis/DelegationManager.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "digestBindingEnforcer",
-      "address": "0xA3bb9BCC9b2F6F2419E1aBe5ED6Fd5399b9E68e1",
+      "address": "0x67A707EeAf1bCF0d529ee66E648fD15Dee8bB69E",
       "abi": "contracts/abis/DigestBindingEnforcer.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "entryPoint",
-      "address": "0xf7855250B3363AB7649B10957d8908A9AFcdD4B5",
+      "address": "0x107060f796bdf2495C6Ce9074ED49fe785bfFE0b",
       "abi": null,
       "chain": "eip155:34348"
     },
     {
+      "logicalName": "estateProjectionRegistry",
+      "address": "0x489E2b147C7F13fCf1c9e7A827a4D9Fd7bE2FEb9",
+      "abi": "contracts/abis/EstateProjectionRegistry.json",
+      "chain": "eip155:34348"
+    },
+    {
       "logicalName": "geoFeatureRegistry",
-      "address": "0x4D0B90F17148ED671CfeEc1a6DAC4ee297f521B0",
+      "address": "0xf25Df96F187d3a55FD45D08E7b77f9B177189BbA",
       "abi": "contracts/abis/GeoFeatureRegistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "mockUsdc",
-      "address": "0xdaE09066A2cc32f6203605619137dcF01A9B49Ae",
+      "address": "0xAe86bE64FAeC447e58DE215787e400DaDDD0FC89",
       "abi": "contracts/abis/MockUSDC.json",
       "chain": "eip155:34348"
     },
     {
+      "logicalName": "namingCoin",
+      "address": "0xa14E4a9447607c1233DcE34dB6Ead47C094f6141",
+      "abi": null,
+      "chain": "eip155:34348"
+    },
+    {
       "logicalName": "ontologyTermRegistry",
-      "address": "0xA8Eaa2415EBF4250B041abD1561A3756CeEa0A6C",
+      "address": "0x5ffc1F2a8002DCb0d38CcC0c9F9454c7B0ed867C",
       "abi": "contracts/abis/OntologyTermRegistry.json",
       "chain": "eip155:34348"
     },
     {
+      "logicalName": "payloadClassesEnforcer",
+      "address": "0x5f0B610CB6000a49A4825992b474Fb126FDE98dB",
+      "abi": "contracts/abis/PayloadClassesEnforcer.json",
+      "chain": "eip155:34348"
+    },
+    {
       "logicalName": "paymentEnforcer",
-      "address": "0x07fA0aE59FdE4B7ce8962d6fE7a1d648ec3DD5CE",
+      "address": "0x17DD386Ecd2844494F96C8829685E4ffde0DF9fd",
       "abi": "contracts/abis/PaymentEnforcer.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "paymentReceiptRegistry",
-      "address": "0x5FfDd6186C1bBc4628187B1c4C1fDaA39F870d43",
+      "address": "0x40902F79b4E27fA76D4D6642454fE072de8b8565",
       "abi": "contracts/abis/PaymentReceiptRegistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "permissionlessSubregistries.church",
-      "address": "0x65bBf8Fe17c62E711d903Dd5318F2F3Ef8f19866",
+      "address": "0x3ac0e53487282C824155753E71561d3874250e09",
       "abi": "contracts/abis/PermissionlessSubregistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "permissionlessSubregistries.circle",
-      "address": "0x23ffbDADCC0255699d1CBF19244a98594777bDe5",
+      "address": "0xF9467AdB14501F3D67Dee9262b7Ff333C13C2b89",
       "abi": "contracts/abis/PermissionlessSubregistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "permissionlessSubregistries.household",
-      "address": "0x9c3373E8F28739Df3aA478C18209fD7eeD769F5b",
+      "address": "0x3c881EB821b6d87B8341199d50DF11dd608a87ba",
       "abi": "contracts/abis/PermissionlessSubregistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "permissionlessSubregistries.me",
-      "address": "0x7fd5e2A3a49c321a4CEd39bE403eCde2Fc1CB823",
+      "address": "0xbfdBCdb1C8C3D6eBf2cA71e98Dd791a2f95E6421",
       "abi": "contracts/abis/PermissionlessSubregistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "permissionlessSubregistries.org",
-      "address": "0x5eA2Bd3986f1924764d145515C3680fAbaaBbE6a",
+      "address": "0xe2Ede123F2cb00A808e1fE44FdBE498F9A4500D8",
       "abi": "contracts/abis/PermissionlessSubregistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "permissionlessSubregistries.registry",
-      "address": "0x01a1008bF5b9690415BA9c2d108197B48339b393",
+      "address": "0x7a56749DBE03AAF998868ACd5054bB9a85293eA4",
       "abi": "contracts/abis/PermissionlessSubregistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "permissionlessSubregistries.svc",
-      "address": "0xeBe1247403fB8e82f0cBb70D158AE38f627174A2",
+      "address": "0xB31cc796C7c03fA512539bc5Cc375d84181D005C",
       "abi": "contracts/abis/PermissionlessSubregistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "permissionlessSubregistries.team",
-      "address": "0x57Db73fA77C19601f5dCdeB79de40aAE9C505892",
+      "address": "0x59D0D9e041C7c32546341EC37Ab81C8E5403E773",
       "abi": "contracts/abis/PermissionlessSubregistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "permissionlessSubregistries.treasury",
-      "address": "0xf1df2D9b779C62a8BF5707C799d8E6842382892B",
+      "address": "0x65d3De43693BC4F17069Eef59ce2b8210a5B12cd",
       "abi": "contracts/abis/PermissionlessSubregistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "permissionlessSubregistries.workspace",
-      "address": "0x823D33D20F7a8F0dBe315aC67633804eEd21d56A",
-      "abi": "contracts/abis/PermissionlessSubregistry.json",
-      "chain": "eip155:34348"
-    },
-    {
-      "logicalName": "permissionlessSubregistry",
-      "address": "0x9E803ac48b0F32BCE10BFC183b30f6d756DB11CC",
+      "address": "0x19F75059c506931622279fe9F02F09321Df7E025",
       "abi": "contracts/abis/PermissionlessSubregistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "permissionlessSubregistryDemoAgent",
-      "address": "0xEeB709C92C9287dBc3151d90c2ef18b07E9f303a",
-      "abi": null,
+      "address": "0x72eF3F8A72439dCe25e67B4a932CC6eF46D09D6e",
+      "abi": "contracts/abis/PermissionlessSubregistry.json",
+      "chain": "eip155:34348"
+    },
+    {
+      "logicalName": "pricedSubregistries.church",
+      "address": "0x8225B12d4A62b62aC10DA6198B8709FDcf8d7090",
+      "abi": "contracts/abis/PricedSubregistry.json",
+      "chain": "eip155:34348"
+    },
+    {
+      "logicalName": "pricedSubregistries.circle",
+      "address": "0xc4CEdDD6EFb92758cEf83232fe47736F5f4aeB95",
+      "abi": "contracts/abis/PricedSubregistry.json",
+      "chain": "eip155:34348"
+    },
+    {
+      "logicalName": "pricedSubregistries.household",
+      "address": "0x0996bb5EA5979384c742ed15c1A20F7BB69058DD",
+      "abi": "contracts/abis/PricedSubregistry.json",
+      "chain": "eip155:34348"
+    },
+    {
+      "logicalName": "pricedSubregistries.me",
+      "address": "0x19B7d8F639e31E7E837AF18f583D9c767450FA86",
+      "abi": "contracts/abis/PricedSubregistry.json",
+      "chain": "eip155:34348"
+    },
+    {
+      "logicalName": "pricedSubregistries.org",
+      "address": "0xC2817cfE073c1D2D74F66Fe1f2fD87a8859Fc44e",
+      "abi": "contracts/abis/PricedSubregistry.json",
+      "chain": "eip155:34348"
+    },
+    {
+      "logicalName": "pricedSubregistries.registry",
+      "address": "0x3234b1dEEEee8Ec8132213dD92F08732eE34bEe8",
+      "abi": "contracts/abis/PricedSubregistry.json",
+      "chain": "eip155:34348"
+    },
+    {
+      "logicalName": "pricedSubregistries.svc",
+      "address": "0x151fcFDBE0519151E6060fD5a5Ef2a54Cbba871a",
+      "abi": "contracts/abis/PricedSubregistry.json",
+      "chain": "eip155:34348"
+    },
+    {
+      "logicalName": "pricedSubregistries.team",
+      "address": "0xC802e24943AE3282563208413a666a0E2370b782",
+      "abi": "contracts/abis/PricedSubregistry.json",
+      "chain": "eip155:34348"
+    },
+    {
+      "logicalName": "pricedSubregistries.treasury",
+      "address": "0xcd44551c278c14785D841018D065D91768d2E1b8",
+      "abi": "contracts/abis/PricedSubregistry.json",
+      "chain": "eip155:34348"
+    },
+    {
+      "logicalName": "pricedSubregistries.workspace",
+      "address": "0xe39478C3ef348AE6De7bCC47a44a0A0Df3cDF8C4",
+      "abi": "contracts/abis/PricedSubregistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "quorumEnforcer",
-      "address": "0x9bF556A36F3dF3972E355dE4215476Dc268bD0C7",
+      "address": "0x92d6FEFa4A22d0bF78Cd5f2ac23E481d9771A9cF",
       "abi": "contracts/abis/QuorumEnforcer.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "receiptAnchorRegistry",
-      "address": "0x0e339334B4438F7546FD53837FDC8943cB3Cf54C",
+      "address": "0xd10aFAcFee0651Fca51367f3A2876d371E06c328",
       "abi": "contracts/abis/ReceiptAnchorRegistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "relationshipTypeRegistry",
-      "address": "0x0222388C3F9612058fb1bB2A9760c470DbD2121b",
+      "address": "0x40220a172D249e8988d4eB306Cb94C7C61dbb3e6",
       "abi": "contracts/abis/RelationshipTypeRegistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "shapeRegistry",
-      "address": "0xBd19d53981677357052EF9768B70929217a6F1F0",
+      "address": "0x7C13635edeA25A93D1c93129d140618bC794525d",
       "abi": "contracts/abis/ShapeRegistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "skillDefinitionRegistry",
-      "address": "0xd692952978Aa3Bbc5F167060fAAd8eEFA48ADF93",
+      "address": "0x9f9c84388946f73207B30e2623fec4Bb9d897AF4",
       "abi": "contracts/abis/SkillDefinitionRegistry.json",
       "chain": "eip155:34348"
     },
     {
       "logicalName": "smartAgentPaymaster",
-      "address": "0xbd93fEC6910ffD74F14709188b5a9B6C6965b2a7",
+      "address": "0x79347E0FB5958Adc70C59F46808D32216e90d4e1",
       "abi": "contracts/abis/SmartAgentPaymaster.json",
       "chain": "eip155:34348"
     },
     {
+      "logicalName": "timelockController",
+      "address": "0xa0cBd8B0F71184eACC5107d9BED2702784EA04C2",
+      "abi": null,
+      "chain": "eip155:34348"
+    },
+    {
       "logicalName": "timestampEnforcer",
-      "address": "0x73A7B878168b7DE48677617179A8bE894f0Dfe96",
+      "address": "0x5A11D8ff4E5Ef341c66C98dFD2441b5858d8e293",
       "abi": "contracts/abis/TimestampEnforcer.json",
       "chain": "eip155:34348"
     },
     {
+      "logicalName": "treasurySpendPolicy",
+      "address": "0xBAEF4a542472b7AdB4EA745EEcdB2a2a71c84780",
+      "abi": "contracts/abis/TreasurySpendPolicy.json",
+      "chain": "eip155:34348"
+    },
+    {
       "logicalName": "universalSignatureValidator",
-      "address": "0xeDd56f500325D4701B9985A34e5Fa6EED6716137",
+      "address": "0x0B4B34b21a4E396489344cDFEe1d15F3EDE7AE4E",
       "abi": "contracts/abis/UniversalSignatureValidator.json",
       "chain": "eip155:34348"
     },
     {
+      "logicalName": "upgradeVoucher",
+      "address": "0xFC1f773F7fAa0A4400357039074588FE4945ce3C",
+      "abi": "contracts/abis/UpgradeVoucher.json",
+      "chain": "eip155:34348"
+    },
+    {
       "logicalName": "valueEnforcer",
-      "address": "0x8759c1a6cEBF1D5069e9434EF46327Bf2ef69975",
+      "address": "0x147Bfc8736cC01566896442dac46499987C21E0d",
       "abi": "contracts/abis/ValueEnforcer.json",
       "chain": "eip155:34348"
+    },
+    {
+      "logicalName": "agentAccountFactory",
+      "address": "0xfe3cf985c43B7815A133aB562D6509b5758EFb73",
+      "abi": "contracts/abis/AgentAccountFactory.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "agentAccountImplementation",
+      "address": "0x3B5ADC4e400D735F6Dc9cb1Fc6c825DB02193d4D",
+      "abi": "contracts/abis/AgentAccount.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "agenticGovernance",
+      "address": "0x44fdf0c1aFdFC2B9E8105AB686A59c1fDEBD4A5b",
+      "abi": "contracts/abis/AgenticGovernance.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "agentNameRegistry",
+      "address": "0x3DBf8B380FBeE9fF2C9669A763ca4Be6A03E989c",
+      "abi": "contracts/abis/AgentNameRegistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "agentNameResolver",
+      "address": "0x9B34F1eEcbF53A93C6EFB3fCa24FfEAAf67d9044",
+      "abi": "contracts/abis/AgentNameAttributeResolver.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "agentNameUniversalResolver",
+      "address": "0xd51aBA0438c93dFf06d2FAe07787d3397b999122",
+      "abi": "contracts/abis/AgentNameUniversalResolver.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "agentProfileResolver",
+      "address": "0x17DD386Ecd2844494F96C8829685E4ffde0DF9fd",
+      "abi": "contracts/abis/AgentProfileResolver.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "agentRelationship",
+      "address": "0x147Bfc8736cC01566896442dac46499987C21E0d",
+      "abi": "contracts/abis/AgentRelationship.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "agreementRegistry",
+      "address": "0x0B4B34b21a4E396489344cDFEe1d15F3EDE7AE4E",
+      "abi": "contracts/abis/AgreementRegistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "allowedMethodsEnforcer",
+      "address": "0xc855783ffCf27983E536c5765BF41FDD9a15D568",
+      "abi": "contracts/abis/AllowedMethodsEnforcer.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "allowedTargetsEnforcer",
+      "address": "0x916d177Fe3F504d630F172C32fc89328b841d546",
+      "abi": "contracts/abis/AllowedTargetsEnforcer.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "approvedHashRegistry",
+      "address": "0xa2Aa30B27BC0432df44C39b5A4E9f058546765c3",
+      "abi": "contracts/abis/ApprovedHashRegistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "attestationRegistry",
+      "address": "0x79347E0FB5958Adc70C59F46808D32216e90d4e1",
+      "abi": "contracts/abis/AttestationRegistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "callDataHashEnforcer",
+      "address": "0x7DEb764670BfB96b97E7FDE5db07BB37A9c90727",
+      "abi": "contracts/abis/CallDataHashEnforcer.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "custodyPolicy",
+      "address": "0xcA9f428d8ab9d74B7f3158f21d6b00b018E29908",
+      "abi": "contracts/abis/CustodyPolicy.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "delegationManager",
+      "address": "0x80Cb228891D354F466E12a93A1726BFE740f9904",
+      "abi": "contracts/abis/DelegationManager.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "digestBindingEnforcer",
+      "address": "0x6413C106c0550fFb6D03FB8F2ED550ec9c838724",
+      "abi": "contracts/abis/DigestBindingEnforcer.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "entryPoint",
+      "address": "0xaF02Ff118442DfD4e98B9Ffc2392647653B72411",
+      "abi": null,
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "geoFeatureRegistry",
+      "address": "0x7C13635edeA25A93D1c93129d140618bC794525d",
+      "abi": "contracts/abis/GeoFeatureRegistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "mockUsdc",
+      "address": "0x9e24f6d81e801dFceFA9DC15475A411727DCA5Ca",
+      "abi": "contracts/abis/MockUSDC.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "ontologyTermRegistry",
+      "address": "0x2758B19B717a13B0943088a3141f3454a90A8C78",
+      "abi": "contracts/abis/OntologyTermRegistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "payloadClassesEnforcer",
+      "address": "0x3d3b2320A18017538542Eb97bE58401a851e38a8",
+      "abi": "contracts/abis/PayloadClassesEnforcer.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "paymentEnforcer",
+      "address": "0x21ea8C741c7496B70aE64efbd763967cD9912C30",
+      "abi": "contracts/abis/PaymentEnforcer.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "paymentReceiptRegistry",
+      "address": "0x63bFc81a4Aecfac24Db5f736E21163ccD299a7Cd",
+      "abi": "contracts/abis/PaymentReceiptRegistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.church",
+      "address": "0xF67b169d528bfc93eF7b45684CF2429CA6939Bc0",
+      "abi": "contracts/abis/PermissionlessSubregistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.circle",
+      "address": "0x5A11D8ff4E5Ef341c66C98dFD2441b5858d8e293",
+      "abi": "contracts/abis/PermissionlessSubregistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.me",
+      "address": "0x83a9a318e37F482e570B0Dc930b20dfC35B2a247",
+      "abi": "contracts/abis/PermissionlessSubregistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.org",
+      "address": "0xdDBDA5B0f1db34741FDA56E2467f0b537680605E",
+      "abi": "contracts/abis/PermissionlessSubregistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.registry",
+      "address": "0x3BBeCcC7a52E1CE04a3BF7E7404D3BCBF566C490",
+      "abi": "contracts/abis/PermissionlessSubregistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.svc",
+      "address": "0x0ECeE247Ec902A7E024644e783976CECe60138dC",
+      "abi": "contracts/abis/PermissionlessSubregistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.team",
+      "address": "0x95f5DE78F2DE8020CEA417B18bA285D28e456C4a",
+      "abi": "contracts/abis/PermissionlessSubregistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.treasury",
+      "address": "0x107060f796bdf2495C6Ce9074ED49fe785bfFE0b",
+      "abi": "contracts/abis/PermissionlessSubregistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "permissionlessSubregistries.workspace",
+      "address": "0x9CB1Fdc6A2CEb6dec35CAc20AbD43b2952b12169",
+      "abi": "contracts/abis/PermissionlessSubregistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "permissionlessSubregistryDemoAgent",
+      "address": "0xa31Cf967AA5ec8ade7D41e05dF545fFeFd810BA4",
+      "abi": "contracts/abis/PermissionlessSubregistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "quorumEnforcer",
+      "address": "0x6C5cF260fBBE4ffc27Ae7CC9a387aB0Ec228b01b",
+      "abi": "contracts/abis/QuorumEnforcer.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "receiptAnchorRegistry",
+      "address": "0xb4EF463c14f411767f7dddfAaE440caA37b7dC17",
+      "abi": "contracts/abis/ReceiptAnchorRegistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "relationshipTypeRegistry",
+      "address": "0x2d1C7730D29Ba8aEE1D02f59eF0BBE88b439560e",
+      "abi": "contracts/abis/RelationshipTypeRegistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "shapeRegistry",
+      "address": "0x7230088690E6dd4171D365E1F8B8a336fFD49C7E",
+      "abi": "contracts/abis/ShapeRegistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "skillDefinitionRegistry",
+      "address": "0x5ffc1F2a8002DCb0d38CcC0c9F9454c7B0ed867C",
+      "abi": "contracts/abis/SkillDefinitionRegistry.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "smartAgentPaymaster",
+      "address": "0x2891973D7208b56255130EE66066c0e3d82d6ac7",
+      "abi": "contracts/abis/SmartAgentPaymaster.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "timelockController",
+      "address": "0x7CFd6f4Fef71F8E5Cbb51F5d1080BB44EcF776e1",
+      "abi": null,
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "timestampEnforcer",
+      "address": "0xE46ED59C9AA1e04d42E5C348E66155275358Fa25",
+      "abi": "contracts/abis/TimestampEnforcer.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "treasurySpendPolicy",
+      "address": "0x4a4069a069E8A558DFfC2B8D5145BD263c542804",
+      "abi": "contracts/abis/TreasurySpendPolicy.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "universalSignatureValidator",
+      "address": "0xC70f4897A92D16a9CF04c1B8646A268cA0fBfE55",
+      "abi": "contracts/abis/UniversalSignatureValidator.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "upgradeVoucher",
+      "address": "0xB02931a7BE16B12e272F8075f770D952A61e2F9c",
+      "abi": "contracts/abis/UpgradeVoucher.json",
+      "chain": "eip155:34349"
+    },
+    {
+      "logicalName": "valueEnforcer",
+      "address": "0x75620A9576363A10845B3E07B24bE6bfb956Ef08",
+      "abi": "contracts/abis/ValueEnforcer.json",
+      "chain": "eip155:34349"
     }
   ]
 }

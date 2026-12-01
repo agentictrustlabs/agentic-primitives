@@ -11,7 +11,7 @@ to route around.
 import { createInteractionsClient } from '@starter/interactions-client';
 
 const interactions = createInteractionsClient({
-  a2aBase: 'https://demo-a2a-production.richardpedersen3.workers.dev',
+  a2aBase: 'https://a2a.impact-agent.io',
   // On Cloudflare, pass a service binding's fetch — a Worker cannot fetch a sibling
   // *.workers.dev URL on the same account (error 1042).
   fetch: env.A2A?.fetch.bind(env.A2A),

@@ -20,7 +20,9 @@ node test/smoke.mjs        # full stdio handshake + tool assertions
 | `contracts_get_abi` | the released ABI, byte-identical to the published package |
 | `skills_list` / `skills_get` | developer skills and their references |
 
-Unknown names refuse with guidance; the server never guesses.
+Pass `chainId` to `contracts_resolve` for an estate deployment. Impact Agent uses Hopechain
+(34349), and Faithnet uses Faithchain (34348). Omitting the chain selects Base Sepolia (84532).
+Use Faithchain to resolve the shared federation registry.
 
 ## What it cannot do — by design
 

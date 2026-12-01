@@ -11,6 +11,11 @@
         "name": "approvedHashRegistry_",
         "type": "address",
         "internalType": "address"
+      },
+      {
+        "name": "upgradeVoucher_",
+        "type": "address",
+        "internalType": "address"
       }
     ],
     "stateMutability": "nonpayable"
@@ -92,6 +97,19 @@
       },
       {
         "name": "rpIdHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "approveDigest",
+    "inputs": [
+      {
+        "name": "digest",
         "type": "bytes32",
         "internalType": "bytes32"
       }
@@ -643,10 +661,42 @@
   },
   {
     "type": "function",
+    "name": "isDelegationManagerCurrent",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "isExternalCustodianOrPasskey",
     "inputs": [
       {
         "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "isModuleCurrent",
+    "inputs": [
+      {
+        "name": "module",
         "type": "address",
         "internalType": "address"
       }
@@ -783,6 +833,26 @@
   },
   {
     "type": "function",
+    "name": "reaffirmDelegationManager",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "reaffirmModule",
+    "inputs": [
+      {
+        "name": "module",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "removeCustodian",
     "inputs": [
       {
@@ -800,6 +870,26 @@
     "inputs": [
       {
         "name": "credentialIdDigest",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "revokeAllApprovedDigests",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "revokeDigest",
+    "inputs": [
+      {
+        "name": "digest",
         "type": "bytes32",
         "internalType": "bytes32"
       }
@@ -990,6 +1080,19 @@
   },
   {
     "type": "function",
+    "name": "upgradeVoucher",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "validateUserOp",
     "inputs": [
       {
@@ -1079,6 +1182,12 @@
   },
   {
     "type": "event",
+    "name": "AllDigestsRevoked",
+    "inputs": [],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "CustodianAdded",
     "inputs": [
       {
@@ -1118,6 +1227,25 @@
   },
   {
     "type": "event",
+    "name": "DelegationManagerReaffirmed",
+    "inputs": [
+      {
+        "name": "delegationManager",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "epoch",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "DelegationManagerRotated",
     "inputs": [
       {
@@ -1125,6 +1253,44 @@
         "type": "address",
         "indexed": true,
         "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "DigestApproved",
+    "inputs": [
+      {
+        "name": "digest",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "epoch",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "DigestRevoked",
+    "inputs": [
+      {
+        "name": "digest",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "epoch",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
       }
     ],
     "anonymous": false
@@ -1181,6 +1347,38 @@
         "name": "module",
         "type": "address",
         "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ModuleReaffirmed",
+    "inputs": [
+      {
+        "name": "module",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "epoch",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ModuleUninstallCallbackFailed",
+    "inputs": [
+      {
+        "name": "module",
+        "type": "address",
+        "indexed": true,
         "internalType": "address"
       }
     ],
@@ -1350,6 +1548,11 @@
   },
   {
     "type": "error",
+    "name": "ApprovedHashRegistryOnlyViaAccount",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "CannotRemoveLastCustodian",
     "inputs": []
   },
@@ -1384,6 +1587,17 @@
     "type": "error",
     "name": "DelegatedGovernanceForbidden",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "DelegationManagerEpochLapsed",
+    "inputs": [
+      {
+        "name": "delegationManager",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
     "type": "error",
@@ -1434,6 +1648,11 @@
   },
   {
     "type": "error",
+    "name": "InsufficientGasForHookUninstall",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "InvalidCredentialIdDigest",
     "inputs": []
   },
@@ -1471,6 +1690,28 @@
         "type": "uint256",
         "internalType": "uint256"
       },
+      {
+        "name": "module",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ModuleEpochLapsed",
+    "inputs": [
+      {
+        "name": "module",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ModuleNotAnExecuteTarget",
+    "inputs": [
       {
         "name": "module",
         "type": "address",
@@ -1703,6 +1944,22 @@
         "name": "nowTs",
         "type": "uint256",
         "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "UpgradeNotVouched",
+    "inputs": [
+      {
+        "name": "newImplementation",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "dataHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
       }
     ]
   },

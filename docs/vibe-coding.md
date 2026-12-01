@@ -28,12 +28,12 @@ Put these in your system prompt, your `CLAUDE.md`, or your Cursor rules. Verbati
 >    table, or a name-similarity guess.
 
 `AGENTS.md` and `CLAUDE.md` at the repo root already carry these, so an assistant working inside a
-clone picks them up automatically. `npx create-primitives-app` copies the same files into
+clone picks them up automatically. `pnpm create-app` copies the same files into
 every new project — start there rather than forking Commons.
 
 ## What to hand it, in order
 
-0. A project from `npx create-primitives-app` if you are starting a product — not a fork
+0. A project from `pnpm create-app` if you are starting a product — not a fork
    of Commons.
 1. [`docs/principles.md`](./principles.md) — the twelve rules, with the failure mode each prevents.
 2. [`docs/architecture.md`](./architecture.md) — what the three live services are and who trusts whom.

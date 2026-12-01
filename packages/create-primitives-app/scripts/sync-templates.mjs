@@ -36,6 +36,10 @@ mkdirSync(join(dest, 'cursor'), { recursive: true });
 copyDir(join(repo, '.cursor', 'rules'), join(dest, 'cursor'));
 
 mkdirSync(join(dest, 'root'), { recursive: true });
+mkdirSync(join(dest, 'root', 'catalog'), { recursive: true });
+for (const file of ['packages.json', 'contracts.json']) {
+  copyFileSync(join(repo, 'catalog', file), join(dest, 'root', 'catalog', file));
+}
 copyFileSync(join(repo, 'AGENTS.md'), join(dest, 'root', 'AGENTS.md'));
 copyFileSync(join(repo, 'CLAUDE.md'), join(dest, 'root', 'CLAUDE.md'));
 if (existsSync(join(repo, 'llms.txt'))) {

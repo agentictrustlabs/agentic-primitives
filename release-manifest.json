@@ -1,18 +1,24 @@
 {
   "$schema": "./schemas/release-manifest.schema.json",
   "schemaVersion": "1.0.0",
-  "release": "2026.09.0-pilot.1",
+  "release": "2026.12.0-pilot.1",
   "status": "pilot",
-  "generatedAt": "2026-08-25T08:53:11-06:00",
+  "generatedAt": "2026-11-28T07:40:33-07:00",
   "sources": {
+    "agenticprimitives": {
+      "repository": "https://github.com/agentictrustlabs/agenticprimitives",
+      "commit": "001494f0f309eb9655ba379436a7718c5b2ec767",
+      "committedAt": "2026-11-28T07:40:33-07:00",
+      "role": "upstream package manifests, Ethereum deployments and documentation baseline"
+    },
     "agentic-primitives": {
       "repository": "https://github.com/agentictrustlabs/agentic-primitives",
-      "commit": "80557c2dc18d087e985985b5e17905c823d689fe",
+      "commit": "64c81184012ba001dc3020f4411bf0401613ddb8",
       "role": "public starter — package pins, wrappers, docs, example app"
     }
   },
   "compatibility": {
-    "node": ">=20",
+    "node": ">=22",
     "pnpm": ">=9",
     "typescript": "^5.6.3",
     "viem": "^2.52.2"
@@ -23,58 +29,69 @@
       "chainId": 84532,
       "name": "Base Sepolia",
       "tier": "reference-testnet",
-      "deploymentRelease": "base-sepolia-2026.09.0"
+      "deploymentRelease": "base-sepolia-2026.12.0"
     },
     {
       "caip2": "eip155:34348",
       "chainId": 34348,
       "name": "Faithchain (estate chain)",
       "tier": "estate-private",
-      "deploymentRelease": "faithchain-2026.09.0"
+      "deploymentRelease": "faithchain-2026.12.0"
+    },
+    {
+      "caip2": "eip155:34349",
+      "chainId": 34349,
+      "name": "Hopechain",
+      "tier": "estate-private",
+      "deploymentRelease": "hopechain-2026.12.0"
     }
   ],
   "endpoints": {
     "home": "https://www.impact-agent.me",
-    "a2a": "https://demo-a2a-production.richardpedersen3.workers.dev",
-    "mcp": "https://demo-mcp-production.richardpedersen3.workers.dev",
-    "note": "Reference testnet deployments. Learn the model here; do not put real value through it."
+    "a2a": "https://a2a.impact-agent.io",
+    "mcp": "https://mcp.impact-agent.io",
+    "note": "Impact Agent pilot estate on Hopechain (eip155:34349)."
   },
   "packages": [
     {
       "name": "@agenticprimitives/a2a",
-      "version": "0.0.0-alpha.24"
+      "version": "0.0.0-alpha.50"
     },
     {
       "name": "@agenticprimitives/account-custody",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
+    },
+    {
+      "name": "@agenticprimitives/acp",
+      "version": "0.0.0-alpha.25"
     },
     {
       "name": "@agenticprimitives/admission",
-      "version": "0.0.0-alpha.7"
+      "version": "0.0.0-alpha.22"
     },
     {
       "name": "@agenticprimitives/agent-account",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/agent-naming",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/agent-profile",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/agent-relationships",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/agent-resolution",
-      "version": "0.0.0-alpha.7"
+      "version": "0.0.0-alpha.22"
     },
     {
       "name": "@agenticprimitives/agent-skills",
-      "version": "0.0.0-alpha.24"
+      "version": "0.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/agentic-authorization",
@@ -82,19 +99,19 @@
     },
     {
       "name": "@agenticprimitives/agreements",
-      "version": "0.0.0-alpha.23"
+      "version": "0.0.0-alpha.45"
     },
     {
       "name": "@agenticprimitives/ap-kms",
-      "version": "0.0.0-alpha.17"
+      "version": "0.0.0-alpha.32"
     },
     {
       "name": "@agenticprimitives/attestations",
-      "version": "0.0.0-alpha.22"
+      "version": "0.0.0-alpha.44"
     },
     {
       "name": "@agenticprimitives/audit",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/browser-identity",
@@ -102,7 +119,7 @@
     },
     {
       "name": "@agenticprimitives/capability-claims",
-      "version": "0.0.0-alpha.24"
+      "version": "0.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/chain-state",
@@ -114,75 +131,79 @@
     },
     {
       "name": "@agenticprimitives/collaboration",
-      "version": "0.0.0-alpha.5"
+      "version": "0.0.0-alpha.27"
     },
     {
       "name": "@agenticprimitives/connect",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/connect-auth",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/connect-client",
-      "version": "1.0.0-alpha.16"
+      "version": "1.0.0-alpha.38"
     },
     {
       "name": "@agenticprimitives/content-primitives",
-      "version": "1.0.0-alpha.27"
+      "version": "1.0.0-alpha.42"
     },
     {
       "name": "@agenticprimitives/content-storage",
-      "version": "1.0.0-alpha.4"
+      "version": "1.0.0-alpha.21"
     },
     {
       "name": "@agenticprimitives/context",
-      "version": "0.0.0-alpha.5"
+      "version": "0.0.0-alpha.30"
     },
     {
       "name": "@agenticprimitives/contracts",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/coordination",
-      "version": "0.0.0-alpha.9"
+      "version": "0.0.0-alpha.31"
     },
     {
       "name": "@agenticprimitives/create-app",
-      "version": "0.0.0-alpha.7"
+      "version": "0.0.0-alpha.36"
     },
     {
       "name": "@agenticprimitives/delegated-signer",
-      "version": "0.0.0-alpha.18"
+      "version": "0.0.0-alpha.32"
     },
     {
       "name": "@agenticprimitives/delegation",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/devkit",
-      "version": "0.0.0-alpha.7"
+      "version": "0.0.0-alpha.36"
     },
     {
       "name": "@agenticprimitives/edge-cloudflare",
-      "version": "0.0.0-alpha.8"
+      "version": "0.0.0-alpha.23"
     },
     {
       "name": "@agenticprimitives/edge-runtime",
-      "version": "0.0.0-alpha.8"
+      "version": "0.0.0-alpha.23"
     },
     {
       "name": "@agenticprimitives/entitlements",
       "version": "0.0.0-alpha.5"
     },
     {
+      "name": "@agenticprimitives/estate-projection",
+      "version": "0.0.0-alpha.23"
+    },
+    {
       "name": "@agenticprimitives/evaluation",
-      "version": "0.0.0-alpha.4"
+      "version": "0.0.0-alpha.12"
     },
     {
       "name": "@agenticprimitives/fabric",
-      "version": "0.0.0-alpha.15"
+      "version": "0.0.0-alpha.41"
     },
     {
       "name": "@agenticprimitives/fedcm-idp",
@@ -194,174 +215,205 @@
     },
     {
       "name": "@agenticprimitives/fulfillment",
-      "version": "0.0.0-alpha.23"
+      "version": "0.0.0-alpha.45"
     },
     {
       "name": "@agenticprimitives/geo-features",
-      "version": "0.0.0-alpha.22"
+      "version": "0.0.0-alpha.44"
     },
     {
       "name": "@agenticprimitives/harness",
-      "version": "0.0.0-alpha.6"
+      "version": "0.0.0-alpha.32"
     },
     {
       "name": "@agenticprimitives/home",
-      "version": "0.0.0-alpha.15"
+      "version": "0.0.0-alpha.41"
     },
     {
       "name": "@agenticprimitives/identity-directory",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/identity-directory-adapters",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/intent-engagement",
-      "version": "0.0.0-alpha.5"
+      "version": "0.0.0-alpha.27"
     },
     {
       "name": "@agenticprimitives/intent-marketplace",
-      "version": "0.0.0-alpha.22"
+      "version": "0.0.0-alpha.44"
     },
     {
       "name": "@agenticprimitives/intent-resolver",
-      "version": "0.0.0-alpha.22"
+      "version": "0.0.0-alpha.44"
     },
     {
       "name": "@agenticprimitives/key-authorization",
-      "version": "0.0.0-alpha.10"
+      "version": "0.0.0-alpha.25"
     },
     {
       "name": "@agenticprimitives/key-custody",
-      "version": "1.0.0-alpha.26"
+      "version": "1.0.0-alpha.48"
     },
     {
       "name": "@agenticprimitives/mcp-oauth",
-      "version": "0.0.0-alpha.8"
-    },
-    {
-      "name": "@agenticprimitives/mcp-protocol",
-      "version": "0.0.0-alpha.4"
-    },
-    {
-      "name": "@agenticprimitives/mcp-runtime",
-      "version": "1.0.0-alpha.26"
-    },
-    {
-      "name": "@agenticprimitives/ontology",
-      "version": "1.0.0-alpha.26"
-    },
-    {
-      "name": "@agenticprimitives/orchestration",
-      "version": "0.0.0-alpha.5"
-    },
-    {
-      "name": "@agenticprimitives/orchestration-anthropic",
-      "version": "0.0.0-alpha.6"
-    },
-    {
-      "name": "@agenticprimitives/orchestration-openai-compat",
-      "version": "0.0.0-alpha.5"
-    },
-    {
-      "name": "@agenticprimitives/organization",
-      "version": "0.0.0-alpha.10"
-    },
-    {
-      "name": "@agenticprimitives/payments",
-      "version": "0.0.0-alpha.22"
-    },
-    {
-      "name": "@agenticprimitives/privacy-credentials",
-      "version": "0.0.0-alpha.7"
-    },
-    {
-      "name": "@agenticprimitives/provenance",
-      "version": "0.0.0-alpha.4"
-    },
-    {
-      "name": "@agenticprimitives/rate-control",
-      "version": "0.0.0-alpha.5"
-    },
-    {
-      "name": "@agenticprimitives/rate-control-cloudflare",
-      "version": "0.0.0-alpha.5"
-    },
-    {
-      "name": "@agenticprimitives/registry-kit",
-      "version": "0.0.0-alpha.14"
-    },
-    {
-      "name": "@agenticprimitives/registry-resolution",
-      "version": "1.0.0-alpha.26"
-    },
-    {
-      "name": "@agenticprimitives/related-agents",
-      "version": "0.0.0-alpha.22"
-    },
-    {
-      "name": "@agenticprimitives/service-agent",
-      "version": "0.0.0-alpha.13"
-    },
-    {
-      "name": "@agenticprimitives/situations",
-      "version": "0.0.0-alpha.10"
-    },
-    {
-      "name": "@agenticprimitives/surface-catalog",
-      "version": "0.0.0-alpha.5"
-    },
-    {
-      "name": "@agenticprimitives/tool-policy",
-      "version": "1.0.0-alpha.26"
-    },
-    {
-      "name": "@agenticprimitives/types",
-      "version": "1.0.0-alpha.26"
-    },
-    {
-      "name": "@agenticprimitives/vault",
-      "version": "0.0.0-alpha.5"
-    },
-    {
-      "name": "@agenticprimitives/vault-authority",
-      "version": "0.0.0-alpha.6"
-    },
-    {
-      "name": "@agenticprimitives/verifiable-credentials",
       "version": "0.0.0-alpha.23"
     },
     {
-      "name": "@agenticprimitives/verification-receipts",
+      "name": "@agenticprimitives/mcp-protocol",
+      "version": "0.0.0-alpha.5"
+    },
+    {
+      "name": "@agenticprimitives/mcp-runtime",
+      "version": "1.0.0-alpha.48"
+    },
+    {
+      "name": "@agenticprimitives/model-client",
+      "version": "0.0.0-alpha.21"
+    },
+    {
+      "name": "@agenticprimitives/model-gateway",
+      "version": "0.0.0-alpha.21"
+    },
+    {
+      "name": "@agenticprimitives/ontology",
+      "version": "1.0.0-alpha.48"
+    },
+    {
+      "name": "@agenticprimitives/orchestration",
+      "version": "0.0.0-alpha.29"
+    },
+    {
+      "name": "@agenticprimitives/orchestration-anthropic",
+      "version": "0.0.0-alpha.15"
+    },
+    {
+      "name": "@agenticprimitives/orchestration-openai-compat",
+      "version": "0.0.0-alpha.16"
+    },
+    {
+      "name": "@agenticprimitives/organization",
+      "version": "0.0.0-alpha.32"
+    },
+    {
+      "name": "@agenticprimitives/payments",
+      "version": "0.0.0-alpha.44"
+    },
+    {
+      "name": "@agenticprimitives/privacy-credentials",
+      "version": "0.0.0-alpha.22"
+    },
+    {
+      "name": "@agenticprimitives/privacy-credentials-openac",
+      "version": "0.0.0-alpha.11"
+    },
+    {
+      "name": "@agenticprimitives/provenance",
       "version": "0.0.0-alpha.7"
     },
     {
+      "name": "@agenticprimitives/provenance-node",
+      "version": "0.0.0-alpha.27"
+    },
+    {
+      "name": "@agenticprimitives/rate-control",
+      "version": "0.0.0-alpha.6"
+    },
+    {
+      "name": "@agenticprimitives/rate-control-cloudflare",
+      "version": "0.0.0-alpha.6"
+    },
+    {
+      "name": "@agenticprimitives/registry-kit",
+      "version": "0.0.0-alpha.29"
+    },
+    {
+      "name": "@agenticprimitives/registry-resolution",
+      "version": "1.0.0-alpha.41"
+    },
+    {
+      "name": "@agenticprimitives/related-agents",
+      "version": "0.0.0-alpha.44"
+    },
+    {
+      "name": "@agenticprimitives/runtime-member",
+      "version": "0.0.0-alpha.29"
+    },
+    {
+      "name": "@agenticprimitives/service-agent",
+      "version": "0.0.0-alpha.35"
+    },
+    {
+      "name": "@agenticprimitives/service-host",
+      "version": "0.0.0-alpha.29"
+    },
+    {
+      "name": "@agenticprimitives/situations",
+      "version": "0.0.0-alpha.32"
+    },
+    {
+      "name": "@agenticprimitives/surface-catalog",
+      "version": "0.0.0-alpha.6"
+    },
+    {
+      "name": "@agenticprimitives/tool-policy",
+      "version": "1.0.0-alpha.48"
+    },
+    {
+      "name": "@agenticprimitives/types",
+      "version": "1.0.0-alpha.48"
+    },
+    {
+      "name": "@agenticprimitives/vault",
+      "version": "0.0.0-alpha.6"
+    },
+    {
+      "name": "@agenticprimitives/vault-authority",
+      "version": "0.0.0-alpha.28"
+    },
+    {
+      "name": "@agenticprimitives/verifiable-credentials",
+      "version": "0.0.0-alpha.45"
+    },
+    {
+      "name": "@agenticprimitives/verification-receipts",
+      "version": "0.0.0-alpha.22"
+    },
+    {
       "name": "@agenticprimitives/witness",
-      "version": "0.0.0-alpha.10"
+      "version": "0.0.0-alpha.33"
     }
   ],
   "contractReleases": [
     {
       "sourcePackage": "@agenticprimitives/contracts",
-      "sourceVersion": "1.0.0-alpha.26",
+      "sourceVersion": "1.0.0-alpha.48",
       "deploymentSets": {
-        "eip155:84532": "base-sepolia-2026.09.0",
-        "eip155:34348": "faithchain-2026.09.0"
+        "eip155:84532": "base-sepolia-2026.12.0",
+        "eip155:34348": "faithchain-2026.12.0",
+        "eip155:34349": "hopechain-2026.12.0"
       },
-      "contracts": 87,
+      "contracts": 148,
       "perChain": [
         {
           "caip2": "eip155:84532",
-          "deploymentSet": "base-sepolia-2026.09.0",
-          "contracts": 43,
+          "deploymentSet": "base-sepolia-2026.12.0",
+          "contracts": 42,
           "roles": 2
         },
         {
           "caip2": "eip155:34348",
-          "deploymentSet": "faithchain-2026.09.0",
-          "contracts": 44,
-          "roles": 1
+          "deploymentSet": "faithchain-2026.12.0",
+          "contracts": 60,
+          "roles": 8
+        },
+        {
+          "caip2": "eip155:34349",
+          "deploymentSet": "hopechain-2026.12.0",
+          "contracts": 46,
+          "roles": 6
         }
       ]
     }
