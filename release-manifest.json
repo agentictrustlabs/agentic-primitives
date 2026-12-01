@@ -13,7 +13,7 @@
     },
     "agentic-primitives": {
       "repository": "https://github.com/agentictrustlabs/agentic-primitives",
-      "commit": "64c81184012ba001dc3020f4411bf0401613ddb8",
+      "commit": "b12b81feddb22d1c0b88b1732c4cb838d29994d4",
       "role": "public starter — package pins, wrappers, docs, example app"
     }
   },

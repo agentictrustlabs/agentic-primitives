@@ -52,7 +52,7 @@ when the person presses Ask:
 // AskPanel.tsx — the patient's Ask
 sendCoachIntent({ skill: 'heartcoach.ask', goal: message,
                   context: { message, emr?: { accessToken, patientId } } }, session.token, undefined, { priority: true });
- 
+
 // AskPanel.tsx — a care-team member's Ask ABOUT a patient (the sheet was opened from that patient's page)
 sendCoachIntent({ skill: 'heartcoach.ask', goal: message,
                   context: { message, practice: about.practice, patient: about.patient } }, session.token, undefined, { priority: true });

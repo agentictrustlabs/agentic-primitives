@@ -5,7 +5,7 @@
   "artifacts": [
     {
       "path": "release-manifest.json",
-      "sha256": "147fd3ba4c9ad452ccc2e8df3f6c24a04ebc64a14da4387c44e4288c30052eb7",
+      "sha256": "053a0a76968727f437599a4f13fadedd802c5ce51068290c95385b592ad73319",
       "bytes": 10705
     },
     {
@@ -1175,28 +1175,28 @@
     },
     {
       "path": "skills/README.md",
-      "sha256": "df06cda7d1bdf691389f93acbfc1177e304690620ed1cd6448766943bd7ab1e9",
-      "bytes": 2958
+      "sha256": "664e6988f854b7dd2e878a5842afdbd2b2e45974b78dcd1b4271f7be115608b7",
+      "bytes": 3277
     },
     {
       "path": "skills/agenticprimitives-a2a-service/SKILL.md",
-      "sha256": "5f69ecc2872ca605748bcbac1b2569e9d1ec42b512885008b5f2b488263a0c0a",
-      "bytes": 1333
+      "sha256": "1939e48a4a53cfb5806fcaafb6dd6c0b19f3d628456117272f2357ecbec458c5",
+      "bytes": 1400
     },
     {
       "path": "skills/agenticprimitives-a2a-service/references/README.md",
-      "sha256": "56692a0cb3a1c6fa5adfc677df0c7a1be940fc3d973497fc0868e1f64384a4e7",
-      "bytes": 220
+      "sha256": "6d0d24cfc91abcf71dda677c6ad77765028bfa1a3939042ef9227cff33da48e7",
+      "bytes": 447
     },
     {
       "path": "skills/agenticprimitives-bootstrap/SKILL.md",
-      "sha256": "624471fb5c207691ee0ed87510cf98b9de79eb9d6326088283fe4273ed854153",
-      "bytes": 1796
+      "sha256": "106f8fcfd0c45ece15cbd00c3e291711d5bfd01bf76162d089ad537b925bcdc1",
+      "bytes": 1863
     },
     {
       "path": "skills/agenticprimitives-bootstrap/references/README.md",
-      "sha256": "b9d7c6073a4ad72f2758f03c6186575f25c925fff1a46d3f20c9305ca4e3efa3",
-      "bytes": 218
+      "sha256": "7e715fd631e016ba5cd55e1a0852e754953b88a02e74274594d1f706f481791f",
+      "bytes": 449
     },
     {
       "path": "skills/agenticprimitives-bootstrap/references/decision-checklist.md",
@@ -1205,13 +1205,13 @@
     },
     {
       "path": "skills/agenticprimitives-contract-integration/SKILL.md",
-      "sha256": "acb5d38cd51397cb359750437d10ed59682a87f2fad6d144bc0ec4b7ed68dee3",
-      "bytes": 1661
+      "sha256": "db3089e94786b12fac91e307cd87388ee02c16b317c190b8ceb216a594ce7300",
+      "bytes": 1715
     },
     {
       "path": "skills/agenticprimitives-contract-integration/references/README.md",
-      "sha256": "c439779fe28bc87c35b2cac4ba23f3ea123b7b314b9ce476d1a073bfaec74ee9",
-      "bytes": 229
+      "sha256": "126907a986e43687891d17dde000bdbbac0b2113817cc014d5b8020a49f03ca1",
+      "bytes": 428
     },
     {
       "path": "skills/agenticprimitives-contract-integration/references/verification-checklist.md",
@@ -1220,43 +1220,43 @@
     },
     {
       "path": "skills/agenticprimitives-delegation-design/SKILL.md",
-      "sha256": "e05b84d3a9929aac7e7a13a2850cc860d356359cf74aee42842933c426e05aed",
-      "bytes": 1263
+      "sha256": "b1b16271e6477dcc51b04fb03d65b0eb370bd5da073d07fd38e9eacbfde64658",
+      "bytes": 1314
     },
     {
       "path": "skills/agenticprimitives-delegation-design/references/README.md",
-      "sha256": "a8894eddcce15748b37787556bc2dace5c1f95fa8bab995c1b40a8514e3a5117",
-      "bytes": 226
+      "sha256": "d17d00ba4b2c9c850c7bebd196ea33cdfcfb5bfb3f36904bf3fcc3729add23f1",
+      "bytes": 426
     },
     {
       "path": "skills/agenticprimitives-faith-solution/SKILL.md",
-      "sha256": "7e1ca0bfbf67fedc71fbb15ed4ab5fc83bd48b02fca40f8e835f4da56377eca8",
-      "bytes": 1631
+      "sha256": "12e167b4d0fcb769a739c10a83456ef2aaa9cb8c36c4ae879c7daf42076f7160",
+      "bytes": 1699
     },
     {
       "path": "skills/agenticprimitives-faith-solution/references/README.md",
-      "sha256": "f2f75749c9604d2faa5f5868b7f2d6d1eb94371013e232aec1328edb99809d3b",
-      "bytes": 223
+      "sha256": "951a07131e52e11e663cbde1f399a457ba218252a600eba44a67144d48a546cc",
+      "bytes": 453
     },
     {
       "path": "skills/agenticprimitives-mcp-service/SKILL.md",
-      "sha256": "6e8ac3c55884e2022578cf7664f2840347d03e5fdec50c861a2c06e52af9b677",
-      "bytes": 1238
+      "sha256": "df64836d8f0a35f464eb4101e514ad49b1e6e349f7a379eacc3bf8f66d6ade43",
+      "bytes": 1316
     },
     {
       "path": "skills/agenticprimitives-mcp-service/references/README.md",
-      "sha256": "99248eddc79fe5d4665a1f0eaa362fccb4a25ff6afce2664ab00cb0adf7b9b38",
-      "bytes": 220
+      "sha256": "3a7161adad700b31fa366f93e8c276decac4e8fbfde1fc748ac553eee8c9eef4",
+      "bytes": 435
     },
     {
       "path": "skills/agenticprimitives-ontology-modeling/SKILL.md",
-      "sha256": "9ddaa28a6113718c14c56e0ffb2336c2072b45628017108845e5771dcaf3941b",
-      "bytes": 1247
+      "sha256": "0acac01fb8f1ee9412dcd196431e426d885de4c27c2fed7728a1cbf4b4ed9c4d",
+      "bytes": 1326
     },
     {
       "path": "skills/agenticprimitives-ontology-modeling/references/README.md",
-      "sha256": "dddecd7ee5a511b940cddc40e0c02d854108b927a08da5b56407685d992ac5a2",
-      "bytes": 226
+      "sha256": "26fa43a0d921107bde771b3a84dc05ab43ae66125c34441b5279b61b050cbc57",
+      "bytes": 428
     },
     {
       "path": "skills/agenticprimitives-ontology-modeling/references/semantic-boundaries.md",
@@ -1265,13 +1265,13 @@
     },
     {
       "path": "skills/agenticprimitives-package-architecture/SKILL.md",
-      "sha256": "6f60e02a3df1b23f4a2f58574710f44528394641a41571e17f0f4012b3637615",
-      "bytes": 1114
+      "sha256": "bb64d3275649cca34b2c333e251ac0ed99de3bbfeddb7cbda527522de2ce5482",
+      "bytes": 1185
     },
     {
       "path": "skills/agenticprimitives-package-architecture/references/README.md",
-      "sha256": "f31670fedacb245bf4b72b70cd964634768abee245f720d810cf2c794775caba",
-      "bytes": 229
+      "sha256": "177dbc9942860f2a94be4fb18d49adcd5236fe29208bcb97c0f3478fbaf7e51a",
+      "bytes": 393
     },
     {
       "path": "skills/agenticprimitives-package-architecture/references/package-selection.md",
@@ -1280,53 +1280,53 @@
     },
     {
       "path": "skills/agenticprimitives-release-verification/SKILL.md",
-      "sha256": "3966ebd654a164bebca61ce6fa8de277e8722b9c44cc309bdd52092e379a3bda",
-      "bytes": 1266
+      "sha256": "bdce0916db4d9e4f5719d1bbbaa7a701012cbfc913fa30c40ac1cf6326d48129",
+      "bytes": 1321
     },
     {
       "path": "skills/agenticprimitives-release-verification/references/README.md",
-      "sha256": "5db82aa73a0b58a8a279e93b6df542b2e34386f5c141e685d7b70ba2f2363b8c",
-      "bytes": 229
+      "sha256": "b9f8e0b88413f0612f86ab611580109facb756cdc58bcc9a76a59a9b4bb61669",
+      "bytes": 408
     },
     {
       "path": "skills/agenticprimitives-security-review/SKILL.md",
-      "sha256": "a71862e84662cc566202233ae26f2e42e2b9e55f6dd19431504219c1bcc040d1",
-      "bytes": 1332
+      "sha256": "992afb1db5b984e2a4ef65fe12bc3359afd9e0b054ed21cc05a91d35b4de7429",
+      "bytes": 1400
     },
     {
       "path": "skills/agenticprimitives-security-review/references/README.md",
-      "sha256": "2ce06d57c758af1bcff7003c0de449d3f870c8f6d5a1dd35a2f0840c0153289a",
-      "bytes": 224
+      "sha256": "83b640349239f0f6b0470e91ab1e5fdfaf1d91603650e4f3352879b75f45135d",
+      "bytes": 390
     },
     {
       "path": "skills/agenticprimitives-smart-agent-account/SKILL.md",
-      "sha256": "1d587f71da46b2ea781e00b49dc54bad9c4015c93f65dbb011a3ff6deda33221",
-      "bytes": 1333
+      "sha256": "a57d0a8764275ba221ab7bc479229cf2e3cc61121a9c4064c5d239d6bcf0bd38",
+      "bytes": 1402
     },
     {
       "path": "skills/agenticprimitives-smart-agent-account/references/README.md",
-      "sha256": "0c7ce72e60ccd9309ff54e8b2067d4d2a72f5ce66469809d71e8f89e0f228f1b",
-      "bytes": 228
+      "sha256": "c9f565f06a38b53fffe768b64251bea782edff85e76341094a9eeb0d0d5bfb42",
+      "bytes": 419
     },
     {
       "path": "skills/agenticprimitives-test-and-debug/SKILL.md",
-      "sha256": "b2297c4089834e395c13de8322f7f6e36aef9ff8154dc0ffefd61610ccc35db4",
-      "bytes": 1232
+      "sha256": "ce59c8e02dba3aa3145ec8c93fae90ed251fbc2c4be2f51e12548dfd7e94e4fd",
+      "bytes": 1294
     },
     {
       "path": "skills/agenticprimitives-test-and-debug/references/README.md",
-      "sha256": "5fb63a95c3b0fa285c16eea1388e00af7a53df024861609ab020af1d0ddb0663",
-      "bytes": 223
+      "sha256": "93163301acf52499cc2b99e26c4e06f154f495c7aac19fb26333df7cefaad1c8",
+      "bytes": 430
     },
     {
       "path": "skills/agenticprimitives-upgrade-and-migrate/SKILL.md",
-      "sha256": "e2896822f614cdcd45d8c633da20cd807dc55b757b7d3d83dd7cf5375fdf4299",
-      "bytes": 1291
+      "sha256": "a3342f389a0aa78950980c71c11e36cd9252ee89d7c6a71c0b5b5b0e85d8422d",
+      "bytes": 1367
     },
     {
       "path": "skills/agenticprimitives-upgrade-and-migrate/references/README.md",
-      "sha256": "544d70345b869f03e27a9038cd6fe6f31e32285b6c1c4e1e084140e7f2d535d0",
-      "bytes": 228
+      "sha256": "1cf7f6a496cf2b79e4ce85e0521ade2d8702f27b4d3bd97e476415370257b60e",
+      "bytes": 440
     }
   ]
 }
