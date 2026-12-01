@@ -24,7 +24,7 @@ spec of record exists, not built.
 | Stop **one** agent, now, without stopping the rest | The principal revokes the delegation on chain. Every gate reads `isRevoked` on its next step; the step is a terminal denial; enforcers revert at commit | `DelegationManager.isRevoked`; `delegation`, `chain-state`; the harness's per-step verify | 350, 362, ADR-0013 | **live** |
 | Stop **an app** everywhere it holds authority | Revoke the stewardship wire it was granted. The app stops at every gate that checks — including gates run by operators you never met | `delegation`; the Home's grants screen (revoke any grant by digest) | 400 W2 (B4) | **live** |
 | Stop **a service that signs as an agent** | The service never custodies the identity; it holds one wire to its own session key, one selector, pinned targets, time-bound. Revoke the wire; the identity is untouched | `delegated-signer`, `key-custody`; ERC-1271 against the delegator | 329 §3.1, ADR-0019 | **live** |
-| Stop **a runtime that already exists** (Claude Code, goose, Codex) | It joins a workspace as a `.svc` member under a revocable session wire and speaks A2A as itself; revoke the wire | `acp`, `runtime-member` (unpublished); `a2a` | 372 S3, 400 W1 | **partial** — built, packages not yet on npm |
+| Stop **a runtime that already exists** (Claude Code, goose, Codex) | It joins a workspace as a `.svc` member under a revocable session wire and speaks A2A as itself; revoke the wire | `acp`, `runtime-member`, `a2a` | 372 S3, 400 W1 | **shipped** — both runtime packages are in the release catalog |
 | A stop that is **selective** by act, not by system | Authority is per delegation, per caveat, per intent digest; a mandate covers one act. Withdraw one without touching the others | `delegation` caveats; `DigestBindingEnforcer`, `PaymentEnforcer` | 336 §8.3, 351 | **live** (estate chain) |
 | A stop a **compromised runtime cannot skip** | The caveat enforcers run in the same transaction as the act. A runtime that skips its own checks has no transaction to sign for | `DelegationManager` + enforcers, on chain | 202, 351 §3 | **shipped**; mandate enforcers live on the estate chain, ABIs in every release |
 | A stop that **holds across a pause** | Resuming after a human approval re-verifies. A checkpointed "approved" is never sufficient; a revocation during the pause is a terminal denial | `harness`, the durable-step port (`DurableStepPort`, `TerminalDenial`) | 362 §0.1 | **live** |
@@ -55,9 +55,7 @@ had an incident tied to an unauthorized or misconfigured agent." — DigiCert, 2
 | A **dispute** that can be adjudicated deterministically | Verification receipts (what a verifier checked at time T) and witness attestations over a record + receipt | `verification-receipts`, `witness` | 303 | **shipped** |
 | **Cost** per act | Every op reports its bill; a run's reads are memoised and broken down by record type | `demo-a2a` DO accounting | 396 | **live** |
 
-**What is not here:** the PROV projector is not yet wired into every conversational run · the
-on-chain receipt-anchor registry is specified, not deployed · "receipts travel with the agent" is
-true as a vault record the owner can carry; carrying it to another Home has not been demonstrated.
+The receipt-anchor registry is deployed on Faithchain and Hopechain. Check a given run for its provenance record and anchor before treating it as independently verifiable.
 
 ---
 
@@ -156,7 +154,7 @@ Kept here so the table above cannot be read as complete:
 | Published propagation and per-step latency | Goals written; status *unmeasured* |
 | Obligation and depth enforcers ("must produce a receipt", "may not re-delegate more than once") | Specified, not deployed |
 | Effects routed around the chain — a raw SaaS token in an agent's environment | Connectors under the delegation model close this route by route; GitHub first; not general |
-| PROV projector on every conversational run; on-chain receipt anchor registry | Partial; specified |
+| PROV projector on every conversational run; on-chain receipt anchor registry | Conversational coverage is partial. Both estate chains have receipt anchors. |
 | A portable "take my vault to another Home" ceremony | Promised by the design, not yet demonstrated |
 | Requester unlinkability toward a resolver | Not addressed |
 | Decentralized transport peer identity (channel binding) | Not closed; app-layer signatures are not channel binding |

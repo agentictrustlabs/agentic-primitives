@@ -11,6 +11,10 @@ cp .dev.vars.example .dev.vars    # add a SESSION_SECRET
 pnpm dev                          # http://localhost:8799
 ```
 
+The default deployment connects to the Impact Agent Home and runtime on Hopechain (34349).
+`CHAIN_ID` selects the package deployment used for delegation hashes and for `/api/chain`.
+[Current endpoints](../../docs/live-endpoints.md) · [Deployment records](../../docs/contracts.md)
+
 ## What it does
 
 | Tab | What happens | Where the data lives |
@@ -90,7 +94,7 @@ Cloudflare forbids a Worker fetching a sibling `*.workers.dev` URL (error 1042):
 ```toml
 [[services]]
 binding = "A2A"
-service = "demo-a2a-production"
+service = "imb-runtime"
 ```
 
 `buildConfig` picks it up automatically; a cross-account deploy needs nothing.

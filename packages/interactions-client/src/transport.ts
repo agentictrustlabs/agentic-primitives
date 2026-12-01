@@ -33,7 +33,7 @@ export interface DelegationWire {
 }
 
 export interface TransportConfig {
-  /** Base origin of the A2A worker, e.g. `https://demo-a2a-production.…workers.dev`. */
+  /** Base origin of the A2A worker, e.g. `https://your-runtime.example`. */
   a2aBase: string;
   /**
    * Injected fetch. On Cloudflare, pass a service binding's `fetch` — a same-account Worker

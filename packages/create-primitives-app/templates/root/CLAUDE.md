@@ -12,7 +12,7 @@ apps/commons              the example app: one Cloudflare Worker + a React SPA, 
   src/worker/session.ts     AES-GCM sealed httpOnly cookie; no credential reaches JS
   src/worker/orgs.ts        which orgs this person linked to this app, and their wires
   src/ui/                   the SPA — its only API is this app's own /api/*
-packages/create-primitives-app   npx create-primitives-app — scaffold a product monorepo
+packages/create-primitives-app   pnpm create-app — scaffold a product monorepo
 packages/home-connect     relying-app OIDC: startConnect → completeConnect
 packages/interactions-client  typed ops: topics, messages, library, inbox
 packages/catalog          every published @agenticprimitives package, import-checked
@@ -33,7 +33,7 @@ llms.txt                  machine-readable doc index
 | Working on | Read |
 | --- | --- |
 | Anything, first time | `docs/principles.md`, then `apps/commons/src/worker/index.ts` |
-| Starting a **new product** | `docs/getting-started.md` + `npx create-primitives-app` — do not fork Commons |
+| Starting a **new product** | `docs/getting-started.md` + `pnpm create-app` — do not fork Commons |
 | Sign-in / OIDC / issuers | `packages/home-connect/src/connect.ts` + `origins.ts` |
 | A new interactions op | `docs/interactions-api.md`, then `packages/interactions-client/src/client.ts` |
 | npm packages a builder imports | `docs/sdk.md` |
@@ -76,10 +76,10 @@ someone else. Neither substitutes for the other, and the gate checks both indepe
   credential. `org-create` is a ceremony you request, not an operation you perform.
 - **`@agenticprimitives/contracts` has no default entry point** — only subpaths
   (`/deployments-json/base-sepolia`, `/deployments`, `/abi`). That is deliberate, not a broken
-  package. The map is flat except `permissionlessSubregistries`, one typed-suffix subregistry each.
-- **Two chains ship in the package.** Base Sepolia is public and verified by `doctor:full`. The
-  estate chain (`34348`) is where `DigestBindingEnforcer` runs; its RPC is gated, so its records are
-  resolved, never verified, from here.
+  package. Chain manifests include configuration, operational accounts and nested subregistries.
+- **Resolve deployments by chain ID.** Base Sepolia is the reference testnet. Faithchain (34348)
+  and Hopechain (34349) run generation 4. Impact Agent uses Hopechain. The release indexes identify
+  the public read RPC for each chain.
 - **A mandate is not a type.** It is a delegation carrying a `digestBinding` caveat and a `payment`
   caveat. Do not invent a `Mandate` object; do not let a plan lower a tool's declared risk.
 
@@ -88,7 +88,7 @@ someone else. Neither substitutes for the other, and the gate checks both indepe
 ```sh
 pnpm typecheck              # all workspace packages
 pnpm check:endpoints        # the live rails, ~5s — catches drift nothing else can
-pnpm check:packages         # all 75 published packages, imported for real
+pnpm check:packages         # all 83 published packages, imported for real
 pnpm release:validate       # release surfaces consistent, ABI digests, override pins
 pnpm doctor:full            # npm pins + endpoints + eth_getCode per deployment
 pnpm --filter @starter/commons build
@@ -96,7 +96,5 @@ pnpm --filter @starter/commons build
 
 ## Status
 
-Reference deployments on Base Sepolia testnet; the mandate path is live on a private estate chain.
-Sessions are demo-grade by design. The packages are alpha across two concurrent release lines
-(`1.0.0-alpha.24` and `0.0.0-alpha.N`) — pin exactly, and pin the transitive tree with
-`pnpm.overrides` (see the root `package.json`, or `catalog/packages.json` for the whole set).
+This kit is a pilot. The example app connects to Impact Agent on Hopechain. Use
+`catalog/packages.json` for exact npm versions and the root `pnpm.overrides` for the workspace.

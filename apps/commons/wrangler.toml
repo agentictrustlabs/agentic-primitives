@@ -48,9 +48,9 @@ DELEGATE = "0x89D13c596c45E4eE80Af5ae06C727FE9A820ffD0"
 
 # ── The live rails ────────────────────────────────────────────────────────────────────────────
 # The A2A worker: identity, delegation, and the interactions rail (topics, messages, library).
-A2A_BASE = "https://demo-a2a-production.richardpedersen3.workers.dev"
+A2A_BASE = "https://a2a.impact-agent.io"
 
-CHAIN_ID = "84532"
+CHAIN_ID = "34349"
 
 [env.production]
 workers_dev = true
@@ -65,7 +65,7 @@ workers_dev = true
 # Deploying to a DIFFERENT account? Delete this block. The public URL then works and needs nothing.
 [[env.production.services]]
 binding = "A2A"
-service = "demo-a2a-production"
+service = "imb-runtime"
 
 [env.production.vars]
 CLIENT_ID = "commons-app"
@@ -79,5 +79,5 @@ REDIRECT_URI = "https://commons-production.richardpedersen3.workers.dev/"
 HOME_ORIGIN = "https://www.impact-agent.me"
 HOME_ZONE = "impact-agent.me"
 DELEGATE = "0x89D13c596c45E4eE80Af5ae06C727FE9A820ffD0"
-A2A_BASE = "https://demo-a2a-production.richardpedersen3.workers.dev"
-CHAIN_ID = "84532"
+A2A_BASE = "https://a2a.impact-agent.io"
+CHAIN_ID = "34349"

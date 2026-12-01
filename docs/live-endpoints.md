@@ -1,13 +1,13 @@
 # Live endpoints
 
-Real deployments on Base Sepolia. Verify with `pnpm check:endpoints` — if it disagrees with this
+The Impact Agent services use Hopechain. Verify with `pnpm check:endpoints` — if it disagrees with this
 page, believe the endpoint and fix the page.
 
 ```
 Home  https://www.impact-agent.me
-A2A   https://demo-a2a-production.richardpedersen3.workers.dev
-MCP   https://demo-mcp-production.richardpedersen3.workers.dev
-Chain Base Sepolia · 84532
+A2A   https://a2a.impact-agent.io
+MCP   https://mcp.impact-agent.io
+Chain Hopechain · 34349
 ```
 
 ---
@@ -101,7 +101,7 @@ not nested labels, not http on a real host.
 | | |
 | --- | --- |
 | `GET /health` | `{ ok, service, chainId, factory, runtime }` |
-| `GET /.well-known/agent-card.json` | This worker's A2A card |
+| `GET /.well-known/agent-card.json` | On a named agent host, the agent’s card. The shared runtime origin returns 404 with `agent_not_found`. |
 | `POST /interactions/{principal}/status` | **No session.** `{ granted, current, deliveryGranted }` |
 
 ### The interactions rail
@@ -133,14 +133,17 @@ Home performs those on the person's behalf.
 
 ### Per-agent subdomains
 
-Every `<handle>.impact-agent.io` is bound to this worker and serves that agent's A2A endpoint
-directly, including its own agent card with that agent's skills.
+Every provisioned `<handle>.impact-agent.ai` is bound to this worker and serves that agent's A2A endpoint
+directly, including its own agent card with that agent's skills. The endpoint check reads the
+Hopenet town agent’s public card by default. When checking another estate, set `HOME_ORIGIN`,
+`A2A_BASE`, `MCP_BASE`, `CHAIN_ID` and `A2A_CARD_URL` together. The check compares the
+runtime’s reported chain and account factory to the release index.
 
 ---
 
 ## MCP — the vault
 
-`https://demo-mcp-production.richardpedersen3.workers.dev`
+`https://mcp.impact-agent.io`
 
 Where records live: encrypted, scoped per record by the delegation reaching them, replay-protected
 by a single-use token id enforced at the database.
@@ -157,6 +160,6 @@ Assistant dispatch is bounded per topic. Coordination reads are bounded per turn
 generously on this deployment because its actual load is people building against it — the
 production values are lower.
 
-These are reference deployments on a testnet. Sessions are demo-grade by design; production custody
+These endpoints serve the pilot estate on Hopechain. Sessions are demo-grade by design; production custody
 is the job of the KMS backends in `@agenticprimitives/key-custody`. Learn the model here; do not
 put real value through it.

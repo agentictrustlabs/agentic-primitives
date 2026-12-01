@@ -6,6 +6,19 @@
   },
   {
     "type": "function",
+    "name": "APPLY_WINDOW",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "applyCustodyChange",
     "inputs": [
       {
@@ -370,6 +383,30 @@
   },
   {
     "type": "function",
+    "name": "scheduledChangeExpiry",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "changeId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "t3HighValueCeiling",
     "inputs": [
       {
@@ -436,6 +473,25 @@
       },
       {
         "name": "passkeysRemovedCount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "CredentialRotated",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "reapproved",
         "type": "uint256",
         "indexed": false,
         "internalType": "uint256"
@@ -678,6 +734,31 @@
   },
   {
     "type": "event",
+    "name": "RotationReaffirmed",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "modules",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "delegationManager",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "ScheduledChangeCancelled",
     "inputs": [
       {
@@ -829,6 +910,11 @@
   },
   {
     "type": "error",
+    "name": "CannotUninstallCustodyPolicy",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "ContractSigInvalid",
     "inputs": [
       {
@@ -853,6 +939,22 @@
     "type": "error",
     "name": "EmptyOwnerSet",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "HookNotInstalledOn",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "hook",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
     "type": "error",
@@ -917,6 +1019,28 @@
         "name": "tier",
         "type": "uint8",
         "internalType": "uint8"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "MalformedRemovalArgs",
+    "inputs": [
+      {
+        "name": "length",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "NotInstalledAsExecutorOn",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
       }
     ]
   },
@@ -993,6 +1117,22 @@
   },
   {
     "type": "error",
+    "name": "ProposalExpired",
+    "inputs": [
+      {
+        "name": "changeId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "expiresAt",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "ProposalNotFound",
     "inputs": [
       {
@@ -1036,6 +1176,32 @@
         "name": "account",
         "type": "address",
         "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "RotationNeedsOneAddAndOneRemove",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "SafetyDelayBelowFloor",
+    "inputs": [
+      {
+        "name": "tier",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "provided",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "floorSecs",
+        "type": "uint32",
+        "internalType": "uint32"
       }
     ]
   },
@@ -1094,6 +1260,27 @@
   },
   {
     "type": "error",
+    "name": "ThresholdUnreachable",
+    "inputs": [
+      {
+        "name": "tier",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "required",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "bound",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
     "name": "TimelockRequiredForTier",
     "inputs": [
       {
@@ -1122,6 +1309,27 @@
         "name": "guardian",
         "type": "address",
         "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "TrusteesOutsideModeBounds",
+    "inputs": [
+      {
+        "name": "mode",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "trustees",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "recoveryApprovals",
+        "type": "uint8",
+        "internalType": "uint8"
       }
     ]
   },

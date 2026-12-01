@@ -162,6 +162,11 @@
     "name": "isNullifierUsed",
     "inputs": [
       {
+        "name": "agreementCommitment",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
         "name": "n",
         "type": "bytes32",
         "internalType": "bytes32"
@@ -407,6 +412,11 @@
   {
     "type": "error",
     "name": "InvalidTransitionSignature",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "IssuerNotBound",
     "inputs": []
   },
   {

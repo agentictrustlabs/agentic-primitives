@@ -40,7 +40,7 @@ violates one will be declined regardless of how well it works:
 
 ## Style
 
-- TypeScript strict, ESM, Node ≥ 20. `noUncheckedIndexedAccess` is on and stays on.
+- TypeScript strict, ESM, Node ≥ 22. `noUncheckedIndexedAccess` is on and stays on.
 - Comments explain **why**, or they do not exist.
 - Docs are written for a developer who has never seen this stack. Spell things out once, then
   link back to where they were spelled out.

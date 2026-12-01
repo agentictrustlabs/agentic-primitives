@@ -4,11 +4,10 @@
 // It stores nothing. Add product routes below the org helpers. Records go in the owner's vault.
 
 import { Hono } from 'hono';
-import deployments from '@agenticprimitives/contracts/deployments-json/base-sepolia';
 import { HomeConnectError } from '@starter/home-connect';
 import { InteractionsError, type CallerAuth } from '@starter/interactions-client';
 import type { Me, OrgSummary } from '../shared/api-types.js';
-import { buildConfig, ConfigError, homeCeremonyUrls, type AppConfig, type Env } from './config.js';
+import { buildConfig, chainFor, ConfigError, homeCeremonyUrls, type AppConfig, type Env } from './config.js';
 import { delegationHashOf, findOrg, forgetOrgs, mergeCeremonyOrg, orgsFor } from './orgs.js';
 import {
   cookieHeaders,
@@ -23,15 +22,6 @@ import {
 
 type Vars = { cfg: AppConfig; session: SessionData | null };
 const app = new Hono<{ Bindings: Env; Variables: Vars }>();
-
-// The deployment map is flat except `permissionlessSubregistries`; keep only the top-level addresses.
-const DEPLOYED = deployments as Record<string, unknown>;
-const CONTRACTS = Object.fromEntries(
-  Object.entries(DEPLOYED).filter(
-    (entry): entry is [string, string] => typeof entry[1] === 'string' && /^0x[0-9a-fA-F]{40}$/.test(entry[1]),
-  ),
-) as Record<string, string>;
-const DELEGATION_MANAGER = CONTRACTS.delegationManager ?? '';
 
 function toResponse(
   e: unknown,
@@ -122,7 +112,7 @@ app.get('/health', (c) =>
     clientId: c.env.CLIENT_ID,
     a2a: c.env.A2A_BASE,
     home: c.env.HOME_ORIGIN,
-    chainId: Number(c.env.CHAIN_ID || 84532),
+    chainId: chainFor(c.env.CHAIN_ID).chainId,
   }),
 );
 
@@ -137,7 +127,7 @@ app.get('/.well-known/agent-card.json', (c) => {
     supportedInterfaces: [{ url: `${origin}/api`, protocolBinding: 'HTTP' }],
     capabilities: { streaming: false, pushNotifications: false, stateTransitionHistory: false },
     skills: [],
-    chainId: Number(c.env.CHAIN_ID || 84532),
+    chainId: chainFor(c.env.CHAIN_ID).chainId,
   });
 });
 
@@ -342,7 +332,7 @@ app.get('/api/orgs', async (c) => {
         const status = await cfg.interactions
           .status(o.orgAgent)
           .catch(() => ({ granted: false, current: false, deliveryGranted: false }));
-        const hash = delegationHashOf(o.stewardshipDelegation, cfg.chainId, DELEGATION_MANAGER);
+        const hash = delegationHashOf(o.stewardshipDelegation, cfg.chain.chainId, cfg.chain.delegationManager);
         return {
           address: String(o.orgAgent).toLowerCase(),
           name: o.orgName || 'Organization',
@@ -360,9 +350,9 @@ app.get('/api/orgs', async (c) => {
 
 app.get('/api/chain', (c) =>
   c.json({
-    chainId: Number(c.env.CHAIN_ID || 84532),
-    network: 'base-sepolia',
-    contracts: CONTRACTS,
+    chainId: c.get('cfg').chain.chainId,
+    network: c.get('cfg').chain.network,
+    contracts: c.get('cfg').chain.contracts,
   }),
 );
 

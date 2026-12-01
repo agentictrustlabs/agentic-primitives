@@ -161,6 +161,25 @@
   },
   {
     "type": "function",
+    "name": "contentIdOf",
+    "inputs": [
+      {
+        "name": "uid",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "getAttestation",
     "inputs": [
       {
@@ -236,6 +255,25 @@
             "internalType": "address"
           }
         ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "isContentRevoked",
+    "inputs": [
+      {
+        "name": "contentId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
       }
     ],
     "stateMutability": "view"
@@ -402,6 +440,17 @@
     "type": "error",
     "name": "AttestationNotFound",
     "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ContentRevoked",
+    "inputs": [
+      {
+        "name": "contentId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ]
   },
   {
     "type": "error",

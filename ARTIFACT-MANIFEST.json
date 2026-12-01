@@ -1,42 +1,42 @@
 {
   "schemaVersion": "1.0.0",
-  "release": "2026.09.0-pilot.1",
-  "files": 192,
+  "release": "2026.12.0-pilot.1",
+  "files": 265,
   "artifacts": [
     {
       "path": "release-manifest.json",
-      "sha256": "b2a9ed73711bb3fc10b4a64780eba7307fb850605443e36dd8cadd518caab9ab",
-      "bytes": 9300
+      "sha256": "147fd3ba4c9ad452ccc2e8df3f6c24a04ebc64a14da4387c44e4288c30052eb7",
+      "bytes": 10705
     },
     {
       "path": "catalog/contracts.json",
-      "sha256": "1e42708ec264958ba4059153cad42a55d1a20de7f9d731d1b9a52c52cb29944d",
-      "bytes": 18339
+      "sha256": "b25c9f639e6133a6e8142bb039186e313143f938c073b9971ec9a3af4dac8f59",
+      "bytes": 31079
     },
     {
       "path": "catalog/packages.json",
-      "sha256": "6f97ce20b7e9b4fae21f6f3d3736979f70d8852301b7a402173f140ec0c3d43b",
-      "bytes": 7437
+      "sha256": "62a25680062880767893f20755c2862abff84f2b88b1cebc5f5ccaf9183ebbe4",
+      "bytes": 8241
     },
     {
       "path": "catalog/skills.json",
-      "sha256": "348ecbed5e7aaf4fd397a2471217520cd4a7096ad50d4db1ca4ac3e2a7f40e7b",
+      "sha256": "e16929ccabc60bba1bc07f809aa72afeb6224e632dbc75f9fd6468515cd51512",
       "bytes": 826
     },
     {
       "path": "contracts/abis/AgentAccount.json",
-      "sha256": "96f95292d590edf052a7548e784cd04b8c10c65e5c0385fa1b5bc0708e9e160c",
-      "bytes": 33234
+      "sha256": "1f2a384a8cf5e3eb3f703abb6d3a54fc4c4e01edd8c2f1cae8f5727498acea1b",
+      "bytes": 38085
     },
     {
       "path": "contracts/abis/AgentAccountFactory.json",
-      "sha256": "b7dbf093be397d15bcfb8d28ba2f53ba3c5e5e4a5789d06b678e36679f1ccec9",
-      "bytes": 10848
+      "sha256": "24877e448c2ec2da0d4cb74e0cdd12b48f7d59bfa65d6ab2578240ecfb4ab7f9",
+      "bytes": 11725
     },
     {
       "path": "contracts/abis/AgentNameAttributeResolver.json",
-      "sha256": "bb6ff25dfdba9496552af2ecb24e15fcd2977349ffb856c2bfb46892224f6cfd",
-      "bytes": 14975
+      "sha256": "7c5590a66bdaf573f0d2631d98fcaaf6bf0318ed6a330007ba5f0e26e791f335",
+      "bytes": 15424
     },
     {
       "path": "contracts/abis/AgentNamePredicates.json",
@@ -45,13 +45,13 @@
     },
     {
       "path": "contracts/abis/AgentNameRegistry.json",
-      "sha256": "848b4fec51a918943a2f6fafa93251c9a478d2b1acb009a2eaa5da16561b41bd",
-      "bytes": 15949
+      "sha256": "c43120948a862e3629d365786100c1cd2d71e8e83cfa69256bd093169748b69c",
+      "bytes": 22773
     },
     {
       "path": "contracts/abis/AgentNameUniversalResolver.json",
-      "sha256": "75d3fb8d9d1829dd6a27d88ec7fa4f72fa251a6e58b04c42ec8b7b919e45e9bd",
-      "bytes": 4073
+      "sha256": "73215dcae43d08fe0de37bffe4bb4d91665230e94073a46ddbec181a9f87ec21",
+      "bytes": 4747
     },
     {
       "path": "contracts/abis/AgentProfilePredicates.json",
@@ -60,18 +60,18 @@
     },
     {
       "path": "contracts/abis/AgentProfileResolver.json",
-      "sha256": "96e6283433281c83ac60be1b77d2de1ed84a042411c186c3545870b76a127e28",
-      "bytes": 19482
+      "sha256": "6d016d531adff572d7ff63e52d4e0693fd590a5b2dbc72cb17b104f12d5263bb",
+      "bytes": 20381
     },
     {
       "path": "contracts/abis/AgentRegistryBase.json",
-      "sha256": "187e48af93d4a9e96c8a5cbaa8f85a6d8b3416e63374f81c0f8b425074eb6513",
-      "bytes": 13026
+      "sha256": "f62a97206e8c4aa98c4882830bba4834d57ae606cc8d25f13a1873ed7c5da00b",
+      "bytes": 16165
     },
     {
       "path": "contracts/abis/AgentRelationship.json",
-      "sha256": "79c17fb62f9955b073dc1fa75ab1b94aebd48250257287c791837bb417bd5216",
-      "bytes": 11368
+      "sha256": "0f7e49029ac343d752366eed46613d31bba54f33db9c12409a39edc353fcb610",
+      "bytes": 15360
     },
     {
       "path": "contracts/abis/AgentRelationshipPredicates.json",
@@ -85,8 +85,8 @@
     },
     {
       "path": "contracts/abis/AgreementRegistry.json",
-      "sha256": "3d500940245a046a4313e1db8adc7cdb59746d03d78eba013aa5ad3c798ec9b8",
-      "bytes": 8935
+      "sha256": "c052654741f295a1d30943a9dccddee0d8611846604c2345e991182de2d93909",
+      "bytes": 9129
     },
     {
       "path": "contracts/abis/AllowedMethodsEnforcer.json",
@@ -105,13 +105,13 @@
     },
     {
       "path": "contracts/abis/AttestationRegistry.json",
-      "sha256": "a8ec2715545f2a7bfd2cd0256115a39cfea8d855eca73daa978fe4fbd929f5f2",
-      "bytes": 9395
+      "sha256": "096f0ff888d4a88e0e8240a45ef146eee2f44efd49dd3705694341e014fd2b43",
+      "bytes": 10256
     },
     {
       "path": "contracts/abis/AttributeStorage.json",
-      "sha256": "2dff157d7641d1886879e611d6e5d6406d28fb58ded9ca8584fdb8d4fee04924",
-      "bytes": 10237
+      "sha256": "a78de4df4706852c2378f7387adc83bfe5426b2d0cab458b348bc995a184b596",
+      "bytes": 10686
     },
     {
       "path": "contracts/abis/CallDataHashEnforcer.json",
@@ -125,23 +125,28 @@
     },
     {
       "path": "contracts/abis/CustodyPolicy.json",
-      "sha256": "9fe0a28d02a5f9dd4a374e0c7eb5301450d9c78535dad53ae113962b6b5324c3",
-      "bytes": 21576
+      "sha256": "90fd625af0e4d55ebac670d6a45ad69a199170fb385f9a493bc920e5da377770",
+      "bytes": 25482
     },
     {
       "path": "contracts/abis/DelegationManager.json",
-      "sha256": "172d1c4fff623ef202e02de1299b8d02965f8aec904e93930c66d8404f598468",
-      "bytes": 14023
+      "sha256": "955483a511998899376986aac5cfe090c7bcfc67ac2dcbc0fbc0007e4acb8a16",
+      "bytes": 16188
     },
     {
       "path": "contracts/abis/DigestBindingEnforcer.json",
-      "sha256": "f50448535ded584e4d90658962a6ba483ca67637f284c5afd240621a2c6911d1",
-      "bytes": 4741
+      "sha256": "d2f07d91b0e1df06b4709fea84f952618e58fda1f20ce04d9a34cf1b97bfe77d",
+      "bytes": 6700
+    },
+    {
+      "path": "contracts/abis/EstateProjectionRegistry.json",
+      "sha256": "42a91dc7085af1a067618803d595b702f06c27092f7201a38b7e1949ae55967a",
+      "bytes": 7763
     },
     {
       "path": "contracts/abis/GeoFeatureRegistry.json",
-      "sha256": "bc5aebda6e870cb21311f5d76fb356a9ffef9f63c058c565f1c5687699f098e9",
-      "bytes": 13448
+      "sha256": "e6b556f92f18edea871baa5b4636eaca9cb5a17624a0c227b8c7564f589893c2",
+      "bytes": 14212
     },
     {
       "path": "contracts/abis/GovernanceManaged.json",
@@ -160,8 +165,13 @@
     },
     {
       "path": "contracts/abis/IAgentAccountFactoryView.json",
-      "sha256": "48b556517e6e5be20c48aae39990c8a9ff2b3f4f97364d6b2c362ab5baf2289a",
-      "bytes": 924
+      "sha256": "9ae4489b0c1187cc2459318178ab9149db71f373cc386607e19dc00043376cad",
+      "bytes": 1159
+    },
+    {
+      "path": "contracts/abis/IAgentAccountGovernanceTimelockView.json",
+      "sha256": "66457f88816981aa5d06fd9b53c60582d0a0b6d5046d6e28a12637272b67a7e5",
+      "bytes": 229
     },
     {
       "path": "contracts/abis/IAgentAccountPauseView.json",
@@ -177,6 +187,11 @@
       "path": "contracts/abis/IApprovedHashRegistryView.json",
       "sha256": "e9366918370d5dd343f19ed6d550b515dc924779e54f07fd079e42177dad75dc",
       "bytes": 435
+    },
+    {
+      "path": "contracts/abis/IApprovedHashRegistryWrite.json",
+      "sha256": "168ae8db0066024de50745e10e699e7ea0d6859bce6a60a78b344a8c339f335e",
+      "bytes": 611
     },
     {
       "path": "contracts/abis/IAttributeReader.json",
@@ -195,8 +210,13 @@
     },
     {
       "path": "contracts/abis/ICustodyPolicyFactoryView.json",
-      "sha256": "4d3d70f16aba557cc25d0119c3cb05a034b6bd540ff3a7da4d84851e61319432",
-      "bytes": 231
+      "sha256": "ae0cbb1636a268d7c0566c08e0163b19653440d9047e45308cba8bcf1882b92c",
+      "bytes": 457
+    },
+    {
+      "path": "contracts/abis/ICustodyPolicyPasskeyView.json",
+      "sha256": "bc6eac0b593e687e8cf9b643df8a63b34f16ed1cc4498e78317447aa2864ca24",
+      "bytes": 886
     },
     {
       "path": "contracts/abis/ICustodyPolicyPauseView.json",
@@ -239,9 +259,24 @@
       "bytes": 980
     },
     {
+      "path": "contracts/abis/IRedemptionContext.json",
+      "sha256": "5e3a985541ff9d5e2c4369c97bf21efdb6f65384722935a182aa5b60d039fdfe",
+      "bytes": 244
+    },
+    {
       "path": "contracts/abis/IRegistryMembershipPolicy.json",
       "sha256": "9acdfd258abffb806736d82afff00bfbd3e281b79300f98865a0579ec3be26a1",
       "bytes": 1321
+    },
+    {
+      "path": "contracts/abis/ITreasurySpendPolicyAccountView.json",
+      "sha256": "11ff5d6c26e0b0343ec1fadb2d7ba31f0de5e75408e0a287e37447b170533271",
+      "bytes": 789
+    },
+    {
+      "path": "contracts/abis/IUpgradeVoucherView.json",
+      "sha256": "8e4914f37ea1b2b231728fa21ea772c62a045a4617aaae86e69f27937f89403e",
+      "bytes": 446
     },
     {
       "path": "contracts/abis/MockUSDC.json",
@@ -260,8 +295,8 @@
     },
     {
       "path": "contracts/abis/OntologyTermRegistry.json",
-      "sha256": "21f964f796c5dc16192d09441396b5c2f91847407198966493bf4d3fc7a8f3e2",
-      "bytes": 7689
+      "sha256": "da8932aa9f1ed5475816b19733a935069d582bfde7d4f617f9e8d3d7f8ada26d",
+      "bytes": 8765
     },
     {
       "path": "contracts/abis/P256Verifier.json",
@@ -269,9 +304,14 @@
       "bytes": 3
     },
     {
+      "path": "contracts/abis/PayloadClassesEnforcer.json",
+      "sha256": "77a20a9956fbffab55d7d9e36d460ca01c695704a224005d4176a071d1c0e57a",
+      "bytes": 2138
+    },
+    {
       "path": "contracts/abis/PaymentEnforcer.json",
-      "sha256": "e4cfaea1bc0d6cbbd3e613bceb43358d0ecbce3aae320b08dea5d6bf8466c2a9",
-      "bytes": 8551
+      "sha256": "4f11a526922248335316158e99aab788f2e764c6b902e830b2f3b5d7d26c11eb",
+      "bytes": 8707
     },
     {
       "path": "contracts/abis/PaymentEscrow.json",
@@ -285,8 +325,13 @@
     },
     {
       "path": "contracts/abis/PermissionlessSubregistry.json",
-      "sha256": "3983221e4fc0d4698b652c2a3d65331d4b138437a829c51dc232ec38c1227ad9",
-      "bytes": 3852
+      "sha256": "918eae15bff21b6bbb0521974382f46c2870f6a4f15e9b1e2e4007e59d098885",
+      "bytes": 6847
+    },
+    {
+      "path": "contracts/abis/PricedSubregistry.json",
+      "sha256": "cd7db29edc1ed6989bc4be111167dc2526c78e6cfa0f7e4b1b84d71c62558b56",
+      "bytes": 17428
     },
     {
       "path": "contracts/abis/QuorumEnforcer.json",
@@ -300,13 +345,13 @@
     },
     {
       "path": "contracts/abis/RelationshipTypeRegistry.json",
-      "sha256": "b7c445300cd7ce2f008886ce4a07f9732d8e8a842873829166a2139df632424e",
-      "bytes": 8767
+      "sha256": "1fa9cccb0808d4d3d56efa64a1ae5a52a5493fa1959debca7b5fa3eece0463a9",
+      "bytes": 9843
     },
     {
       "path": "contracts/abis/ShapeRegistry.json",
-      "sha256": "b3cc214461576fc8c71d4e543a76c875c7b0b50f1682e7d6eed1ba11bc169bfe",
-      "bytes": 12531
+      "sha256": "481f920c46dc11cc0cd084a9e2764c4277dab7475bc5a3dc19bcf1e490f57f97",
+      "bytes": 13607
     },
     {
       "path": "contracts/abis/SignatureSlotRecovery.json",
@@ -315,8 +360,8 @@
     },
     {
       "path": "contracts/abis/SkillDefinitionRegistry.json",
-      "sha256": "ca6a0b1b445b7c7d3c92f7c4cfc24a6596ea7ca0f559b8fd0f3af505b4f5602c",
-      "bytes": 10351
+      "sha256": "d3ba36bcdad7861ff1439ff2836fd9ec141fce2d7360fa51818f737eb5b73c1f",
+      "bytes": 11111
     },
     {
       "path": "contracts/abis/SmartAgentModuleTypes.json",
@@ -334,9 +379,19 @@
       "bytes": 1973
     },
     {
+      "path": "contracts/abis/TreasurySpendPolicy.json",
+      "sha256": "a2368a138305cce0c261dbe37a439103b5f3d4bcc0d177e42982b7a0d584ac43",
+      "bytes": 8902
+    },
+    {
       "path": "contracts/abis/UniversalSignatureValidator.json",
       "sha256": "e2dacee747bf42ed824256074e305bafc4c2ee1ed89ae50690a9590db71af36c",
       "bytes": 1146
+    },
+    {
+      "path": "contracts/abis/UpgradeVoucher.json",
+      "sha256": "01d30934ecd6a740f1159679b6a1f76707b83cff0c544cc58c169af603e80fa9",
+      "bytes": 3204
     },
     {
       "path": "contracts/abis/ValueEnforcer.json",
@@ -349,448 +404,758 @@
       "bytes": 3
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/agentAccountFactory.json",
-      "sha256": "8e95818b3b0be56dccbf875977204a4c705a53d8bc609c3544c5e30ae62b4625",
-      "bytes": 1396
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/agentAccountFactory.json",
+      "sha256": "cad1c64a8036421e72e80783923fb99a9af82cc15d51b433a6e07eb2926867e9",
+      "bytes": 1509
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/agentAccountImplementation.json",
-      "sha256": "785f9d419061ac1bb27cb9d593c5a58bb122df8d8bdb8ead4d22338404cfb420",
-      "bytes": 1403
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/agentAccountImplementation.json",
+      "sha256": "c2317a31eb3df7d3b936d58a204eb2cf42c4a03b0559c5fb0c8fe70d9637ba63",
+      "bytes": 1516
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/agentNameRegistry.json",
-      "sha256": "b5879cd57e548cf605b49731b7d8393c72d75d3dc3a6d647b8db335ce4a9fd87",
-      "bytes": 1390
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/agentNameRegistry.json",
+      "sha256": "d8ca094bae5e1bc130b7c60a7ddae6c6d65c1c3c1796b674f715cfeae37daf75",
+      "bytes": 1503
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/agentNameResolver.json",
-      "sha256": "5b8786f288d288f2aba7a152df6b633a1bf832a9287fbec2e328c5470d7e3012",
-      "bytes": 1399
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/agentNameResolver.json",
+      "sha256": "7605a1228e16ea1296b93a231de46d74c880d15680a9bfe5d53a7bb05200d153",
+      "bytes": 1512
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/agentNameUniversalResolver.json",
-      "sha256": "4cf6a324c8aa198d51263de9d7f9f55813be198e986bf6a852908a8f0a50a25e",
-      "bytes": 1417
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/agentNameUniversalResolver.json",
+      "sha256": "670bf40979f1ff39d4d04d7a5d5554964a6c897fb7d477187579930ad3ca17c0",
+      "bytes": 1530
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/agentProfileResolver.json",
-      "sha256": "a21fc94ffae2fbc29ca9b99d3faf2db6f8e57b89c8cc15e0b54e318415958ae8",
-      "bytes": 1399
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/agentProfileResolver.json",
+      "sha256": "8ebfaef903b745eea7c1c4a088e2297dacc675a0364cc9015d4c88b2567c9d28",
+      "bytes": 1512
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/agentRegistryBase.json",
-      "sha256": "697a7c4b3d11177f90ee0128767ab8449ae60436a67bd2fa59d3da6b2313635f",
-      "bytes": 1390
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/agentRegistryBase.json",
+      "sha256": "9c59531c9a4ab1d759ef4b7e0f7f6609adb584c81858def853d7b86d699a80f3",
+      "bytes": 1503
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/agentRelationship.json",
-      "sha256": "18687b8e29870dd37e5ddbdc96be5cea8707250f648afa6683e87d2e55e1513e",
-      "bytes": 1390
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/agentRelationship.json",
+      "sha256": "c994652cd2261d27ab1a3ceae99d45b11db8b7b8aadc1bb9708e614f4029d4fa",
+      "bytes": 1503
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/agreementRegistry.json",
-      "sha256": "d8edcdcb16bacbcf000bccd877b3a54a388990fab01a33634b2d51385731792a",
-      "bytes": 1390
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/agenticGovernance.json",
+      "sha256": "5cde2c5f71b2b17f9de6c05a5f9d21361521b793f70d3dc59dd177ec6dd3d141",
+      "bytes": 1503
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/allowedMethodsEnforcer.json",
-      "sha256": "f7d12bd95d4fffaed8661b5d0c64a7a43b69d75402a10d2a8431b1bf1654c580",
-      "bytes": 1405
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/agreementRegistry.json",
+      "sha256": "97bfc05ac224aa6fd94235ebde5b6b2c9b062a3b1a4bbd0b08c249a05a3586b0",
+      "bytes": 1503
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/allowedTargetsEnforcer.json",
-      "sha256": "d9e71c319640aedb612339f174ba09ff76d04667485e1cd3decc434249c79bbd",
-      "bytes": 1405
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/allowedMethodsEnforcer.json",
+      "sha256": "bba904bd95455ad24b4085c78cc6d16615870703bbb8c65f3e0d1662b6e5b98c",
+      "bytes": 1518
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/approvedHashRegistry.json",
-      "sha256": "cbba00bbd395505515b85d884065ddbe6c3825cac946986e6015e420cd0f2f5e",
-      "bytes": 1399
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/allowedTargetsEnforcer.json",
+      "sha256": "d45b9eb6ee932f3d82d897d5473ecb993e293818d03b3e683346789c6e07ba9b",
+      "bytes": 1518
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/attestationRegistry.json",
-      "sha256": "d2f2bfeea4b78e79a79ddb5cc3931546541da06a07afde7a676ddb263a397d8e",
-      "bytes": 1396
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/approvedHashRegistry.json",
+      "sha256": "85c3566977296b3bbe33e1d0617e2963844818aa0d4a35d18cc32f811efeab3b",
+      "bytes": 1512
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/callDataHashEnforcer.json",
-      "sha256": "f2c33b0efb91417c695f97d5810e5ced868590a07dd2f1401d79cf2605d23497",
-      "bytes": 1399
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/attestationRegistry.json",
+      "sha256": "9e4448693b6fe9acf3e1646666cf6239f16e0ba629dcdf1561630081adc9148e",
+      "bytes": 1509
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/custodyPolicy.json",
-      "sha256": "66113535c20fe9887ee1124b0d2329a76258b8a70c81adba81acddb954516383",
-      "bytes": 1378
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/callDataHashEnforcer.json",
+      "sha256": "84979406b7904acc7848f54729e13312b4848c2722c50a263c07f3fac4896eee",
+      "bytes": 1512
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/delegationManager.json",
-      "sha256": "4d1f44bde1353f3bf5abb5c6a643c21e117657377430bef09537057b53d0ebc8",
-      "bytes": 1390
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/custodyPolicy.json",
+      "sha256": "6f53c0607ad06dfd42e7b82d8d2a0381a2aa6e7b75599c1eb7c7662f5c96b9c2",
+      "bytes": 1491
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/digestBindingEnforcer.json",
-      "sha256": "f3ec083602f5881218a95e6f85f918044a3939dff5270daea76d6f95f8964cad",
-      "bytes": 1402
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/delegationManager.json",
+      "sha256": "6548b9f758c36440e454e4c03e9f57ecceda8284b61bbe1c3f1942f026054df7",
+      "bytes": 1503
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/entryPoint.json",
-      "sha256": "f31ed87e2658969bd017cff979edcbaf1999c32fab2bdd9ce1edacc61211fe24",
-      "bytes": 1279
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/digestBindingEnforcer.json",
+      "sha256": "09762393c0dec70671dafc97ceb0ece2b37f01919b9de029b21d33d0ed61125e",
+      "bytes": 1515
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/geoFeatureRegistry.json",
-      "sha256": "51e3e33eba683f293a0d466e52bc628efde4686fca240c048ee5b45710abbdbe",
-      "bytes": 1393
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/entryPoint.json",
+      "sha256": "502eb8dd68f800ed728c66847993bcc42872e6c6d59e484ad8838b28a5bc1203",
+      "bytes": 1392
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/index.json",
-      "sha256": "a4dfde84b303a53be2ed7f49284c81f4e9d7cc40a65a301dc0a68672d8ca1ea8",
-      "bytes": 8590
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/estateProjectionRegistry.json",
+      "sha256": "35919d5ade5f29a9b519fc392c76084e3accbdbddf5a0df5d690a0a8fcdc63b3",
+      "bytes": 1524
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/mockUsdc.json",
-      "sha256": "bcc43e79cf15dd0793dc28ac1a2dfaf4f20218d85afaff158b0aaaeb5eff4158",
-      "bytes": 1363
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/geoFeatureRegistry.json",
+      "sha256": "cebaa1150a38a570c10f3a86db04645bd82222c760ae77b05dc0ee9c93c6702c",
+      "bytes": 1506
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/ontologyTermRegistry.json",
-      "sha256": "c80edd21eef970c58c95ad1a5e3c57c0fa0e772edde18a45491f67b54912ffee",
-      "bytes": 1399
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/index.json",
+      "sha256": "e610cc7e3d903db8ea9a32cd1c68e8a3d45a5f9882e672f8095cf3e5be2bbea8",
+      "bytes": 12320
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/paymentEnforcer.json",
-      "sha256": "c4e5ef46ad074c6441308b49722e8ba1f44a7832e34cc7f49a1c18559a50e736",
-      "bytes": 1384
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/mockUsdc.json",
+      "sha256": "dc92fe323adda2ad0ec3af4fcac1c900b23743115754222b48007d57380f8a20",
+      "bytes": 1476
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/paymentReceiptRegistry.json",
-      "sha256": "51b6be315d82e500aec9ddf6f7087b3e33467f9c50df06774bf1601f7ea16825",
-      "bytes": 1405
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/namingCoin.json",
+      "sha256": "a1c73112b1338f3294bea1f09a0b0d09521a831d5ef7fb7c7cc0aefb8c4bed08",
+      "bytes": 1392
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/permissionlessSubregistries.church.json",
-      "sha256": "910d20076eb0c4f825488a1d29a38fa1fde0c3c37e652a83fd64f29bfa2814b3",
-      "bytes": 1432
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/ontologyTermRegistry.json",
+      "sha256": "5d8fda916999a02ebcf96374b227f0d6c87ced73fb78eaa0bdca9613439b217c",
+      "bytes": 1512
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/permissionlessSubregistries.circle.json",
-      "sha256": "c89ad6643064cc8ca0092e0c1d878c70e801f6acbe6a81dd0387b64badc6b4a0",
-      "bytes": 1432
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/payloadClassesEnforcer.json",
+      "sha256": "4ae5f5ee4d07efee2ae0d261b349b4095060119f0af83cc1f8721379bb9f2951",
+      "bytes": 1518
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/permissionlessSubregistries.household.json",
-      "sha256": "281e312a4e37052a1385687e3951cca3294cc29cea32dad67f5abc98d818fc69",
-      "bytes": 1438
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/paymentEnforcer.json",
+      "sha256": "696058266a6884d916ae89c0fa0477cce56c3c87d1007d04699adf83932e1d02",
+      "bytes": 1497
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/permissionlessSubregistries.me.json",
-      "sha256": "da2ba3daa9829649fd20a2fc2edd0338945c87210efa71436baa3186e17bad15",
-      "bytes": 1424
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/paymentReceiptRegistry.json",
+      "sha256": "0f1428a35905fe61e0e6d178f1d04b366650b46d1e789a8ac3ff5209924f5df4",
+      "bytes": 1518
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/permissionlessSubregistries.org.json",
-      "sha256": "ddde2209dfb80cd176e71d5fc7d2622fb6d05f1465c23a56d50a0d407c8537e5",
-      "bytes": 1426
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/permissionlessSubregistries.church.json",
+      "sha256": "5a677a36b8ca7dcfe24b8709f8a4cf5534e961a62598d10f4f6d70657d7fb971",
+      "bytes": 1545
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/permissionlessSubregistries.registry.json",
-      "sha256": "3a50b2b609154fc222511df28bac7611c714344a19272833f1a0d79b88c03e3b",
-      "bytes": 1436
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/permissionlessSubregistries.circle.json",
+      "sha256": "81a03e83debbd4b61bac0710ceb455f6b940db64ab901d3f3fe17afec3b7c248",
+      "bytes": 1545
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/permissionlessSubregistries.svc.json",
-      "sha256": "7da183423dd0bcabfa7dbd1e58134393d8a3f19556f086c98bc163bef8d24eac",
-      "bytes": 1426
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/permissionlessSubregistries.household.json",
+      "sha256": "55ef93fe26763080806e4c15430504a4386c19b7af955a41894089638be33a05",
+      "bytes": 1551
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/permissionlessSubregistries.team.json",
-      "sha256": "b527d58fad5a308c6b90f159b83854b45360d29765fec9b2d61e6933de7ab1f4",
-      "bytes": 1428
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/permissionlessSubregistries.me.json",
+      "sha256": "752b54f865040af010e6d21e5417cf8da234f17eb4b485fd5d6d278ba9e6be19",
+      "bytes": 1537
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/permissionlessSubregistries.treasury.json",
-      "sha256": "19676060361a4e3fb6b0cfb710e43cc48a7b3e2b7d8fb098fa99369364d3f329",
-      "bytes": 1436
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/permissionlessSubregistries.org.json",
+      "sha256": "3df656b8274b0b41afd7356c9de05265f87e12a8ce05809d1d4d2d6d6178883f",
+      "bytes": 1539
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/permissionlessSubregistries.workspace.json",
-      "sha256": "9c2c45c2485e3ed3aaa8584981c3c14e3407374044ef1bf40c8fa1f0ab980946",
-      "bytes": 1438
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/permissionlessSubregistries.registry.json",
+      "sha256": "f50519edf3de55c9acb82a33d79e553869722426c117bbfdf25c64064b9eafd7",
+      "bytes": 1549
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/permissionlessSubregistry.json",
-      "sha256": "9f717de70218ac7a064a0cd36cd9fe60d36691bb3ebdd9486f58e695a85c82e6",
-      "bytes": 1414
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/permissionlessSubregistries.svc.json",
+      "sha256": "4bc1e8cb3db263ce076fca6b17d0ce5bb990fd9099c7eb23912a1730be6d2901",
+      "bytes": 1539
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/permissionlessSubregistryDemoAgent.json",
-      "sha256": "9476568e93d39f1d0b338092a75a569e3955e94facdf0d500fa8fb05a32af2a5",
-      "bytes": 1327
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/permissionlessSubregistries.team.json",
+      "sha256": "eef155124e3e77f2a3ad009314baa09daa41b6de3362f4c12be535c42c650765",
+      "bytes": 1541
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/quorumEnforcer.json",
-      "sha256": "3f52048fa824cea8799ba594229677b8ab763f8204bd0de73dc675cbb4fb841c",
-      "bytes": 1381
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/permissionlessSubregistries.treasury.json",
+      "sha256": "3b6f88bd3f44b35bef49783e8cbfd3cc7cdd3fd19a20896df58015682286817f",
+      "bytes": 1549
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/receiptAnchorRegistry.json",
-      "sha256": "6c09d0c8962dde8ac0c5d1964a8cbecbacecce63236f83d30122181e3805d875",
-      "bytes": 1402
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/permissionlessSubregistries.workspace.json",
+      "sha256": "c7050487973a35408dbd11baf0e7ab214da97dda95d56701cf7ba805edc9cca6",
+      "bytes": 1551
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/relationshipTypeRegistry.json",
-      "sha256": "40141896e4f8e74fd2c9492990ea33f7a95bc9e5bf30dd86bc95792993df9db7",
-      "bytes": 1411
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/permissionlessSubregistryDemoAgent.json",
+      "sha256": "ad9bc1b008c2f8b3e5034559b473336a819e7caad8f19f4f3f79fbcab3c1e531",
+      "bytes": 1545
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/shapeRegistry.json",
-      "sha256": "3ad0ebe936ab1e5e2d151a7f3e80212df8a18cb666a44efcd016693657297021",
-      "bytes": 1378
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/pricedSubregistries.church.json",
+      "sha256": "e93a75cc1502150254a2550991bd73b3ffd64bc7c6bae451a9b6ed016059211f",
+      "bytes": 1521
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/skillDefinitionRegistry.json",
-      "sha256": "4ede949fca286eaf6e2329544e56bd282362eb47d057cb8b69e77cb6446c1852",
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/pricedSubregistries.circle.json",
+      "sha256": "135ff92ffd89a3466e34fb8eb44c328fb5eb91c7707585c9c37e18f5defd9e79",
+      "bytes": 1521
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/pricedSubregistries.household.json",
+      "sha256": "e8a9edfb53b1b57f460a0b79470b814058c20a44a9666dcb84921148e985a3f4",
+      "bytes": 1527
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/pricedSubregistries.me.json",
+      "sha256": "7f2f1eae8a78805323db1227ee0cd2304d273be673d2e27e41d77fab8027905b",
+      "bytes": 1513
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/pricedSubregistries.org.json",
+      "sha256": "a073aa1cde8d0b89478019777cfa7e46d9b42fbd00489a1230c86d6a94884220",
+      "bytes": 1515
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/pricedSubregistries.registry.json",
+      "sha256": "1012ee30e3e8b0251266334b329babef38add118c42e31bf7561df09d55544f3",
+      "bytes": 1525
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/pricedSubregistries.svc.json",
+      "sha256": "7f55e9ae9050ff5cf682fd4448e383ff281687d03469ca2a8cb1fd130c210739",
+      "bytes": 1515
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/pricedSubregistries.team.json",
+      "sha256": "327145c75d1e0bd90b25e9595f75e3e1cd23a4925df6855ee6246007284b903b",
+      "bytes": 1517
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/pricedSubregistries.treasury.json",
+      "sha256": "ae4178c8cbfb39bb901d9ab757c36ed05924e445169a52c5972428f52d265524",
+      "bytes": 1525
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/pricedSubregistries.workspace.json",
+      "sha256": "f84d7c1ce39ab1b1dfa6e91d948c86aa51784e17a78459a14aae0bb77e71d5a0",
+      "bytes": 1527
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/quorumEnforcer.json",
+      "sha256": "6651bee56ded019edf7e259f3725c396b1844a0dade79e29ee937afe42b6999f",
+      "bytes": 1494
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/receiptAnchorRegistry.json",
+      "sha256": "2371e128cc1e75110ada99320b6cee02fa0b1ee370af0f9c6cf67238ff231f41",
+      "bytes": 1515
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/relationshipTypeRegistry.json",
+      "sha256": "22b44969c9e3b106af2984e1eea2c88f12f866b324b9d0481a6273c7b196545c",
+      "bytes": 1524
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/shapeRegistry.json",
+      "sha256": "169f000e9b02f7b15444d788a8bd06274c55b753b793471b921aee9c6a2be70e",
+      "bytes": 1491
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/skillDefinitionRegistry.json",
+      "sha256": "2a628a955767c7bab046e23cf8a47deb83828fa98582e335d65f267f4f50768b",
+      "bytes": 1521
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/smartAgentPaymaster.json",
+      "sha256": "f907f49ae598d88ee8b61f2714f324870b0f42c1262b4cbcdeadffe7107161a1",
+      "bytes": 1509
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/timelockController.json",
+      "sha256": "7c548dfebe29d9d84bf0b14546eaf5700d42f863bcb64129065659977375879d",
       "bytes": 1408
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/smartAgentPaymaster.json",
-      "sha256": "2460bc6f93d8a5822ada7896a371bac786ea0fa644d0f13dfb9a028e96861646",
-      "bytes": 1396
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/timestampEnforcer.json",
+      "sha256": "0293a1d4cb3402a820d664e0aa539f1d7e2a6dfc1b8a1c789fe99ccbced7e78f",
+      "bytes": 1503
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/timestampEnforcer.json",
-      "sha256": "a855059607cc4502d81465b4f43594bd2ce6c1798955a4c3f0e1d0bd74a12a35",
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/treasurySpendPolicy.json",
+      "sha256": "5f739706ddad798405f85b70dc549f55ab31dcd5963b423c25564fc7eb588129",
+      "bytes": 1509
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/universalSignatureValidator.json",
+      "sha256": "3c6721e0f13c54ee76c699cdb005e2e9e4e1baa63733e6616c3a87713ae1ddc0",
+      "bytes": 1533
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/upgradeVoucher.json",
+      "sha256": "b2d8631fa6d653129d5dd285c217b8b5c4ec96f6202f0e4d21b06717337f1c2a",
+      "bytes": 1494
+    },
+    {
+      "path": "contracts/deployments/eip155-34348/faithchain-2026.12.0/valueEnforcer.json",
+      "sha256": "91b28590f4a4e7b137be6ef96ac848cb57594f5471f1d60439e9acf81187df95",
+      "bytes": 1491
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/agentAccountFactory.json",
+      "sha256": "d263ed68ae4c94276772a51856640aa323f3404a0d5a9a634baec9168bc4a218",
+      "bytes": 1491
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/agentAccountImplementation.json",
+      "sha256": "eb924ca9d10386efa289d537c6b13569302c4080074bf26a502a022e13a3e0e6",
+      "bytes": 1498
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/agentNameRegistry.json",
+      "sha256": "dcf537fa3fd6420bba9c34874b128d4f45dec9fd9fa94f4f572bade97a792cc4",
+      "bytes": 1485
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/agentNameResolver.json",
+      "sha256": "821f5b5e1744ab41010cb64557b3a0a7dc3384649b4a38cdfa8b9ae42fc0d79f",
+      "bytes": 1494
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/agentNameUniversalResolver.json",
+      "sha256": "a6dd9849bf9234bbd2d19fbc4303314e89393457a6e6a874d89bff40b7f82ede",
+      "bytes": 1512
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/agentProfileResolver.json",
+      "sha256": "74216b139d4d922a688ab6e448cce2e12b08315d12e85f3d9ac272c2bf9b65ac",
+      "bytes": 1494
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/agentRelationship.json",
+      "sha256": "ce727f79295d792d9765db613d90a0b78d0f533c07c2b41955598732764b7330",
+      "bytes": 1485
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/agenticGovernance.json",
+      "sha256": "87952c9652b3769871a127777baa27490c508de34ee43a54d38b10d39b92e4f1",
+      "bytes": 1485
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/agreementRegistry.json",
+      "sha256": "1b9150d450fbbcd56f0ddd70dd6c509d6fee0de52443134ea7f3760e220209db",
+      "bytes": 1485
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/allowedMethodsEnforcer.json",
+      "sha256": "c6a2468e641e7394184fe8d8c2f0245572cc185f5dab7728968496341e0f178a",
+      "bytes": 1500
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/allowedTargetsEnforcer.json",
+      "sha256": "90b77d9e0bb5b64d81fe2eec58c679579a9284bc7b850289c99514e411d4d38d",
+      "bytes": 1500
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/approvedHashRegistry.json",
+      "sha256": "f74a673a27de1a908b643b24deee371a82b2c6762fa25fc0e75602cec18a4804",
+      "bytes": 1494
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/attestationRegistry.json",
+      "sha256": "8e6093b3b57e44cfd409e2bc4c49c7ec1ba5bbbd485b4262d9bd62d63fd36c20",
+      "bytes": 1491
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/callDataHashEnforcer.json",
+      "sha256": "5720ff5da3c19d54f8b4ac57934cfa2659f6b7752e852efdaa0ee09f1e9fd1c8",
+      "bytes": 1494
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/custodyPolicy.json",
+      "sha256": "e5fc66a00461839f87c7e72f894689087182983e36381cb842f7f7ac97a36d08",
+      "bytes": 1473
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/delegationManager.json",
+      "sha256": "8558e7e9c9f0b6c86e18d59a349868d09da1b32429c027b290afc655a6073852",
+      "bytes": 1485
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/digestBindingEnforcer.json",
+      "sha256": "a91b0809823466da668fdd0d01f44f706afd30d53b54d2f55f744b5b7edeb9d9",
+      "bytes": 1497
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/entryPoint.json",
+      "sha256": "3545daafe9ba9c9ecd52d9d3af65c83c2b772704a457352d074b9ba03d081803",
+      "bytes": 1374
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/geoFeatureRegistry.json",
+      "sha256": "0181b65ea671ba82fd5d1bc4f5c5a663ecf47fcf70293f20106901a680e122c7",
+      "bytes": 1488
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/index.json",
+      "sha256": "3507bc8084ca220db2a40dc24ab7580e9637f06d23dd0af8b32927f2cb8ab182",
+      "bytes": 9572
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/mockUsdc.json",
+      "sha256": "a0ade2c4b91fdf6ac3466c341f315a0cb0d9351c91533875cefffe02c219388e",
+      "bytes": 1458
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/ontologyTermRegistry.json",
+      "sha256": "818f6064d3b738f74ccd6c2d7d83f54aaf32bb8f18c852fa4cb3f4543a8be1d4",
+      "bytes": 1494
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/payloadClassesEnforcer.json",
+      "sha256": "5bfca95aa8cc3e920cd6e18fdf8cd3c629f5034192bc800897c2bb47a71c245e",
+      "bytes": 1500
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/paymentEnforcer.json",
+      "sha256": "25135d2baa48fbc91fdbb3107a95524faf8757cd08f354a3cdbdec2abf0652a7",
+      "bytes": 1479
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/paymentReceiptRegistry.json",
+      "sha256": "18a5ba1200d24d6ce1323a58cae7f955a9dfe52c9a65a70997f838a9d04d6f45",
+      "bytes": 1500
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/permissionlessSubregistries.church.json",
+      "sha256": "780f37e984a62795c9c4e4827d9bbf80867a4c963a9671a711a6c2f4c7924941",
+      "bytes": 1527
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/permissionlessSubregistries.circle.json",
+      "sha256": "62750b650a53f69ef38f29ab82019a9d8caa42f518c9bd811708e6e2b06820c0",
+      "bytes": 1527
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/permissionlessSubregistries.me.json",
+      "sha256": "0576588f7c8434f39675d0be042d52ea829c7491345f3ea10598f195681d7b3b",
+      "bytes": 1519
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/permissionlessSubregistries.org.json",
+      "sha256": "3b1f27890db7e9694e7a61719df4920b79f2493074ac99a02910553722963eab",
+      "bytes": 1521
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/permissionlessSubregistries.registry.json",
+      "sha256": "7f46154ddc336f79f873eed0ddc2297f3c675761de65386971205ed2b8d8055a",
+      "bytes": 1531
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/permissionlessSubregistries.svc.json",
+      "sha256": "e130f6705c58bf0494eb034ee51620df70d4cd342f62a419a148cc7424683fb4",
+      "bytes": 1521
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/permissionlessSubregistries.team.json",
+      "sha256": "c900b5bbdc7adadba2778480f205b54873c75fc43260779cca1230348bd94eab",
+      "bytes": 1523
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/permissionlessSubregistries.treasury.json",
+      "sha256": "11ad5f4d7d8184b7d50141c404bc2044d9b1d05941589804450fd017c5f30474",
+      "bytes": 1531
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/permissionlessSubregistries.workspace.json",
+      "sha256": "dc1c7c84690047ffa0316df6f1eb1f2eca2e608459f467505be448a2f3354108",
+      "bytes": 1533
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/permissionlessSubregistryDemoAgent.json",
+      "sha256": "443abcad7092190f074c0ce3fd2ef6088969c03757401a07e0e3789c47f8b8ab",
+      "bytes": 1527
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/quorumEnforcer.json",
+      "sha256": "10dbcaa7a2cdf5bbf9083cb6bc89c0699207c4932e012ab69d0465ba16b12196",
+      "bytes": 1476
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/receiptAnchorRegistry.json",
+      "sha256": "848416076b375a52c99994b266d885c59d0d024dab1b695d8cb79265b2b220a0",
+      "bytes": 1497
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/relationshipTypeRegistry.json",
+      "sha256": "9754de27dc2a7634a794beb519c0311a70d06b3684b9d65e94722aeeaf69a982",
+      "bytes": 1506
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/shapeRegistry.json",
+      "sha256": "f1d895e16045323101f2ce2af123817b03adb593cbc2284bf253eb373112b7d1",
+      "bytes": 1473
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/skillDefinitionRegistry.json",
+      "sha256": "7e6cfb42d5fdeb953da2de16daec8acba1c96cebaaf79a507ae3507cee58fc9f",
+      "bytes": 1503
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/smartAgentPaymaster.json",
+      "sha256": "99a639b739239c054d11d58c433a08e0e57706ae42863917c7f1ad29ddee459b",
+      "bytes": 1491
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/timelockController.json",
+      "sha256": "996b81ec0322a9dc5993a8ebf068c557311b5e7e0df7e92f1899aabfccb5a572",
       "bytes": 1390
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/universalSignatureValidator.json",
-      "sha256": "d42bec65ee637ce891aaa9f528340a6745fb1a9772aaa8ee7595fe2385fbdde9",
-      "bytes": 1420
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/timestampEnforcer.json",
+      "sha256": "8e6e668a54aaaed8cde043e641f301196a6b6668de7262ccdb7c36eb8454f783",
+      "bytes": 1485
     },
     {
-      "path": "contracts/deployments/eip155-34348/faithchain-2026.09.0/valueEnforcer.json",
-      "sha256": "e0eb76cd6531dd90564389399fa7c08aa096e3859de9fa50e5e221b28eea4cdc",
-      "bytes": 1378
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/treasurySpendPolicy.json",
+      "sha256": "8e64f4cf815bf452cdadc46150a334542861427bd7abf115a18712a76b0a8641",
+      "bytes": 1491
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/agentAccountFactory.json",
-      "sha256": "33aa35451aade455ffd14d95d77f820804ae15eadcf138cca45c5450ecaea1c5",
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/universalSignatureValidator.json",
+      "sha256": "f125b2cd6f62fff33499b9246577f69714019dc891f6eef6aab06cd65b3c7330",
+      "bytes": 1515
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/upgradeVoucher.json",
+      "sha256": "0b34cce986d7df04cf40b67c35bfaedc7830e7b87d507552a9ec238205e40b8f",
+      "bytes": 1476
+    },
+    {
+      "path": "contracts/deployments/eip155-34349/hopechain-2026.12.0/valueEnforcer.json",
+      "sha256": "1df249cfa8b032fbb606badebc8547e94d88eccaed22548f79d3d866f2bbc864",
+      "bytes": 1473
+    },
+    {
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/agentAccountFactory.json",
+      "sha256": "0c612c32b234ede0183f9ff566243a3efbf36deda3a9fbe13e89af5e6ff10ea9",
       "bytes": 1396
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/agentAccountImplementation.json",
-      "sha256": "ca35d6d796bd2d366b26ae208ffa72f92d50eb24971b959be577b469c15df3aa",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/agentAccountImplementation.json",
+      "sha256": "c233bcf54db9803a400f3d5141bbad569666867d7d78ac7c95fe4a9b9a535b56",
       "bytes": 1403
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/agentNameRegistry.json",
-      "sha256": "87030fbb744426ad27d8fd6dc92b1f841bcb4e9e905d6bfb5c617f3d7449e413",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/agentNameRegistry.json",
+      "sha256": "07b778a05b1a30fe644070bf5e734e21ba9f25b35664e5b06d1cde14c242e9b4",
       "bytes": 1390
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/agentNameResolver.json",
-      "sha256": "02e9b71f553689b53b7ed7e0c13af4f7cf5e808e28928658ab7c39862d967f22",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/agentNameResolver.json",
+      "sha256": "d9c7f7dd36ee9863c938abf512a8eafbe881f2c216edea0f9055b1337283ae00",
       "bytes": 1399
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/agentNameUniversalResolver.json",
-      "sha256": "841f965ebe3fd69c9643e7392018f7e5df00b00c26080979041b8abb7c04f30e",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/agentNameUniversalResolver.json",
+      "sha256": "51670d5a3a7e844dec7b38a1ec43ada137bf2d56379d1325c30335b6a141fe2e",
       "bytes": 1417
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/agentProfileResolver.json",
-      "sha256": "3b7d3362ca5a769c44f242f5420f518ea6261da783c11518e0803283e5ebef7e",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/agentProfileResolver.json",
+      "sha256": "c3a9f567e34c9d5b402f5284d38d162e1792aba13a8568fb79551f0db02b7189",
       "bytes": 1399
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/agentRegistryBase.json",
-      "sha256": "d7bbb96b0a5827aaf96a5c36d0ce71ef57d14fced9bca0b712c85b2fd7aa61eb",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/agentRegistryBase.json",
+      "sha256": "14667060de3afa2229539991401ba2a41d7adaddb679ff862ccb8efaff9e4763",
       "bytes": 1390
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/agentRelationship.json",
-      "sha256": "18da12d3e92ed884e11c68ecbcb66c1fc8656caeef637cf9af9101776a80fddf",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/agentRelationship.json",
+      "sha256": "ad6e54c7257e68c85a25cf9d69cedf6c5e0ab96514c3e7ff765f08ddefc69832",
       "bytes": 1390
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/agenticGovernance.json",
-      "sha256": "9dbda9dbe250a274efb659060ae9dbb36743c5a99cb1d2d96aa874ad5e1a3e28",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/agenticGovernance.json",
+      "sha256": "01e5875776cf5bd29e332ba60236428cdff64b0b81c17a94c4f638e7585ba83a",
       "bytes": 1390
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/agreementRegistry.json",
-      "sha256": "386e4787808f754df6e8e8686385c8cb742c25dff0d340a4a51fb5e929a018b4",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/agreementRegistry.json",
+      "sha256": "d558686fd1e68f822477b928bec55e2ef32b2196d257ac5302135cd37bfa062d",
       "bytes": 1390
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/allowedMethodsEnforcer.json",
-      "sha256": "af783c138bf1d21dd7c44951d483d52468ce76dba217fea55d284d42ee56899f",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/allowedMethodsEnforcer.json",
+      "sha256": "7c78c82d71f93865b210bd5dcd6486d1337110c9b6280ee669cb2a188f07476f",
       "bytes": 1405
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/allowedTargetsEnforcer.json",
-      "sha256": "2932019fb166eaf39b42ab95419842524188ca44974ec338d456c9cbad2c9ab4",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/allowedTargetsEnforcer.json",
+      "sha256": "7150b471c8cd8c0d9c81fe16fe4426618f56f5234e1c315c39377dbdb0272537",
       "bytes": 1405
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/approvedHashRegistry.json",
-      "sha256": "cf8856c9fae000fe2f013c8ae43d5d1b3e1e3332b966600bd793400eaf8f4083",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/approvedHashRegistry.json",
+      "sha256": "a8020ee6d57fa2f93b78d246acd6e99fc632204e45bbe27c6308685c9f7c4ba3",
       "bytes": 1399
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/attestationRegistry.json",
-      "sha256": "35c4e1e361ffd1236ef2724477dd7ea971930ce8d701bf6138e65a672b0cdf1d",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/attestationRegistry.json",
+      "sha256": "16ae292c247e88e07399950b4e1cfeb0fc4631ffed784bb4903b1d7bfc884e31",
       "bytes": 1396
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/callDataHashEnforcer.json",
-      "sha256": "e339383d1eceed3e4c4415e9ba8e13ee832e658b8d943b547dbceb5258c9d26c",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/callDataHashEnforcer.json",
+      "sha256": "02905902be2547f44e2e9af9e83ee13459f7f4586a04c402313b64473693e594",
       "bytes": 1399
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/custodyPolicy.json",
-      "sha256": "b940b578ad2fc769ae0e305ec80596b8bc22bea55b0c7354f1fffa8e33a35eb5",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/custodyPolicy.json",
+      "sha256": "1f1decfc744ca1556c09e45708e06b0461b762606362b9179829547fd71edf3e",
       "bytes": 1378
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/delegationManager.json",
-      "sha256": "e71ad8dc712cac301f30050424b0723b98e7437fbb7c8e1a57318a2f4b893cd8",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/delegationManager.json",
+      "sha256": "efaa85c2ef2ca9b2a01e30a25bc2a41b252d74f008ffec2ad1d083a08ee50a14",
       "bytes": 1390
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/entryPoint.json",
-      "sha256": "e9a481c7ba38e4ab3339bc23adba714089754626c2e926b9bebe82d698dac521",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/entryPoint.json",
+      "sha256": "0132c48bac5fae71dca23a1937f2b0fb657a27d57fd791bc7ad76ac3d1e4602e",
       "bytes": 1279
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/geoFeatureRegistry.json",
-      "sha256": "5be4f0717c3c6a4aa4c1066c02258b68bb48141bae4f9faa139693a3a4d1f28f",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/geoFeatureRegistry.json",
+      "sha256": "54b3978cd36929321ea702807f1404bd7be04c6a0bcfcb033988f84a93e35eeb",
       "bytes": 1393
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/index.json",
-      "sha256": "7a144cd0d166083d24421c6cb57d35e2d14a06fa85c1340ffe061433079b0136",
-      "bytes": 8372
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/index.json",
+      "sha256": "203609695717dca7405cc761ce5642cf388a7debe36a3cd7b37feea1b4654f31",
+      "bytes": 8228
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/mockUsdc.json",
-      "sha256": "2f8cd80348661b10702922fe998b05256b66881909527c127c4d4e9073f414d2",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/mockUsdc.json",
+      "sha256": "f7d7969b542d9bd44a2473b3bffa4e6ddfafccc0e5f03a12d08aa9a214146b75",
       "bytes": 1363
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/ontologyTermRegistry.json",
-      "sha256": "90d89a9e40b2ddd7116bf800ce7822e23100351ec626abb4faa2cde93f33b5e9",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/ontologyTermRegistry.json",
+      "sha256": "dbfa7268c9530f27c15caa8d928d644dde0d598c4cd5f4f2aa397caa5e38beb1",
       "bytes": 1399
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/paymentEnforcer.json",
-      "sha256": "44da7541d2ce1d08937200b0465dc4077df82c90efa34db1c628fc887476df21",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/paymentEnforcer.json",
+      "sha256": "6341b236786f39f056845fbfe546e17c76553042cc9ed22fca7f955cc49ddc7f",
       "bytes": 1384
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/paymentReceiptRegistry.json",
-      "sha256": "c719772fcea9694dd0cda45aae7653ce6cb471e079d9c249e1bee6ac8b0c3da0",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/paymentReceiptRegistry.json",
+      "sha256": "cc1fcd2cb9d8d9eccd2549c81ff317099c89e68dfce663414564b92004d4613a",
       "bytes": 1405
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/permissionlessSubregistries.church.json",
-      "sha256": "4dcce2dde7cd9a1c6a5aad145a1e2a43140e83ede4322f8115a270806f2738ec",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/permissionlessSubregistries.church.json",
+      "sha256": "2b6ac86f1d00251dd37f8344c99a9efb4dc006c627fb9370d14d15533484e050",
       "bytes": 1432
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/permissionlessSubregistries.circle.json",
-      "sha256": "f8ed484413fea383a516bc2439cb4b7c34746c71492f6b6ce0b133993eaf3ad1",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/permissionlessSubregistries.circle.json",
+      "sha256": "22807540a136595563c335bf9127b548bdd21045fd78d6bb4058e3aa2e6feb32",
       "bytes": 1432
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/permissionlessSubregistries.me.json",
-      "sha256": "cfda733e6bc590fe0af407751b8d8d4e28fede3bdf00c8ea5d9ee663c867070d",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/permissionlessSubregistries.me.json",
+      "sha256": "f2f0ccb910d99876fed35051118ae238f4fee6561d233494986b8d7be1560b50",
       "bytes": 1424
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/permissionlessSubregistries.org.json",
-      "sha256": "02b060531336668e979937c6dbf4264146b493ad6fdae2e37295722785142d17",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/permissionlessSubregistries.org.json",
+      "sha256": "416a03fbfb93b529b2b9a04e83cde4765113ad6eaa452eb682a4ea9ca6bf15e2",
       "bytes": 1426
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/permissionlessSubregistries.registry.json",
-      "sha256": "3714e4708dadb1e7433ce446ce694232e0db59fc864edf2dbe505b74d5783c09",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/permissionlessSubregistries.registry.json",
+      "sha256": "fb563f2c49e8a28a7e415b8c4263bca3eb5c5e7f37338ba0fae13ee5c7595c92",
       "bytes": 1436
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/permissionlessSubregistries.svc.json",
-      "sha256": "f70720c3d5a234ddbd4e69f240c45a561bd7d43ef192f1abea83f2700c7b64fe",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/permissionlessSubregistries.svc.json",
+      "sha256": "de6a4f5a7b84010ed0e6eaf7fe5f500fb586af31b24f0681d3acfe6db707e641",
       "bytes": 1426
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/permissionlessSubregistries.team.json",
-      "sha256": "5bcd9904526ee51d9c41a09421566c920fb50a180f09b37e8a8498c472b42b0d",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/permissionlessSubregistries.team.json",
+      "sha256": "c0f9aa2a48e910e42636a9d57867c73328bbdbea620c0f274a89d717d205fe95",
       "bytes": 1428
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/permissionlessSubregistries.treasury.json",
-      "sha256": "c94ad5dab63ef1a87acb78aad36a9243e33873dffd1d2879beb8ec2af62726bf",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/permissionlessSubregistries.treasury.json",
+      "sha256": "532bec1394d16f2ca26a351ed7dd0809179635b9934a54e8abde262ff954c8bb",
       "bytes": 1436
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/permissionlessSubregistries.workspace.json",
-      "sha256": "a1e665f42441f49edad89299e5fb6b4fe2911db0e97dbb4585e9871fa9064c53",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/permissionlessSubregistries.workspace.json",
+      "sha256": "8230a78825370e4318b77dc15ddfca08f7c920b5c290a97b21f4c841b568f102",
       "bytes": 1438
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/permissionlessSubregistry.json",
-      "sha256": "53a57aa84b877a7e068813c327c943ba5dc3183e872ddf56b54693e34c647bf1",
-      "bytes": 1414
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/permissionlessSubregistryDemoAgent.json",
+      "sha256": "da3ffeb696964fb80a8ae74121dd06e219c4abf93c04e1fd1e97f553317cb4ac",
+      "bytes": 1432
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/permissionlessSubregistryDemoAgent.json",
-      "sha256": "98798e1388e534991c7a37c3c4965a49ae7cffde8d31a39ff8533754171bcdcf",
-      "bytes": 1327
-    },
-    {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/quorumEnforcer.json",
-      "sha256": "6fedc1d94756fd4d7fbabac910a2c3581f5efd7f4e896c171421e7df310e358f",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/quorumEnforcer.json",
+      "sha256": "471971a6244e95646af14d175d19cfa252f71024aedb46de3126efb1d8ac9c95",
       "bytes": 1381
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/relationshipTypeRegistry.json",
-      "sha256": "822bb0f068f0e6e3fb013b49cec54a5ef5d48b1f98cdbcc7f300e512b92686d8",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/relationshipTypeRegistry.json",
+      "sha256": "a8afa2f866c5ab5faf01a45d6634bc8e975b5f96a77e5637e1fa79edc168d290",
       "bytes": 1411
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/shapeRegistry.json",
-      "sha256": "6c000a2e5d84a1a6debd7e506005dc4e6c6b012ed333bc7c85919fa81c4585cc",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/shapeRegistry.json",
+      "sha256": "7f03ce1ceb82f67d0daa887cfd9b449619f4284a72ce8f7a71534627c4e7d3ac",
       "bytes": 1378
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/skillDefinitionRegistry.json",
-      "sha256": "d369f053d256d894a3751ce1c2e3345b5e2ac73bec370ceb3115212fd1f98bea",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/skillDefinitionRegistry.json",
+      "sha256": "ef328dc9e8d9ea59de8243cf4014a6afba89a021071ad530c5715e836740eca3",
       "bytes": 1408
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/smartAgentPaymaster.json",
-      "sha256": "adbf6b3ab7b995dd5ed21ebb2d42b11052f4d22d8642bb1e1f2d17d16ad8523b",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/smartAgentPaymaster.json",
+      "sha256": "63cb80f1dbedf563c1a09d41f2fedf1e66788d8e73e9c10622d2f1394ddbbf89",
       "bytes": 1396
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/timelockController.json",
-      "sha256": "2ca65c92d337827024b65e805e50a3005b74e15c6c1f2cafe19232df973d4cc7",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/timelockController.json",
+      "sha256": "883d4ec631f220a699ab2641aa6fddd29efa23bf0516b4bf2d48dd332ef0ebba",
       "bytes": 1295
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/timestampEnforcer.json",
-      "sha256": "bbd60355605db92183cef1218b86eb849d20451207e5ecc7c42ae354e8219ab4",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/timestampEnforcer.json",
+      "sha256": "a2efd73b105bf76cd569297f880a37bb8f6468ae7a181ad937cc3ac36adeb1a8",
       "bytes": 1390
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/universalSignatureValidator.json",
-      "sha256": "db4ead6f059d253af5d70fa7bed06b45282b5e736ea8245a2cd32a1b2003b966",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/universalSignatureValidator.json",
+      "sha256": "735f55e88b9f934c0b0a9cc131787a194849c29285753c1de3e99c6256e8aab5",
       "bytes": 1420
     },
     {
-      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.09.0/valueEnforcer.json",
-      "sha256": "35d42502f50f7879dd14dad69b8037cd0f3b11f555660fc8e2e5b21a0edad004",
+      "path": "contracts/deployments/eip155-84532/base-sepolia-2026.12.0/valueEnforcer.json",
+      "sha256": "b558b8e23b34d8553d804542bb00ebef9d6050dc4f8a2fa9166b01fe00efae75",
       "bytes": 1378
     },
     {
@@ -810,8 +1175,8 @@
     },
     {
       "path": "skills/README.md",
-      "sha256": "cce9350dd4ea99cd2e3275e30b5565d27fc1a29a428ac749b2d79356ec135bc7",
-      "bytes": 2876
+      "sha256": "df06cda7d1bdf691389f93acbfc1177e304690620ed1cd6448766943bd7ab1e9",
+      "bytes": 2958
     },
     {
       "path": "skills/agenticprimitives-a2a-service/SKILL.md",

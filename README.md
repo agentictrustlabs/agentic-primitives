@@ -2,34 +2,26 @@
 
 [![CI](https://github.com/agentictrustlabs/agentic-primitives/actions/workflows/ci.yml/badge.svg)](https://github.com/agentictrustlabs/agentic-primitives/actions/workflows/ci.yml)
 [![npm org](https://img.shields.io/badge/npm-%40agenticprimitives-cb3837)](https://www.npmjs.com/org/agenticprimitives)
-[![chain](https://img.shields.io/badge/chain-Base%20Sepolia%2084532-0052ff)](docs/contracts.md)
+[![chain](https://img.shields.io/badge/chains-Base%20Sepolia%20%7C%20Faithchain%20%7C%20Hopechain-0052ff)](docs/contracts.md)
 [![node](https://img.shields.io/badge/node-%E2%89%A5%2022-339933)](package.json)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**The missing layer of the agentic web — and it isn't discovery.**
+Agentic Primitives lets a person or organization give an AI agent a specific job, limit what it can do, and verify what it did. For example, a steward can sign a mandate to pay one caterer up to an agreed amount. The treasury checks the payee and limit when the payment executes. The steward can revoke an unused grant, and a completed payment leaves a receipt the organization can keep.
 
-## What is Agentic Primitives?
+## What you can build with the December 2026 pilot
 
-Agentic Primitives is an open-source **trust substrate for AI agents**: the layer under discovery
-and protocols that answers, for every act an agent takes on someone's behalf, *who is acting*,
-*may they do this*, and *what did they do* — with artifacts a counterparty can verify without
-trusting the platform that ran the agent.
+| Capability | How it works |
+| --- | --- |
+| **Bring an existing coding agent into a workspace** | `acp` and `runtime-member` let an ACP runtime join as a named service member. It can receive work in its own inbox and act through A2A under a revocable delegation. [Workspace membership](docs/products.md#closing-the-workspace-gap--buzz-and-the-team-agent-platforms-400) |
+| **Run a service agent with a history its steward can inspect** | Embed `service-host` to expose progress, persist runs and export provenance. The steward can follow a request from admission to its receipt. [Build a service agent](docs/build-a-service-agent.md) |
+| **Verify membership across two chains** | An estate can present evidence that a membership or grant is current. A verifier in the other town checks it against the shared registry on Faithchain, then applies its own admission rules. [Federation and operations](docs/operating.md) |
+| **Prove a credential claim with selective disclosure** | The OpenAC binding lets a holder present selected claims from a credential. A verifier can check the presentation while the holder keeps the other claims private. [Credential packages](docs/packages.md#content--credentials) |
+| **Give model calls a budget and an audit trail** | A service requests a model profile through `model-client`. The gateway reserves a budget, records which provider handled the request and settles actual usage. [Model gateway packages](docs/packages.md#acting-the-harness) |
+| **Bound a multi-step mandate on chain** | On generation 4, a signed mandate can limit successful redemptions to one or specify a higher `maxUses`. Faithchain and Hopechain also have receipt-anchor registries for evidence that can be checked later. [Ethereum contracts](docs/contracts.md) |
 
-- **Identity that can sign.** Every person, organization and service is a Smart Agent — an
-  ERC-4337 account. Names, cards and registry entries are projections of it; credentials rotate,
-  the identity does not.
-- **Authority as a grant, not a token.** Permission is an ERC-7710 delegation the principal signs,
-  narrowed by caveats that are enforcer code, verified on every step outside the model, revocable
-  in one transaction. A mandate binds a grant to one intent.
-- **Evidence the owner carries.** Every protected act leaves a receipt — grant, decision,
-  transaction — in the owner's vault as W3C PROV, not in a vendor's trace store.
+**Try the kit.** Commons connects to the Impact Agent estate on Hopechain and keeps each owner's records in their vault. The kit pins 83 published npm packages and includes 76 ABIs and 148 active deployment records across Base Sepolia, Faithchain and Hopechain. [Get started](docs/getting-started.md) · [Package pins](catalog/packages.json) · [Deployment catalog](catalog/contracts.json)
 
-This repository is the **developer kit**: the published `@agenticprimitives/*` npm packages, the
-Ethereum contracts and their deployment records, the Agent Skills, and one example app — pinned
-together as a release. The site is [agenticprimitives.dev](https://agenticprimitives.dev); the
-argument, one idea a day, is the [21-part series](articles/README.md). Not to be confused with
-OpenAI's "agentic primitives" (Skills, Shell, Compaction), which are features of one vendor's API;
-this is a substrate any runtime can stand on.
+**Latest design work.** Upstream spec 446 defines an assurance case for a particular result. It records which requirements the evidence demonstrates, where the work deviated and what still needs assessment. ISL is the first consumer profile. The specification followed the npm snapshot above. [Evidence and assurance](docs/products.md#evidence-and-assurance)
 
 ---
 
@@ -136,12 +128,10 @@ run it *again* in the same transaction as the act.
 
 ### A mandate binds authority to one intent.
 
-"May pay vendors up to 500" permits the wrong payee, the wrong amount, and the same payment twice.
-A **mandate** is a delegation with two more caveats: an **intent digest** — redeemable only for an
-action whose canonical hash equals *this* one — and a **single-use nonce** derived from the
-intent. The planner may propose anything; only the action matching what the person actually asked
-for can commit. A retry reverts with `NonceReused`. There is no separate "mandate" object to forge
-— it is a shape of the one authority artefact.
+A payment mandate binds a signed delegation to the intent digest, payee, amount limit and nonce.
+On generation 4, the digest caveat permits one successful redemption by default. A multi-step
+intent can sign a higher `maxUses`. The step verifier checks the proposed action against the
+intent, and the on-chain enforcers check the presented digest, remaining uses and payment terms.
 
 In the Home, a person's *yes* is a passkey signature over the mandate. A chat "yes" authorizes
 nothing. The confirmation *is* the grant.
@@ -302,8 +292,8 @@ installs. Source, ADRs, specs, and the open findings ledger live in
 
 | | |
 | --- | --- |
-| **75 npm packages**, one coherent pin set, every entry point imported for real | [`catalog/packages.json`](catalog/packages.json) · [docs/packages.md](docs/packages.md) |
-| **43 contracts on Base Sepolia** (public, runtime code verified) and **43 on the estate chain** (gated RPC, resolved from the package) — 63 ABIs | [`contracts/deployments/`](contracts/deployments/) · [docs/contracts.md](docs/contracts.md) |
+| **83 npm packages**, one coherent pin set, every entry point imported for real | [`catalog/packages.json`](catalog/packages.json) · [docs/packages.md](docs/packages.md) |
+| **148 current contract records across three chains** (42 Base Sepolia, 60 Faithchain, 46 Hopechain) and **76 released ABIs** | [`contracts/deployments/`](contracts/deployments/) · [docs/contracts.md](docs/contracts.md) |
 | **Three live rails** — Home, A2A, vault — nothing mocked | [docs/live-endpoints.md](docs/live-endpoints.md) |
 | **`create-primitives-app`** — scaffold a relying app: connect via a Home, act under a wire, keep records in the owner's vault | [docs/create-app.md](docs/create-app.md) |
 | **`npx ap`** — upstream's Developer Kit CLI: `doctor`, `upgrade`, `conform`, `test`, `mcp`; `@agenticprimitives/create-app` for a product repo | [docs/packages.md#developer-kit](docs/packages.md#developer-kit) |
@@ -327,10 +317,10 @@ record under `contracts/deployments/`. Never copy either from prose — includin
 ```sh
 git clone https://github.com/agentictrustlabs/agentic-primitives && cd agentic-primitives
 pnpm install
-pnpm check:packages        # all 75 packages resolve and import
+pnpm check:packages        # all 83 packages resolve and import
 pnpm check:endpoints       # the live rails answer as documented
-pnpm doctor:full           # npm pins exist · rails respond · eth_getCode on every Base Sepolia record
-pnpm create-app my-app     # or: npx create-primitives-app my-app
+pnpm doctor:full           # npm pins exist · rails respond · eth_getCode on all three chains
+pnpm create-app my-app     # scaffold from this checkout
 ```
 
 Then: **[pick your build](docs/builds.md)** — an app, a behaviour, a service agent, an estate or a town — or go
@@ -374,7 +364,7 @@ full map, with every spec and its status, is [docs/products.md](docs/products.md
 
 | Product | One sentence | Stands |
 | --- | --- | --- |
-| **Home** | A person's — or an organization's — own agent, and the Home that governs it: the Ask, the harness, the vault, treasuries, **Home MCP** (Claude.ai's entrance to your own agent) | Live on two estates; forty harness specs landed since 2026-09-03, most gated nightly |
+| **Home** | A person's — or an organization's — own agent, and the Home that governs it: the Ask, the harness, the vault, treasuries, **Home MCP** (Claude.ai's entrance to your own agent) | Impact Agent on Hopechain and Faithnet on Faithchain, operated with ap-home |
 | **Discovery** | The registry as an agent: the public knowledge base, ARD/ACP, the explorer, the **AP Gateway** (an MCP façade so a non-A2A host is one more principal) | Live; first to its own repo |
 | **Naming** | Typed names, private and pairwise resolution, sequenced service publications | Live |
 | **Home Build** | Build as a workspace mode — behaviour first (author → publish → assign → run), then code, with **promotion bound to an intent digest** on a forge that is not ours | Forge review loop live on GitHub |
@@ -390,19 +380,11 @@ huddles, email and voice as channels, budget-routed models, OpenTelemetry with a
 parity ledger against LangGraph, MAF, Dapr and the OpenAI SDK are all in
 [the map](docs/products.md#3-the-harness-program--what-an-agent-actually-does).
 
-**In flight** is the workspace gap ([spec 400](docs/products.md#4-in-flight-the-two-programs)):
-an existing runtime — Claude Code, goose, Codex — walks into a workspace as a *member* over ACP
-without a rewrite; a mention in a thread reaches a *running* run; search over your own work; one
-grants screen; GitHub as the forge; outside tools as **connectors under the delegation model**,
-where no agent ever carries the platform's credential. No coding product, no second authority
-model: a participant is not thereby authorized.
-
 ---
 
 ## Status
 
-**Testnet / pilot-ready. Not production.** Reference deployments on Base Sepolia; the mandate path
-(`DigestBindingEnforcer` + `PaymentEnforcer`) runs live on a private estate chain. Sessions are
+**Testnet / pilot-ready. Not production.** Base Sepolia supplies the public reference deployment. Faithchain and Hopechain run generation 4. Commons connects to the Impact Agent estate on Hopechain. Sessions are
 demo-grade by design. Learn the model here. Do not put real value through it.
 
 Works today, end to end: sign-in → account → custody → delegation → mandate → harness run →

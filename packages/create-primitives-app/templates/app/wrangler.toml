@@ -34,8 +34,8 @@ HOME_ZONE = "impact-agent.me"
 # Your backend account — a delegate, never a custodian.
 DELEGATE = "0x89D13c596c45E4eE80Af5ae06C727FE9A820ffD0"
 
-A2A_BASE = "https://demo-a2a-production.richardpedersen3.workers.dev"
-CHAIN_ID = "84532"
+A2A_BASE = "https://a2a.impact-agent.io"
+CHAIN_ID = "34349"
 
 [env.production]
 workers_dev = true
@@ -44,7 +44,7 @@ workers_dev = true
 # Different account? Delete the [[env.production.services]] block.
 [[env.production.services]]
 binding = "A2A"
-service = "demo-a2a-production"
+service = "imb-runtime"
 
 [env.production.vars]
 CLIENT_ID = "__CLIENT_ID__"
@@ -52,5 +52,5 @@ REDIRECT_URI = "https://__WORKER_NAME__-production.YOUR_SUBDOMAIN.workers.dev/"
 HOME_ORIGIN = "https://www.impact-agent.me"
 HOME_ZONE = "impact-agent.me"
 DELEGATE = "0x89D13c596c45E4eE80Af5ae06C727FE9A820ffD0"
-A2A_BASE = "https://demo-a2a-production.richardpedersen3.workers.dev"
-CHAIN_ID = "84532"
+A2A_BASE = "https://a2a.impact-agent.io"
+CHAIN_ID = "34349"

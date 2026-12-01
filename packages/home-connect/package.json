@@ -12,12 +12,12 @@
     "test": "echo \"(no tests)\""
   },
   "dependencies": {
-    "@agenticprimitives/agent-account": "1.0.0-alpha.26",
-    "@agenticprimitives/connect-auth": "1.0.0-alpha.26",
-    "@agenticprimitives/connect-client": "1.0.0-alpha.16",
-    "@agenticprimitives/home": "0.0.0-alpha.15",
-    "@agenticprimitives/key-custody": "1.0.0-alpha.26",
-    "@agenticprimitives/types": "1.0.0-alpha.26",
+    "@agenticprimitives/agent-account": "1.0.0-alpha.48",
+    "@agenticprimitives/connect-auth": "1.0.0-alpha.48",
+    "@agenticprimitives/connect-client": "1.0.0-alpha.38",
+    "@agenticprimitives/home": "0.0.0-alpha.41",
+    "@agenticprimitives/key-custody": "1.0.0-alpha.48",
+    "@agenticprimitives/types": "1.0.0-alpha.48",
     "viem": "^2.52.2"
   },
   "devDependencies": {

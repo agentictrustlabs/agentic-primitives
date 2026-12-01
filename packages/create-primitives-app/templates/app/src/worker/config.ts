@@ -1,9 +1,37 @@
 // Everything this app knows about the world, in one module. Hostnames live here, never in
 // packages/* (ADR-0021).
 
+import baseSepolia from '@agenticprimitives/contracts/deployments-json/base-sepolia';
+import faithchain from '@agenticprimitives/contracts/deployments-json/faithchain';
+import hopechain from '@agenticprimitives/contracts/deployments-json/hopechain';
 import type { Address } from '@agenticprimitives/types';
 import { createHomeConnect, type HomeConnect } from '@starter/home-connect';
 import { createInteractionsClient, type InteractionsClient } from '@starter/interactions-client';
+
+import catalog from '../../../../catalog/contracts.json';
+
+const networks = [
+  { network: 'base-sepolia', deployments: baseSepolia },
+  { network: 'faithchain', deployments: faithchain },
+  { network: 'hopechain', deployments: hopechain },
+].map(({ network, deployments }) => {
+  const { chainId, delegationManager, agentNameRegistry } = deployments;
+  const addresses: Record<string, unknown> = deployments;
+  const contracts: Record<string, string> = {};
+  for (const record of catalog.contracts) {
+    const address = addresses[record.logicalName];
+    if (record.chain === `eip155:${chainId}` && typeof address === 'string') {
+      contracts[record.logicalName] = address;
+    }
+  }
+  return { chainId, network, contracts, delegationManager, agentNameRegistry };
+});
+
+export function chainFor(chainId: string) {
+  const chain = networks.find((entry) => entry.chainId === Number(chainId));
+  if (!chain) throw new ConfigError('CHAIN_ID must select a network in the release catalog');
+  return chain;
+}
 
 export interface Env {
   ASSETS: Fetcher;
@@ -31,7 +59,7 @@ export interface AppConfig {
   redirectUri: string;
   homeOrigin: string;
   a2aBase: string;
-  chainId: number;
+  chain: ReturnType<typeof chainFor>;
   connect: HomeConnect;
   interactions: InteractionsClient;
   sessionSecret: string;
@@ -68,7 +96,7 @@ export function buildConfig(env: Env): AppConfig {
     redirectUri: env.REDIRECT_URI,
     homeOrigin: env.HOME_ORIGIN,
     a2aBase: env.A2A_BASE,
-    chainId: Number(env.CHAIN_ID || 84532),
+    chain: chainFor(env.CHAIN_ID),
     connect,
     interactions,
     sessionSecret: env.SESSION_SECRET,

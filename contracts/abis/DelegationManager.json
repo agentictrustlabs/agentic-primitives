@@ -254,6 +254,19 @@
   },
   {
     "type": "function",
+    "name": "redemptionRootDelegator",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "revokeDelegation",
     "inputs": [
       {
@@ -264,6 +277,68 @@
     ],
     "outputs": [],
     "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "revokeDelegationAsUpstream",
+    "inputs": [
+      {
+        "name": "chain",
+        "type": "tuple[]",
+        "internalType": "struct IDelegationManager.Delegation[]",
+        "components": [
+          {
+            "name": "delegator",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "delegate",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "authority",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "caveats",
+            "type": "tuple[]",
+            "internalType": "struct IDelegationManager.Caveat[]",
+            "components": [
+              {
+                "name": "enforcer",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "terms",
+                "type": "bytes",
+                "internalType": "bytes"
+              },
+              {
+                "name": "args",
+                "type": "bytes",
+                "internalType": "bytes"
+              }
+            ]
+          },
+          {
+            "name": "salt",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "signature",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
     "type": "function",
@@ -604,6 +679,22 @@
   },
   {
     "type": "error",
+    "name": "GovernanceHasNoCode",
+    "inputs": [
+      {
+        "name": "governance",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "GovernanceReadFailed",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "HashMismatch",
     "inputs": []
   },
@@ -646,6 +737,11 @@
   {
     "type": "error",
     "name": "ReentrancyGuardReentrantCall",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "SelfTargetedRedemption",
     "inputs": []
   },
   {

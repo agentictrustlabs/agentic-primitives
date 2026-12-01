@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../schemas/contract-deployment.schema.json",
+  "schemaVersion": "1.0.0",
+  "logicalName": "permissionlessSubregistries.circle",
+  "canonicalId": "eip155:34348/permissionlessSubregistries.circle@faithchain-2026.12.0",
+  "contractVersion": "1.0.0-alpha.48",
+  "status": "pilot",
+  "chain": {
+    "caip2": "eip155:34348",
+    "chainId": 34348,
+    "name": "Faithchain (estate chain)",
+    "contractsGeneration": 4
+  },
+  "address": "0xF9467AdB14501F3D67Dee9262b7Ff333C13C2b89",
+  "proxy": null,
+  "source": {
+    "package": "@agenticprimitives/contracts",
+    "packageVersion": "1.0.0-alpha.48",
+    "repository": "git+https://github.com/agentictrustlabs/agenticprimitives.git",
+    "recordedFrom": "deployments-faithchain.json",
+    "deploymentSourceCommit": "24ff3d45669f9a8b37b6221f2f68e9feb774e68e"
+  },
+  "compiler": {
+    "toolchain": "foundry",
+    "details": "see @agenticprimitives/contracts build metadata"
+  },
+  "artifacts": {
+    "abi": "contracts/abis/PermissionlessSubregistry.json",
+    "abiSha256": "918eae15bff21b6bbb0521974382f46c2870f6a4f15e9b1e2e4007e59d098885"
+  },
+  "deployment": {
+    "deployer": "0x1fcd93189311bedE20a02592cC83f31199A303bF",
+    "transactionHash": null,
+    "blockNumber": null,
+    "note": "tx/block provenance lives in the canonical deploy pipeline; this record is resolved from the published package"
+  },
+  "verification": {
+    "runtimeCodePresent": null,
+    "lastCheckedAt": null,
+    "method": "scripts/doctor.mjs --verify-code (eth_getCode against the public RPC)"
+  }
+}

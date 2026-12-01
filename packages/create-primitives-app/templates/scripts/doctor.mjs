@@ -73,11 +73,9 @@ async function checkEndpoints() {
   }
   for (const [name, base] of [['a2a', a2a], ['mcp', mcp]]) {
     try {
-      const res = await fetch(`${base}/.well-known/agent-card.json`, { signal: AbortSignal.timeout(15000) });
-      if (res.ok) { ok(`${name} agent card reachable`); continue; }
-      const ping = await fetch(base, { signal: AbortSignal.timeout(15000) });
-      if (ping.status < 500) ok(`${name} responding (HTTP ${ping.status})`);
-      else fail(`${name} returned HTTP ${ping.status}`);
+      const health = await fetchJson(`${base}/health`);
+      if (health.ok === true) ok(`${name} reports healthy`);
+      else fail(`${name} returned an unhealthy response`);
     } catch (error) {
       fail(`${name} unreachable: ${error.message}`);
     }
